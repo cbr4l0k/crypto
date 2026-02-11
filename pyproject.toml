@@ -4,4 +4,8 @@ version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "gmpy2>=2.3.0",
+    "pwntools>=4.15.0",
+    "pycryptodome>=3.23.0",
+]
