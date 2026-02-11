@@ -6,9 +6,7 @@ created: 2025-09-15T16:55
 updated: 2026-02-11T15:39
 resource: https://cryptohack.org/courses/modular/egcd/
 tags:
-  - s/online
-  - c/selfstudy
-  - t/math
+  - t/tech
   - p/cryptohack
 ---
 In one sentence: Is a really efficient way to find $u,v$  such that $a\times u + b\times v = gcd(a,b)$  

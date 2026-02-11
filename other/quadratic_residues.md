@@ -6,8 +6,6 @@ created: 2025-10-17T13:18
 updated: 2026-02-11T15:39
 resource: cryptohack
 tags:
-  - s/website
-  - c/selfstudy
   - t/crypto
 Ready: false
 ---

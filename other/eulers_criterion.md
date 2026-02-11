@@ -6,8 +6,6 @@ created: 2025-10-17T17:28
 updated: 2026-02-11T15:39
 resource: https://en.wikipedia.org/wiki/Euler%27s_criterion
 tags:
-  - s/wikipedia
-  - c/selfstudy
   - t/crypto
 aliases:
   - euler's criterion

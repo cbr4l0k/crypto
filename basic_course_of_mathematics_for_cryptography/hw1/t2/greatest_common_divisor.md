@@ -6,11 +6,8 @@ created: 2025-09-15T16:08
 updated: 2026-02-11T15:39
 resource: https://cryptohack.org/courses/modular/gcd/
 tags:
-  - s/online
-  - c/selfstudy
-  - t/math
+  - t/tech
   - p/cryptohack
-  - t/crypto
 Ready: true
 ---
 In one sentence: The largest number that can divide 2 positive integers $a$ and $b$ resulting in $c$ another integer.

@@ -6,8 +6,6 @@ created: 2025-10-17T15:10
 updated: 2026-02-11T15:39
 resource: https://www.youtube.com/watch?v=oPZbKUwBh4s
 tags:
-  - s/video
-  - c/selfstudy
   - t/crypto
 Ready: true
 ---
