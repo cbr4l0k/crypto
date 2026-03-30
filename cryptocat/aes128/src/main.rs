@@ -1,0 +1,23 @@
+use aes128::{Aes128, Block, Key};
+
+fn main() {
+    let key: Key = [
+        0xc3, 0x2c, 0x5c, 0xa6, 0xb5, 0x80, 0x5e, 0x0c, 0xdb, 0x8d, 0xa5, 0x7a, 0x2a, 0xb6, 0xfe,
+        0x5c,
+    ];
+    let ciphertext: Block = [
+        0xd1, 0x4f, 0x14, 0x6a, 0xa4, 0x2b, 0x4f, 0xb6, 0xa1, 0xc4, 0x08, 0x42, 0x29, 0x8f, 0x12,
+        0xdd,
+    ];
+
+    let plaintext = Aes128::new(&key).decrypt(&ciphertext);
+
+    let text = String::from_utf8_lossy(&plaintext);
+    let hex = plaintext
+        .iter()
+        .map(|byte| format!("{byte:02x}"))
+        .collect::<String>();
+
+    println!("plaintext: {text}");
+    println!("hex: {hex}");
+}
