@@ -1,0 +1,122 @@
+<div style="padding:1.2rem 0;font-family:var(--font-sans)">
+  <h2 class="sr-only">Montgomery ladder interactive stepper for k = 5 = (101) in binary</h2>
+
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:24px;flex-wrap:wrap">
+    <span style="font-size:13px;color:var(--color-text-secondary)">k = 5 = (</span>
+    <div style="display:flex;gap:5px" id="ls-bits"></div>
+    <span style="font-size:13px;color:var(--color-text-secondary)">)₂  — processing MSB → LSB</span>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 160px 1fr;gap:10px;align-items:center;margin-bottom:14px">
+    <div id="ls-r0" style="border-radius:var(--border-radius-lg);padding:16px 12px;text-align:center;background:var(--color-background-secondary);border:1px solid var(--color-border-tertiary);transition:all .3s">
+      <div style="font-size:11px;font-weight:500;color:var(--color-text-secondary);margin-bottom:8px;letter-spacing:.04em">R₀</div>
+      <div id="ls-r0v" style="font-size:22px;font-weight:500;color:var(--color-text-primary);margin-bottom:3px"></div>
+      <div id="ls-r0s" style="font-size:11px;color:var(--color-text-secondary);margin-bottom:6px"></div>
+      <div id="ls-r0o" style="font-size:11px;min-height:14px"></div>
+    </div>
+
+    <div style="text-align:center;padding:4px 0">
+      <div id="ls-opl" style="font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:6px;min-height:20px"></div>
+      <div style="height:1px;background:var(--color-border-tertiary);margin-bottom:8px"></div>
+      <div id="ls-opn" style="font-size:11px;color:var(--color-text-secondary);line-height:1.7;white-space:pre-line"></div>
+    </div>
+
+    <div id="ls-r1" style="border-radius:var(--border-radius-lg);padding:16px 12px;text-align:center;background:var(--color-background-secondary);border:1px solid var(--color-border-tertiary);transition:all .3s">
+      <div style="font-size:11px;font-weight:500;color:var(--color-text-secondary);margin-bottom:8px;letter-spacing:.04em">R₁</div>
+      <div id="ls-r1v" style="font-size:22px;font-weight:500;color:var(--color-text-primary);margin-bottom:3px"></div>
+      <div id="ls-r1s" style="font-size:11px;color:var(--color-text-secondary);margin-bottom:6px"></div>
+      <div id="ls-r1o" style="font-size:11px;min-height:14px"></div>
+    </div>
+  </div>
+
+  <div style="text-align:center;padding:8px 16px;background:var(--color-background-success);border:1px solid var(--color-border-success);border-radius:8px;margin-bottom:14px;font-size:12px;color:var(--color-text-success)">
+    Invariant: R₁ − R₀ = P ✓
+  </div>
+
+  <div id="ls-exp" style="font-size:13px;color:var(--color-text-secondary);line-height:1.65;text-align:center;min-height:54px;margin-bottom:20px;padding:0 8px"></div>
+
+  <div style="display:flex;justify-content:center;align-items:center;gap:16px">
+    <button id="ls-prev" onclick="lsGo(-1)" style="padding:5px 16px;border-radius:6px;border:1px solid var(--color-border-secondary);background:var(--color-background-secondary);color:var(--color-text-primary);cursor:pointer;font-size:12px;transition:opacity .2s">← Back</button>
+    <span id="ls-sl" style="font-size:12px;color:var(--color-text-secondary);min-width:70px;text-align:center"></span>
+    <button id="ls-next" onclick="lsGo(1)" style="padding:5px 16px;border-radius:6px;border:1px solid var(--color-border-secondary);background:var(--color-background-secondary);color:var(--color-text-primary);cursor:pointer;font-size:12px;transition:opacity .2s">Next →</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  var ss=[
+    {lbl:"Start",bi:-1,
+     r0v:"O",r0s:"= 0·P",r0o:"",r1v:"P",r1s:"= 1·P",r1o:"",
+     opl:"",opn:"",r0h:null,r1h:null,
+     exp:"Initialize R₀ = O (the identity element) and R₁ = P. The invariant R₁ − R₀ = P holds trivially. We process bits of k = (101)₂ from left to right."},
+    {lbl:"Bit 1/3 — b = 1",bi:0,
+     r0v:"P",r0s:"= 1·P",r0o:"← diff. add",r1v:"2P",r1s:"= 2·P",r1o:"← doubled",
+     opl:"b = 1, so:",opn:"R₀ ← R₀ + R₁\nR₁ ← 2·R₁",r0h:"info",r1h:"success",
+     exp:"b = 1: R₀ gets the diff. add (O + P = P), R₁ gets doubled (2P). Both operations always happen — the bit only picks which register gets which. Invariant: 2P − P = P ✓"},
+    {lbl:"Bit 2/3 — b = 0",bi:1,
+     r0v:"2P",r0s:"= 2·P",r0o:"← doubled",r1v:"3P",r1s:"= 3·P",r1o:"← diff. add",
+     opl:"b = 0, so:",opn:"R₀ ← 2·R₀\nR₁ ← R₀ + R₁",r0h:"success",r1h:"info",
+     exp:"b = 0: now R₀ gets doubled (2P), R₁ gets the diff. add using old values — P + 2P = 3P. Roles swapped from last step, but an attacker sees the same two operation types. Invariant: 3P − 2P = P ✓"},
+    {lbl:"Bit 3/3 — b = 1",bi:2,
+     r0v:"5P",r0s:"= k·P  ✓",r0o:"← diff. add",r1v:"6P",r1s:"= 6·P",r1o:"← doubled",
+     opl:"b = 1, so:",opn:"R₀ ← R₀ + R₁\nR₁ ← 2·R₁",r0h:"info",r1h:"success",
+     exp:"b = 1: R₀ = 2P + 3P = 5P = k·P. Done! An attacker who watched all 3 steps saw the exact same pattern each time: one diff.add + one double. They learned nothing about which bits were 0 or 1."}
+  ];
+  var bits=[1,0,1];
+  var cur=0;
+
+  var strip=document.getElementById('ls-bits');
+  bits.forEach(function(b,i){
+    var el=document.createElement('div');
+    el.id='ls-b'+i;
+    el.textContent=b;
+    el.style.cssText='width:26px;height:26px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:500;border:1px solid var(--color-border-tertiary);color:var(--color-text-secondary);transition:all .25s';
+    strip.appendChild(el);
+  });
+
+  function render(){
+    var s=ss[cur];
+    bits.forEach(function(b,i){
+      var el=document.getElementById('ls-b'+i);
+      if(i===s.bi){
+        el.style.borderColor='var(--color-border-'+(b?'info':'success')+')';
+        el.style.background='var(--color-background-'+(b?'info':'success')+')';
+        el.style.color='var(--color-text-'+(b?'info':'success')+')';
+      } else {
+        el.style.borderColor='var(--color-border-tertiary)';
+        el.style.background='transparent';
+        el.style.color=i<s.bi||s.bi===-1?'var(--color-text-tertiary)':'var(--color-text-secondary)';
+      }
+    });
+
+    document.getElementById('ls-r0v').textContent=s.r0v;
+    document.getElementById('ls-r0s').textContent=s.r0s;
+    document.getElementById('ls-r0o').textContent=s.r0o;
+    var r0=document.getElementById('ls-r0');
+    r0.style.borderColor=s.r0h?'var(--color-border-'+s.r0h+')':'var(--color-border-tertiary)';
+    r0.style.background=s.r0h?'var(--color-background-'+s.r0h+')':'var(--color-background-secondary)';
+    document.getElementById('ls-r0o').style.color=s.r0h?'var(--color-text-'+s.r0h+')':'var(--color-text-secondary)';
+
+    document.getElementById('ls-r1v').textContent=s.r1v;
+    document.getElementById('ls-r1s').textContent=s.r1s;
+    document.getElementById('ls-r1o').textContent=s.r1o;
+    var r1=document.getElementById('ls-r1');
+    r1.style.borderColor=s.r1h?'var(--color-border-'+s.r1h+')':'var(--color-border-tertiary)';
+    r1.style.background=s.r1h?'var(--color-background-'+s.r1h+')':'var(--color-background-secondary)';
+    document.getElementById('ls-r1o').style.color=s.r1h?'var(--color-text-'+s.r1h+')':'var(--color-text-secondary)';
+
+    document.getElementById('ls-opl').textContent=s.opl;
+    document.getElementById('ls-opn').textContent=s.opn;
+    document.getElementById('ls-exp').textContent=s.exp;
+    document.getElementById('ls-sl').textContent='Step '+cur+' / '+(ss.length-1);
+
+    var prev=document.getElementById('ls-prev');
+    var next=document.getElementById('ls-next');
+    prev.disabled=cur===0; prev.style.opacity=cur===0?'0.4':'1';
+    next.disabled=cur===ss.length-1; next.style.opacity=cur===ss.length-1?'0.4':'1';
+  }
+
+  window.lsGo=function(d){ cur=Math.max(0,Math.min(ss.length-1,cur+d)); render(); };
+  render();
+})();
+</script>
