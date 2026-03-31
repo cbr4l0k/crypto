@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ECC Leakage Embed</title>
+  </head>
+  <body>
+    <div id="ecc-demo"></div>
+
+    <script>
+      (() => {
+        const mount = document.getElementById("ecc-demo");
+        if (!mount) return;
+
+        mount.innerHTML = `
+          <style>
+            #ecc-demo {
+              font-family: sans-serif;
+              color: #111;
+            }
+
+            #ecc-demo .controls,
+            #ecc-demo .row {
+              display: flex;
+              flex-wrap: wrap;
+              align-items: center;
+              gap: 12px;
+              margin-bottom: 12px;
+            }
+
+            #ecc-demo label {
+              font-size: 14px;
+            }
+
+            #ecc-demo input,
+            #ecc-demo select,
+            #ecc-demo button {
+              font: inherit;
+            }
+
+            #ecc-demo input[type="number"] {
+              width: 88px;
+              padding: 4px 6px;
+            }
+
+            #ecc-demo input[type="range"] {
+              width: 140px;
+            }
+
+            #ecc-demo button {
+              padding: 4px 10px;
+            }
+
+            #ecc-demo canvas {
+              display: block;
+              width: 100%;
+              max-width: 960px;
+              height: 240px;
+              margin-bottom: 12px;
+            }
+
+            #ecc-demo .label {
+              width: 88px;
+              font-size: 14px;
+            }
+
+            #ecc-demo .bits {
+              display: flex;
+              flex-wrap: wrap;
+              gap: 6px;
+              font-family: monospace;
+            }
+
+            #ecc-demo .bit {
+              min-width: 24px;
+              text-align: center;
+              padding: 2px 4px;
+            }
+
+            #ecc-demo .bit.active {
+              color: #c0392b;
+            }
+
+            #ecc-demo .bit.unknown {
+              color: #999;
+            }
+
+            #ecc-demo .meta {
+              font-family: monospace;
+              margin-bottom: 10px;
+            }
+          </style>
+
+          <div class="controls">
+            <label>
+              number
+              <input data-role="number" type="number" min="1" max="255" value="123" />
+            </label>
+            <label>
+              speed
+              <input data-role="speed" type="range" min="0.4" max="2.2" step="0.1" value="1" />
+            </label>
+            <button data-role="toggle">pause</button>
+            <button data-role="restart">restart</button>
+          </div>
+
+          <canvas data-role="trace" width="960" height="240"></canvas>
+
+          <div class="row">
+            <div class="label">secret</div>
+            <div class="bits" data-role="secret"></div>
+          </div>
+
+          <div class="row">
+            <div class="label">recovered</div>
+            <div class="bits" data-role="recovered"></div>
+          </div>
+        `;
+
+        const state = {
+          number: 173,
+          bits: [],
+          recovered: [],
+          playhead: 0,
+          speed: 1,
+          running: true,
+          lastTime: 0,
+          revealIndex: -1,
+          endHoldMs: 900,
+          holdUntil: 0,
+        };
+
+        const numberInput = mount.querySelector('[data-role="number"]');
+        const speedInput = mount.querySelector('[data-role="speed"]');
+        const toggleButton = mount.querySelector('[data-role="toggle"]');
+        const restartButton = mount.querySelector('[data-role="restart"]');
+        const secretEl = mount.querySelector('[data-role="secret"]');
+        const recoveredEl = mount.querySelector('[data-role="recovered"]');
+        const canvas = mount.querySelector('[data-role="trace"]');
+        const ctx = canvas.getContext("2d");
+
+        function toBits(n) {
+          const safe = Math.max(1, Math.min(255, Math.floor(Number(n) || 1)));
+          return safe.toString(2).split("");
+        }
+
+        function resetState() {
+          state.number = Math.max(1, Math.min(255, Math.floor(Number(numberInput.value) || 1)));
+          numberInput.value = String(state.number);
+          state.bits = toBits(state.number);
+          state.recovered = new Array(state.bits.length).fill("?");
+          state.playhead = 0;
+          state.revealIndex = -1;
+          state.lastTime = 0;
+          state.holdUntil = 0;
+          renderBits();
+          updateMeta();
+          drawTrace();
+        }
+
+        function renderBits() {
+          secretEl.innerHTML = "";
+          recoveredEl.innerHTML = "";
+
+          const active = Math.min(Math.floor(state.playhead), state.bits.length - 1);
+
+          state.bits.forEach((bit, index) => {
+            const secretBit = document.createElement("div");
+            secretBit.className = "bit";
+            if (index === active) secretBit.classList.add("active");
+            secretBit.textContent = bit;
+            secretEl.appendChild(secretBit);
+
+            const recoveredBit = document.createElement("div");
+            recoveredBit.className = "bit";
+            if (index > state.revealIndex) recoveredBit.classList.add("unknown");
+            if (index === active) recoveredBit.classList.add("active");
+            recoveredBit.textContent = index <= state.revealIndex ? state.recovered[index] : "?";
+            recoveredEl.appendChild(recoveredBit);
+          });
+        }
+
+        function updateMeta() {
+          const current = Math.min(Math.floor(state.playhead), state.bits.length - 1);
+          const observed = current <= state.revealIndex ? state.recovered[current] : "?";
+        }
+
+        function pulse(x, center, width, height) {
+          const d = (x - center) / width;
+          return Math.exp(-(d * d)) * height;
+        }
+
+        function noise(x, i) {
+          return Math.sin(x * 0.07 + i * 1.2) * 0.012 + Math.cos(x * 0.16 + i) * 0.006;
+        }
+
+        function buildSegmentPath(start, end, baseline, bit, index) {
+          const width = canvas.width / state.bits.length;
+          const doubleCenter = start + width * 0.34;
+          const addCenter = start + width * 0.68;
+
+          ctx.beginPath();
+          for (let x = start; x <= end; x += 2) {
+            let y = baseline;
+            y -= pulse(x, doubleCenter, width * 0.12, canvas.height * 0.36);
+            y -= canvas.height * noise(x, index);
+            if (bit === "1") {
+              y -= pulse(x, addCenter, width * 0.1, canvas.height * 0.23);
+            }
+            if (x === start) {
+              ctx.moveTo(x, y);
+            } else {
+              ctx.lineTo(x, y);
+            }
+          }
+        }
+
+        function strokeFullSegment(start, end, baseline, bit, index, color, alpha) {
+          buildSegmentPath(start, end, baseline, bit, index);
+          ctx.strokeStyle = color.replace("ALPHA", alpha);
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        }
+
+        function strokeClippedSegment(start, end, baseline, bit, index, clipStart, clipEnd, color, alpha) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(clipStart, 0, Math.max(0, clipEnd - clipStart), canvas.height);
+          ctx.clip();
+          buildSegmentPath(start, end, baseline, bit, index);
+          ctx.strokeStyle = color.replace("ALPHA", alpha);
+          ctx.lineWidth = 2;
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        function drawTrace() {
+          const width = canvas.width;
+          const height = canvas.height;
+          const segmentWidth = width / state.bits.length;
+          const baseline = height * 0.82;
+          const activeIndex = Math.min(Math.floor(state.playhead), state.bits.length - 1);
+          const local = state.playhead - Math.floor(state.playhead);
+          const scanX = activeIndex * segmentWidth + local * segmentWidth;
+
+          ctx.clearRect(0, 0, width, height);
+
+          ctx.strokeStyle = "rgba(0,0,0,0.08)";
+          ctx.lineWidth = 1;
+          for (let x = 0; x <= width; x += width / 12) {
+            ctx.beginPath();
+            ctx.moveTo(x, 0);
+            ctx.lineTo(x, height);
+            ctx.stroke();
+          }
+          for (let y = 0; y <= height; y += height / 6) {
+            ctx.beginPath();
+            ctx.moveTo(0, y);
+            ctx.lineTo(width, y);
+            ctx.stroke();
+          }
+
+          state.bits.forEach((bit, index) => {
+            const start = index * segmentWidth;
+            const end = start + segmentWidth;
+            const color = bit === "1" ? "rgba(217,119,6,ALPHA)" : "rgba(15,118,110,ALPHA)";
+
+            if (index < activeIndex) {
+              strokeFullSegment(start, end, baseline, bit, index, color, "0.95");
+              return;
+            }
+
+            if (index > activeIndex) {
+              strokeFullSegment(start, end, baseline, bit, index, "rgba(150,150,150,ALPHA)", "0.6");
+              return;
+            }
+
+            strokeFullSegment(start, end, baseline, bit, index, "rgba(150,150,150,ALPHA)", "0.6");
+            if (local > 0.98) {
+              strokeFullSegment(start, end, baseline, bit, index, color, "0.95");
+            }
+          });
+
+          ctx.strokeStyle = "#c0392b";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(scanX, 0);
+          ctx.lineTo(scanX, height);
+          ctx.stroke();
+        }
+
+        function tick(timestamp) {
+          if (!state.lastTime) {
+            state.lastTime = timestamp;
+          }
+
+          if (state.running) {
+            if (state.holdUntil && timestamp < state.holdUntil) {
+              renderBits();
+              updateMeta();
+              drawTrace();
+              state.lastTime = timestamp;
+              requestAnimationFrame(tick);
+              return;
+            }
+
+            const delta = timestamp - state.lastTime;
+            state.playhead += (delta / 1000) * state.speed * 0.55;
+
+            if (state.playhead >= state.bits.length) {
+              state.playhead = state.bits.length - 0.001;
+              if (!state.holdUntil) {
+                state.holdUntil = timestamp + state.endHoldMs;
+              } else {
+                state.playhead = 0;
+                state.revealIndex = -1;
+                state.recovered = new Array(state.bits.length).fill("?");
+                state.holdUntil = 0;
+              }
+            }
+
+            const currentIndex = Math.floor(state.playhead);
+            const local = state.playhead - currentIndex;
+            if (local > 0.98 && currentIndex > state.revealIndex) {
+              state.revealIndex = currentIndex;
+              state.recovered[currentIndex] = state.bits[currentIndex];
+            }
+
+            renderBits();
+            updateMeta();
+            drawTrace();
+          }
+
+          state.lastTime = timestamp;
+          requestAnimationFrame(tick);
+        }
+
+        speedInput.addEventListener("input", () => {
+          state.speed = Number(speedInput.value);
+        });
+
+        numberInput.addEventListener("change", resetState);
+
+        restartButton.addEventListener("click", resetState);
+
+        toggleButton.addEventListener("click", () => {
+          state.running = !state.running;
+          toggleButton.textContent = state.running ? "pause" : "resume";
+        });
+
+        resetState();
+        state.speed = Number(speedInput.value);
+        requestAnimationFrame(tick);
+      })();
+    </script>
+  </body>
+</html>
