@@ -1,0 +1,96 @@
+
+===== docker ps -a =====
+CONTAINER ID   IMAGE                                COMMAND                  CREATED             STATUS             PORTS                                                                                          NAMES
+47dc4b4a54c5   lab01-client02                       "/usr/sbin/init"         31 minutes ago      Up 31 minutes                                                                                                     client02
+ceec6ce6f67e   lab01-client01                       "/usr/sbin/init"         31 minutes ago      Up 31 minutes                                                                                                     client01
+05175b0aa139   freeipa/freeipa-server:almalinux-9   "/usr/local/sbin/ini…"   About an hour ago   Up About an hour   53/tcp, 80/tcp, 53/udp, 88/udp, 88/tcp, 389/tcp, 443/tcp, 123/udp, 464/tcp, 636/tcp, 464/udp   ipa
+fcf6d730d9a7   cpro-lab                             "sleep infinity"         4 hours ago         Up 11 minutes                                                                                                     cpro
+
+===== docker image ls =====
+REPOSITORY               TAG           IMAGE ID       CREATED          SIZE
+lab01-client01           latest        e523b557eee4   31 minutes ago   418MB
+lab01-client02           latest        75c87db9b7d6   31 minutes ago   418MB
+cpro-lab                 latest        635ef979f441   4 hours ago      250MB
+<none>                   <none>        c87f550a9f7e   4 hours ago      169MB
+freeipa/freeipa-server   almalinux-9   27d9845ac796   22 hours ago     868MB
+ubuntu                   22.04         bf7f4568d957   3 weeks ago      78.1MB
+hello-world              latest        e2ac70e7319a   6 months ago     10.1kB
+
+===== docker exec cpro sh -c dpkg -l | grep cprocsp =====
+ii  cprocsp-compat-debian       1.0.0-1                                 all          CryptoPro CSP compatibility extension for non-LSB Debian/Ubuntu
+ii  cprocsp-curl-64             5.0.13800-7                             amd64        CryptoPro cURL shared library and application. Build 13800.
+ii  cprocsp-pki-cades-64        2.0.15700-1                             amd64        CryptoPro ECP SDK
+ii  lsb-cprocsp-base            5.0.13800-7                             all          CryptoPro CSP directories and scripts. Build 13800.
+ii  lsb-cprocsp-ca-certs        5.0.13800-7                             all          CryptoPro CA certificates. Build 13800.
+ii  lsb-cprocsp-capilite-64     5.0.13800-7                             amd64        CryptoPro CSP. CryptoAPI Lite libraries and applications. Build 13800.
+ii  lsb-cprocsp-kc1-64          5.0.13800-7                             amd64        CryptoPro CSP KC1. Build 13800.
+ii  lsb-cprocsp-rdr-64          5.0.13800-7                             amd64        CryptoPro CSP common libraries and utilities. Build 13800.
+
+===== docker exec cpro cpconfig -license -view =====
+License validity:
+5050N4003001BT72MA83QF3T0
+Expires: 94 day(s)
+License type: Demo.
+
+===== docker exec cpro certmgr -list -store uMy =====
+Certmgr Ver:5:0.13800 OS:Linux CPU:AMD64 (c) "Crypto-Pro", 2007-2026.
+Program for managing certificates, CRLs and stores.
+=============================================================================
+1-------
+Issuer              : OGRN=1234567890123, INN=001234567890, STREET=ул. Сущёвский вал д. 18, C=RU, S=г. Москва, L=Москва, O="ООО ""КРИПТО-ПРО""", CN="Тестовый УЦ ООО ""КРИПТО-ПРО"""
+Subject             : CN=lab-test, O=Lab1
+Serial              : 0x7C003C6B4F45F7C42487BA8CF70016003C6B4F
+SHA1 Thumbprint     : 52e2e3ef31fe962fadd1275b6a7d2143bb8e12b3
+SubjectKeyID        : bb0a87560278f9d9b206323e436c69145a2d8f9f
+Signature Algorithm : GOST R 34.11-2012/34.10-2012 256 bit
+PublicKey Algorithm : GOST R 34.10-2012 256 bit (512 bits)
+Not valid before    : 30/09/2026 13:53:32 UTC
+Not valid after     : 30/11/2026 14:03:32 UTC
+PrivateKey Link     : Yes                 
+Container           : HDIMAGE\\labcert2.000\A2F3
+Provider Name       : Crypto-Pro GOST R 34.10-2012 KC1 CSP
+Provider Info       : Provider Type: 80, Key Spec: 1, Flags: 0x1
+OCSP URL            : http://testgost2012.cryptopro.ru/ocsp2012g/ocsp.srf
+OCSP URL            : http://testgost2012.cryptopro.ru/ocsp2012gst/ocsp.srf
+CA cert URL         : http://testgost2012.cryptopro.ru/CertEnroll/testgost2012(22).crt
+CA cert URL         : http://testgost2012.cryptopro.ru/CertEnroll/testroot.p7b
+CDP                 : http://testgost2012.cryptopro.ru/CertEnroll/!0422!0435!0441!0442!043e!0432!044b!0439%20!0423!0426%20!041e!041e!041e%20!0022!041a!0420!0418!041f!0422!041e-!041f!0420!041e!0022(22).crl
+CDP                 : http://testgost2012.cryptopro.ru/CertEnroll/testgost2012(22).crl
+=============================================================================
+
+[ErrorCode: 0x00000000]
+
+===== docker exec client1 ipa-getcert list =====
+Error response from daemon: No such container: client1
+
+===== docker exec ipa ipa host-find =====
+---------------
+3 hosts matched
+---------------
+  Host name: client01.lab.test
+  Platform: x86_64
+  Operating system: 5.15.0-139-generic
+  Certificate: MIIFFTCCA32gAwIBAgIBCzANBgkqhkiG9w0BAQsFADAzMREwDwYDVQQKDAhMQUIuVEVTVDEeMBwGA1UEAwwVQ2VydGlmaWNhdGUgQXV0aG9yaXR5MB4XDTI2MDkzMDE3MTk0M1oXDTI4MDkzMDE3MTk0M1owLzERMA8GA1UECgwITEFCLlRFU1QxGjAYBgNVBAMMEWNsaWVudDAxLmxhYi50ZXN0MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAqyI42gxTQLpgvyTWRMTRhkOKi00r53xSDmcf58e5+QJ+VIP9l4KthxsLVXwtaowfbRbmsmPJ211vdNAByaCgg49z569w03WsFOQMnMaqqUnuMwDxWGJrOTWIlFaBLkq6E2d6ljafi6U+DOPFU74+iQSy8X60ICIBDqhe1d0uDtnPPlAmHSJOOHrIJPqS5jcHCp4OKKWdMMlB9QJMu4ty4xlFbQoqR8Qs7qItFfomrxR5d/bE2fYhoa1mWYjDDebzA2TVQ3Rb6FSy/eVbgfsPuANEtT069qGetu/xgKyLJNWJcqfxFkpk0yEmE7myWcDBId6priDdj5daO1P+9ulRTwIDAQABo4IBtjCCAbIwHwYDVR0jBBgwFoAU2TTc5LTSLn9J0NhaGHvun/HBoCAwOgYIKwYBBQUHAQEELjAsMCoGCCsGAQUFBzABhh5odHRwOi8vaXBhLWNhLmxhYi50ZXN0L2NhL29jc3AwDgYDVR0PAQH/BAQDAgTwMB0GA1UdJQQWMBQGCCsGAQUFBwMBBggrBgEFBQcDAjBzBgNVHR8EbDBqMGigMKAuhixodHRwOi8vaXBhLWNhLmxhYi50ZXN0L2lwYS9jcmwvTWFzdGVyQ1JMLmJpbqI0pDIwMDEOMAwGA1UECgwFaXBhY2ExHjAcBgNVBAMMFUNlcnRpZmljYXRlIEF1dGhvcml0eTAdBgNVHQ4EFgQUF5Jk6kEqH2koSxCZPxS/JOSAFkYwgY8GA1UdEQSBhzCBhIIRY2xpZW50MDEubGFiLnRlc3SgLwYKKwYBBAGCNxQCA6AhDB9ob3N0L2NsaWVudDAxLmxhYi50ZXN0QExBQi5URVNUoD4GBisGAQUCAqA0MDKgChsITEFCLlRFU1ShJDAioAMCAQGhGzAZGwRob3N0GxFjbGllbnQwMS5sYWIudGVzdDANBgkqhkiG9w0BAQsFAAOCAYEAI3cDsnkzo78LWJ447aCw2h+ogKdyl8hRoI0cdb/thfs5S9Fknai+oH5ueQqKiSN3pSFEJp0SkZLYfbNTHusUfMlYFnNNJ/kUZDJkkheSc9QHOZS929BE6TySoWePr/u0AWLctqUZbRFvkXMiZUGsMo/wZA4DSmRJPP1mhupqYYNhGzIw4w3fiG9jsXUfvZrVBwMIzScUX0eUOs59921qvKo8N/JqdYfQm0Lqeux2bS2ddkSoPt9InAKeBMMpl/0IZ1ytm3PADLYgTcP7lDYCM6Z2QwZpokz+dPjGbZdqQpnuGwZEPmkDwckmLJzD8Ox90vhwZc1a7vN8BBWwLiUuF1bv/NHetzSQ5jL4r5kVt+Gq1f9m33pdg3MCDBXTgh8nJGMOhBWACfF3V9MZaT+EmQadpb26dh9Z/wEgyHF+ii3hnkMzt+iK2Hlquop7Ad3GdGq/96woo7vOJVxMlCYum03NW6uqzN9qb8vCXiv545LjXnsBjhPr+r+knroyZYYv
+  Subject: CN=client01.lab.test,O=LAB.TEST
+  Serial Number: 11
+  Serial Number (hex): 0xB
+  Issuer: CN=Certificate Authority,O=LAB.TEST
+  Not Before: Wed Sep 30 17:19:43 2026 UTC
+  Not After: Sat Sep 30 17:19:43 2028 UTC
+  Fingerprint (SHA1): e5:63:61:e1:d9:7c:64:4f:16:38:a1:52:f2:37:82:76:26:c9:4c:0c
+  Fingerprint (SHA256): 58:da:d5:50:fc:f3:8c:85:1b:73:42:0e:ff:88:e7:5b:dd:3c:0a:37:77:20:3c:aa:a1:c4:03:9a:02:c9:0e:c7
+  Principal name: host/client01.lab.test@LAB.TEST
+  Principal alias: host/client01.lab.test@LAB.TEST
+
+  Host name: client02.lab.test
+  Platform: x86_64
+  Operating system: 5.15.0-139-generic
+  Principal name: host/client02.lab.test@LAB.TEST
+  Principal alias: host/client02.lab.test@LAB.TEST
+
+  Host name: ipa.lab.test
+  Principal name: host/ipa.lab.test@LAB.TEST
+  Principal alias: host/ipa.lab.test@LAB.TEST
+----------------------------
+Number of entries returned 3
+----------------------------

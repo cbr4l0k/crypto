@@ -1,4 +1,3 @@
-from multiprocessing import Pool, cpu_count
 from Crypto.Cipher import AES
 import hashlib
 

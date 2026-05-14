@@ -1,0 +1,25 @@
+services:
+  server:
+    build: { context: ., target: server }
+    env_file: .env
+    environment:
+      HOST: 0.0.0.0
+
+  client:
+    build: { context: ., target: client }
+    env_file: .env
+    environment:
+      SERVER_HOST: server
+    depends_on: [server]
+
+  tshark:
+    build:
+      dockerfile_inline: |
+        FROM alpine:3.20
+        RUN apk add --no-cache tshark
+    network_mode: service:server
+    cap_add: [NET_RAW, NET_ADMIN]
+    command: tshark -i eth0 -f udp -P -w /captures/capture.pcapng
+    volumes:
+      - ./captures:/captures
+    depends_on: [server]

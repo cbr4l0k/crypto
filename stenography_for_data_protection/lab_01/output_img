@@ -1,0 +1,89 @@
+{
+    "attrs": [
+        307
+    ],
+    "data": {
+        "nodes": {
+            "links": {
+                "149": {
+                    "from": 302,
+                    "id": 149,
+                    "to": 304
+                },
+                "150": {
+                    "from": 305,
+                    "id": 150,
+                    "to": 300
+                },
+                "151": {
+                    "from": 306,
+                    "id": 151,
+                    "to": 301
+                }
+            },
+            "nodes": {
+                "151": {
+                    "attrs": [
+                        300,
+                        301,
+                        302
+                    ],
+                    "data": null,
+                    "id": 151,
+                    "name": "hex.builtin.nodes.data_access.read.header",
+                    "pos": {
+                        "x": 318.0,
+                        "y": 133.0
+                    },
+                    "type": "hex.builtin.nodes.data_access.read"
+                },
+                "152": {
+                    "attrs": [
+                        304
+                    ],
+                    "data": {
+                        "name": "",
+                        "type": 2
+                    },
+                    "id": 152,
+                    "name": "hex.builtin.nodes.custom.output.header",
+                    "pos": {
+                        "x": 530.0,
+                        "y": 133.0
+                    },
+                    "type": "hex.builtin.nodes.custom.output"
+                },
+                "154": {
+                    "attrs": [
+                        305
+                    ],
+                    "data": {
+                        "input": "0x00"
+                    },
+                    "id": 154,
+                    "name": "hex.builtin.nodes.constants.int.header",
+                    "pos": {
+                        "x": 129.0,
+                        "y": 108.0
+                    },
+                    "type": "hex.builtin.nodes.constants.int"
+                },
+                "155": {
+                    "attrs": [
+                        306
+                    ],
+                    "data": null,
+                    "id": 155,
+                    "name": "hex.builtin.nodes.data_access.size.header",
+                    "pos": {
+                        "x": 120.0,
+                        "y": 200.0
+                    },
+                    "type": "hex.builtin.nodes.data_access.size"
+                }
+            }
+        }
+    },
+    "name": "Image Source",
+    "type": "hex.builtin.nodes.custom.custom"
+}

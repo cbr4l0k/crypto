@@ -155,3 +155,10 @@ ipython_config.py
 
 # == My personal ignore list
 basic_course_of_mathematics_for_cryptography/**/*.pdf
+
+# third-party / vendored (re-download when needed)
+stenography_for_data_protection/ImHex/
+stenography_for_data_protection/imhex-sdk/
+stenography_for_data_protection/*.tar.gz
+# build output
+**/target/

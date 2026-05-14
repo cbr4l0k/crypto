@@ -1,0 +1,10 @@
+[package]
+name = "stego-lab"
+version = "0.1.0"
+edition = "2024"
+description = "BMP steganography lab: LSB and spatial-domain F5 (skeleton)"
+publish = false
+
+[dependencies]
+clap = { version = "4.5", features = ["derive"] }
+rand = { version = "0.8.5", features = ["std", "std_rng"] }

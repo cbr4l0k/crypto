@@ -1,0 +1,51 @@
+name: lab01
+
+networks:
+    labnet:
+        ipam:
+            config:
+                - subnet: 172.28.0.0/24
+
+services:
+    ipa:
+        image: freeipa/freeipa-server:almalinux-9
+        container_name: ipa
+        hostname: ipa.lab.test
+        privileged: true
+        sysctls:
+            - net.ipv6.conf.all.disable_ipv6=0
+        volumes:
+            - ./ipa-data:/data
+            - ./httpd-no-privatetmp.conf:/usr/lib/systemd/system/httpd.service.d/zz-no-privatetmp.conf:ro
+        command: >
+            ipa-server-install -U
+            --domain=lab.test --realm=LAB.TEST
+            --ds-password=LabPass12345 --admin-password=LabPass12345
+            --no-ntp --no-host-dns
+        networks:
+            labnet:
+                ipv4_address: 172.28.0.10
+
+    client01:
+        build: ./client
+        container_name: client01 
+        hostname: client01.lab.test
+        privileged: true
+        tmpfs: [/run, /tmp]
+        extra_hosts:
+            - "ipa.lab.test:172.28.0.10"
+        networks:
+            labnet:
+                ipv4_address: 172.28.0.11
+
+    client02:
+        build: ./client
+        container_name: client02
+        hostname: client02.lab.test
+        privileged: true
+        tmpfs: [/run, /tmp]
+        extra_hosts:
+            - "ipa.lab.test:172.28.0.10"
+        networks:
+            labnet:
+                ipv4_address: 172.28.0.12
