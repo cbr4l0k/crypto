@@ -185,6 +185,51 @@ $ c_1 = "Enc"(m_1), quad m_1 = 2230, quad c_1 = (564, 1040) $
 
 Find $m'$, given that $m' = "Dec"(c')$ and $c' = (1732, 1567)$.
 
+
+#block(inset: 0.8em, stroke: 0.5pt + gray, radius: 4pt)[
+  #strong[Solution:]
+
+  Organizing what we know:
+
+  $
+  &x_1=97, &k_e_1=1669, &y_1 = 239 \
+  &x_2=2230, &k_e_2= 564, &y_2 = 1040 \
+  &x_3= space ? space, &k_e_3= 1732, &y_3 = 1567 \
+  $
+
+  Where $x_j$ is the $j$-th plaintext, $k_e_j$ the ephemeral key component,
+  and $y_j$ the ciphertext component.
+
+  In decryption form, the two known pairs give:
+
+  $
+  239  &eq.triple (1669)^d dot 97   " (mod " p ")" \
+  1040 &eq.triple (564)^d dot 2230  " (mod " p ")" \
+  $
+
+  The direct approach is brute-forcing $d in {1, dots, p-2}$ against both
+  equations. But because of the homomorphic property of ElGamal (a feature
+  not a bug most of the time), by multiplying the first equation one by the
+  second one  by the inverse of the first one (division) we can solve for
+  $y_3$:
+
+  $
+   1040 dot 239^"-1"  &eq.triple (564 dot 1669^"-1")^d dot (2230 dot 97^"-1") " (mod " p ")" \
+   1567  &eq.triple (1732)^d dot (2313) " (mod " p ")" \
+  $
+
+  An because we know $y_3 = (k_e_3)^d dot x_3$ we can conclude that
+  $x=2313$.
+
+
+  Is relevant to mention that this is only something that is valid
+  because of the already existing $x_3 = frac(x_2,x_1)$ relationship.
+  Homomorphic encryptions are used for situations like federated lerning,
+  when two parties need to train a model under some data, but they can't
+  share the data between each other, the relationship between the points is
+  kept, but the actual values are hiden from each other.
+]
+
 #pagebreak()
 
 = Problem 4. Protocol on elliptic curves. (1 point)
