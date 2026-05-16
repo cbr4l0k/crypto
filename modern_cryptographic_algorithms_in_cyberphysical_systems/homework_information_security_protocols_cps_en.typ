@@ -1,6 +1,7 @@
 #set page(paper: "a4", margin: (x: 2.4cm, y: 2.2cm))
 #set text(size: 11pt, lang: "en")
-#set text(size: 11pt, lang: "en", font: "FiraCode Nerd Font")
+#set text(size: 11pt, lang: "en", font: "FiraCode Nerd Font", hyphenate:
+false)
 #set par(justify: true, leading: 0.65em)
 #set heading(numbering: none)
 #show math.equation: set text(font: "Fira Math")
@@ -59,6 +60,9 @@
 
 Solutions must be submitted in PDF format to
 #link("mailto:isnitkin@itmo.ru")[isnitkin\@itmo.ru].
+
+#show link: set text(fill: rgb("#0645AD"))
+#show link: underline
 
 The submission deadline is 23:59 on 17.05.2026.
 
@@ -149,44 +153,6 @@ The adversary Eve, who is not an employee of the organization, chooses a user $u
 
 _The probability calculation must be carried out for the specific set of employees' public keys._
 
-#block(inset: 0.8em, stroke: 0.5pt + gray, radius: 4pt)[
-  #set par(justify: false)
-
-  #strong[Situation chart, not a solution:]
-
-  #align(center)[
-    #grid(
-      columns: (1fr, auto, 1fr, auto, 1fr),
-      gutter: 0.8em,
-      align: center,
-      [
-        #block(width: 100%, inset: 0.55em, stroke: 0.5pt + luma(170), radius: 4pt)[
-          #strong[Prime pool]\
-          $k$ available primes\
-          $k < 2n$
-        ]
-      ],
-      [$arrow.r$],
-      [
-        #block(width: 100%, inset: 0.55em, stroke: 0.5pt + luma(170), radius: 4pt)[
-          #strong[RSA setup]\
-          $n$ employee moduli\
-          each $N_i = p_i q_i$\
-          $p_i != q_i$
-        ]
-      ],
-      [$arrow.r$],
-      [
-        #block(width: 100%, inset: 0.55em, stroke: 0.5pt + luma(170), radius: 4pt)[
-          #strong[Public keys]\
-          $(e_i, N_i)$ visible\
-          all public keys distinct
-        ]
-      ],
-    )
-  ]
-
-  #v(0.8em)
 
   #table(
     columns: (1.25fr, 2.2fr),
@@ -199,7 +165,6 @@ _The probability calculation must be carried out for the specific set of employe
     [Eve's view], [Eve sees the public keys and then a uniformly random user $u$ is chosen.],
     [When a selected user is vulnerable], [The selected user's $N_u$ has a factor that can be recovered from the public list of employee moduli.],
   )
-]
 
 #block(inset: 0.8em, stroke: 0.5pt + gray, radius: 4pt)[
   #strong[Solution:]
@@ -240,6 +205,37 @@ $ s = ("sk"_i + r_1 + x) ("mod" q). $
 At the final stage of the protocol, he sends the values $R_1$, $R_2$, and $s$ to Bob.
 
 Show how Bob can identify the user who sent him these values.
+
+#block(inset: 0.8em, stroke: 0.5pt + gray, radius: 4pt)[
+  #strong[Solution:]
+
+  Say Pedro wants to send a message to Bob. He starts by generating his pair
+  $(U_p, "PK"_p)$ where $"PK"_p = ["sk"_p]G$. He then picks two fresh random
+  values $r_1, r_2 in ZZ_q$, computes $R_1 = [r_1]G$ and $R_2 = [r_2]G$, and
+  using the coordinate map
+
+  $ X: (x,y) -> x $
+
+  builds $s = "sk"_p + r_1 + X([r_2]"PK"_b) space ("mod" q)$. He sends
+  $(R_1, R_2, s)$ to Bob.
+
+  Bob receives the tuple and works through the following steps.
+
+  1. He recovers $x$ by computing $["sk"_b]R_2 = ["sk"_b][r_2]G = [r_2]"PK"_b$
+     and applying $X$. He can do this because $R_2$ was built from his own
+     public key and a scalar; multiplying by $"sk"_b$ undoes the blinding.
+
+  2. Subtracting $x$ from $s$ gives:
+     $ s - x eq.triple "sk"_p + r_1 space ("mod" q) $
+
+  3. Since elliptic curve points form an abelian group, $[a]G + [b]G =
+     [a+b]G$. So Bob can compute $[s-x]G = ["sk"_p + r_1]G$ without ever
+     learning $"sk"_p$ directly; sending $"sk"_p$ in the clear would defeat
+     the whole point.
+
+  4. He then checks $[s-x]G$ against $"PK"_i + R_1$ for every user $i$ in
+     the public database. When he finds a match, he has identified the sender.
+]
 
 #pagebreak()
 
