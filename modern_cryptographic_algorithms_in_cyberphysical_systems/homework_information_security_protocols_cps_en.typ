@@ -5,6 +5,34 @@
 #set heading(numbering: none)
 #show math.equation: set text(font: "Fira Math")
 
+#import "@preview/codly:1.3.0": *
+#import "@preview/codly-languages:0.1.10": *
+
+#show: codly-init.with()
+
+#let langs = codly-languages
+#langs.insert("sage", (
+  name: "sage",
+  icon: [],
+  color: rgb("#3572A5"),
+))
+
+#codly(
+  languages: langs,
+  aliases: (
+    sage: "py",
+  ),
+
+  zebra-fill: none,
+  fill: luma(250),
+  stroke: 0.5pt + luma(210),
+  radius: 4pt,
+  inset: 0.45em,
+  display-icon: true,
+  breakable: true,
+)
+
+
 #align(center)[
   #text(size: 18pt)[Homework]
 
@@ -121,6 +149,63 @@ The adversary Eve, who is not an employee of the organization, chooses a user $u
 
 _The probability calculation must be carried out for the specific set of employees' public keys._
 
+#block(inset: 0.8em, stroke: 0.5pt + gray, radius: 4pt)[
+  #set par(justify: false)
+
+  #strong[Situation chart, not a solution:]
+
+  #align(center)[
+    #grid(
+      columns: (1fr, auto, 1fr, auto, 1fr),
+      gutter: 0.8em,
+      align: center,
+      [
+        #block(width: 100%, inset: 0.55em, stroke: 0.5pt + luma(170), radius: 4pt)[
+          #strong[Prime pool]\
+          $k$ available primes\
+          $k < 2n$
+        ]
+      ],
+      [$arrow.r$],
+      [
+        #block(width: 100%, inset: 0.55em, stroke: 0.5pt + luma(170), radius: 4pt)[
+          #strong[RSA setup]\
+          $n$ employee moduli\
+          each $N_i = p_i q_i$\
+          $p_i != q_i$
+        ]
+      ],
+      [$arrow.r$],
+      [
+        #block(width: 100%, inset: 0.55em, stroke: 0.5pt + luma(170), radius: 4pt)[
+          #strong[Public keys]\
+          $(e_i, N_i)$ visible\
+          all public keys distinct
+        ]
+      ],
+    )
+  ]
+
+  #v(0.8em)
+
+  #table(
+    columns: (1.25fr, 2.2fr),
+    stroke: 0.5pt + luma(190),
+    inset: 0.45em,
+    [#strong[Part of the story]], [#strong[Meaning]],
+    [Primes on flash drive], [Yuri has fewer than two fresh primes per employee.],
+    [Each employee's RSA modulus], [Every $N_i$ is still a product of two distinct primes, so no modulus is invalid by itself.],
+    [Distinct public keys], [The pairs $(e_i, N_i)$ are different; this does not guarantee that the prime factors inside different $N_i$ are all different.],
+    [Eve's view], [Eve sees the public keys and then a uniformly random user $u$ is chosen.],
+    [When a selected user is vulnerable], [The selected user's $N_u$ has a factor that can be recovered from the public list of employee moduli.],
+  )
+]
+
+#block(inset: 0.8em, stroke: 0.5pt + gray, radius: 4pt)[
+  #strong[Solution:]
+
+]
+
 #pagebreak()
 
 = Problem 3. Dangerous homomorphism. (2 points)
@@ -182,6 +267,86 @@ If $x = y$ or the check in Step 4 fails, Bob wins.
 
 If $x eq.not y$, Alice wins.
 
-Can Alice substitute the commitment and cheat Bob? If so, how? Can Bob guarantee himself a win? If so, how? Which properties of the commitment scheme are violated in this protocol?
+1. Can Alice substitute the commitment and cheat Bob? If so, how?
+2. Can Bob guarantee himself a win? If so, how?
+3. Which properties of the commitment scheme are violated in this protocol?
 
-Clearly, in their attempts to cheat each other, Alice and Bob may use only efficient computations.
+#strong[Note:] Clearly, in their attempts to cheat each other, Alice and Bob may use only efficient computations.
+
+#block(inset: 0.8em, stroke: 0.5pt + gray, radius: 4pt)[
+  #strong[Solution:]
+
+  The protocol tries to use $C = (x g)^r mod p$ as a commitment to
+  $x in {1,2}$. For coin flipping this commitment must be both binding
+  for Alice and hiding from Bob.
+
+  #underline[Alice can cheat:]
+
+  Alice is allowed to choose $r = p - 1 = 809628$. Then, by Fermat's
+  little theorem, for both possible values of $x$:
+
+  $
+  (x g)^(p - 1) eq.triple 1 " (mod " p ")"
+  $
+
+  because neither $g$ nor $2g$ is divisible by the prime $p$. Therefore
+  the same commitment
+
+  $
+  C = 1
+  $
+
+  has two valid openings:
+
+  $
+  C = (1 dot g)^(p - 1) eq.triple (2 dot g)^(p - 1) eq.triple 1
+    " (mod " p ")".
+  $
+
+  So Alice sends $C=1$, waits for Bob's value $y$, and then opens the
+  commitment as $x = 3 - y$ with $r=p-1$. The check passes, and since
+  $x eq.not y$, Alice wins. Thus the commitment is not binding.
+
+  #underline[Bob cannot always guarantee a win, but hiding is broken:]
+
+  The concrete parameters also leak information about $x$. The value
+  $g = 876$ is a generator of $ZZ_p^*$, so it is a quadratic non-residue:
+
+  $
+  g^((p - 1) / 2) eq.triple -1 " (mod " p ")".
+  $
+
+  Also,
+
+  $
+  2^((p - 1) / 2) eq.triple -1 " (mod " p ")",
+  $
+
+  hence $2g$ is a quadratic residue, because the product of two
+  non-residues is a residue. Therefore:
+
+  $
+  (2g)^r " is always a quadratic residue, while " g^r
+  " is a residue iff " r " is even."
+  $
+
+  Bob can compute the Legendre symbol $C^((p-1)/2) mod p$ efficiently.
+  If the result is $-1$, he knows for certain that $x=1$, so he sends
+  $y=1$ and wins.
+
+  However, if $C$ is a quadratic residue, Bob cannot always distinguish
+  whether it came from $x=1$ with even $r$, or from $x=2$. For example,
+  the commitment $C=1$ has valid openings for both $x=1$ and $x=2$, as
+  shown above. Hence Bob does not have a strategy that guarantees a win
+  for every valid commitment.
+
+  #underline[Violated properties:]
+
+  The binding property is violated completely, because Alice can produce
+  one commitment with two valid openings and choose the winning opening
+  after Bob sends $y$.
+
+  The hiding property is also violated, because Bob can efficiently learn
+  partial information about $x$ from the Legendre symbol of $C$. In
+  particular, a non-residue commitment proves that $x=1$.
+]
