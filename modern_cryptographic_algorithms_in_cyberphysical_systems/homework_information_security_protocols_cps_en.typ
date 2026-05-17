@@ -1,7 +1,6 @@
 #set page(paper: "a4", margin: (x: 2.4cm, y: 2.2cm))
 #set text(size: 11pt, lang: "en")
-#set text(size: 11pt, lang: "en", font: "FiraCode Nerd Font", hyphenate:
-false)
+#set text(size: 11pt, lang: "en", font: "FiraCode Nerd Font", hyphenate: false)
 #set par(justify: true, leading: 0.65em)
 #set heading(numbering: none)
 #show math.equation: set text(font: "Fira Math")
@@ -134,6 +133,10 @@ $ x^2 eq.triple y^2 ("mod" N)";  but,  "x eq.triple.not y ("mod" N) $
   a &eq.triple 48207 space ("mod" N)\
   $
 
+  And *just to check* that my algebra was right:
+
+
+
 ```sage
   power_mod(b,2,N)                      # out: 86427567
   power_mod(a,2,N)                      # out: 86427567
@@ -154,20 +157,127 @@ The adversary Eve, who is not an employee of the organization, chooses a user $u
 _The probability calculation must be carried out for the specific set of employees' public keys._
 
 
-  #table(
-    columns: (1.25fr, 2.2fr),
-    stroke: 0.5pt + luma(190),
-    inset: 0.45em,
-    [#strong[Part of the story]], [#strong[Meaning]],
-    [Primes on flash drive], [Yuri has fewer than two fresh primes per employee.],
-    [Each employee's RSA modulus], [Every $N_i$ is still a product of two distinct primes, so no modulus is invalid by itself.],
-    [Distinct public keys], [The pairs $(e_i, N_i)$ are different; this does not guarantee that the prime factors inside different $N_i$ are all different.],
-    [Eve's view], [Eve sees the public keys and then a uniformly random user $u$ is chosen.],
-    [When a selected user is vulnerable], [The selected user's $N_u$ has a factor that can be recovered from the public list of employee moduli.],
-  )
-
 #block(inset: 0.8em, stroke: 0.5pt + gray, radius: 4pt)[
   #strong[Solution:]
+
+  The vulnerability here is the
+  #link("http://www.loyalty.org/~schoen/rsa/")[common factor attack];.
+  If two users share a prime factor in their moduli, computing $gcd(N_i,
+  N_j)$ immediately reveals it. From there, the second factor follows by
+  division, and the private key is reconstructed from $(p, q, phi(N), e)$
+  without any further effort.
+
+  Before deriving the probability, it helps to look at a small example.
+  For $n = 5$ users with the prime pool $P = {A,B,C,D,E,F,G,H,I}$,
+  $abs(P) = 2n - 1 = 9$ (the maximum allowed by $k < 2n$):
+
+  #columns(2)[
+
+  In this configuration only $N_1$ and $N_5$ are exposed: they share the
+  prime $A$, so a single $gcd$ breaks both. This is the best case — one
+  collision, two victims.
+
+  #colbreak()
+
+  $
+  &N_1 = A dot B \
+  &N_2 = C dot D \
+  &N_3 = E dot F \
+  &N_4 = G dot H \
+  &N_5 = I dot A && (#footnote[Prime repeated due to exhausted pool.])
+  $
+
+  ]
+
+  The worst case is the other extreme — all moduli built around the same
+  prime:
+
+  #columns(2)[
+
+  $
+  N_1 = A dot B \
+  N_2 = A dot C \
+  N_3 = A dot D \
+  N_4 = A dot E \
+  N_5 = A dot F
+  $
+
+  #colbreak()
+
+  Here every user is vulnerable. A single $gcd$ against any pair exposes
+  $A$, and from there all five moduli factor immediately.
+
+  ]
+
+  Since each key generation produces a different collision pattern, the
+  probability depends on how many users end up affected. The boundary cases
+  bound the range:
+
+  #underline[Best case:] One prime is reused across exactly two moduli.
+  Eve picks a random user, and exactly two of the $n$ users are vulnerable:
+
+  $ P("Eve factors" N_u) = 2/n $
+
+  #underline[Worst case:] One prime appears in every modulus. All users
+  are exposed:
+
+  $ P("Eve factors" N_u) = 1 $
+
+  #underline[General case:] For any collision pattern where $j$ users
+  share at least one prime factor with another user:
+
+  $
+  xi = abs({ i : exists j != i " such that " 1 < gcd(N_i, N_j) < N_i })
+  space \
+  P("Eve factors" N_u) = xi/n
+  $
+
+  #strong[Note:] For $n = 1$ the constraint $k < 2$ forces $k = 1$, which
+  is not enough to construct an RSA modulus. The scheme cannot be
+  instantiated at all.
+
+  In the instructions is stated to actually use a set of public keys, but
+  there's no instruction in where to find this set. Therefore I ended up
+  using the set found in
+  #link("http://www.loyalty.org/~schoen/rsa/challenge.zip")[this link]. The
+  following is the code for my solution:
+
+
+  ```python
+from Crypto.PublicKey import RSA
+from math import gcd
+keys = {}
+n = 100
+for i in range(1, n+1):
+    with open(f"{i}.pem", "r") as f:
+        pem = f.read()
+        keys[i] = RSA.import_key(pem)
+vulnerable = {}
+for i in range(1, n+1):
+    for j in range(i + 1, n+1):
+        p = gcd(keys[i].n, keys[j].n)
+        if p > 1:
+            vulnerable[i] = p
+            vulnerable[j] = p
+xi = len(vulnerable)
+print(f"P(Eve factors N_u) = {xi}/{n} = {len(vulnerable) / n}")
+for i, p in vulnerable.items():
+    key = keys[i]
+    q = key.n // p
+    phi = (p - 1) * (q - 1)
+    d = pow(key.e, -1, phi)
+    cracked_key = RSA.construct((key.n, key.e, d, p, q))
+    with open(f"{i}_cracked.pem", "wb") as f:
+        data = cracked_key.export_key()
+        f.write(data)
+  ```
+  And after running the script, we get a probability of $ P("Eve factors"
+  N_u) = 0.12 $
+
+
+#figure(
+image("./assets/output_run.png", width: 80%),
+)
 
 ]
 
@@ -219,7 +329,7 @@ Find $m'$, given that $m' = "Dec"(c')$ and $c' = (1732, 1567)$.
   $
 
   An because we know $y_3 = (k_e_3)^d dot x_3$ we can conclude that
-  $x=2313$.
+  $x_3=2313$.
 
 
   Is relevant to mention that this is only something that is valid
@@ -273,8 +383,8 @@ Show how Bob can identify the user who sent him these values.
   2. Subtracting $x$ from $s$ gives:
      $ s - x eq.triple "sk"_p + r_1 space ("mod" q) $
 
-  3. Since elliptic curve points form an abelian group, $[a]G + [b]G =
-     [a+b]G$. So Bob can compute $[s-x]G = ["sk"_p + r_1]G$ without ever
+  3. Since elliptic curve points form an abelian group $ [a]G + [b]G =
+     [a+b]G $ So Bob can compute $[s-x]G = ["sk"_p + r_1]G$ without ever
      learning $"sk"_p$ directly; sending $"sk"_p$ in the clear would defeat
      the whole point.
 
@@ -317,9 +427,14 @@ If $x eq.not y$, Alice wins.
 #block(inset: 0.8em, stroke: 0.5pt + gray, radius: 4pt)[
   #strong[Solution:]
 
-  The protocol tries to use $C = (x g)^r mod p$ as a commitment to
-  $x in {1,2}$. For coin flipping this commitment must be both binding
-  for Alice and hiding from Bob.
+  The protocol described here is an modified version of the one presented
+  in #link("https://www.cs.cmu.edu/~mblum/research/pdf/coin/")[
+  `Coin Flipping by Telephone`
+  ], used to show how to parties can relay on a commitment (in our case $C
+  = (x g)^r mod p", " x in {1,2}$) to guarantee the validity of a prediction; where one
+  party makes a prediction on the outcome of an action the other party is
+  going perform. For this commitment to be valid, we must ensure it is
+  *binding for Alice* and *hiding from Bob*.
 
   #underline[Alice can cheat:]
 
@@ -346,7 +461,7 @@ If $x eq.not y$, Alice wins.
 
   So Alice sends $C=1$, waits for Bob's value $y$, and then opens the
   commitment as $x = 3 - y$ with $r=p-1$. The check passes, and since
-  $x eq.not y$, Alice wins. Thus the commitment is not binding.
+  $x eq.not y$, Alice wins. Thus the commitment *is not binding*.
 
   #underline[Bob cannot always guarantee a win, but hiding is broken:]
 
@@ -367,8 +482,8 @@ If $x eq.not y$, Alice wins.
   non-residues is a residue. Therefore:
 
   $
-  (2g)^r " is always a quadratic residue, while " g^r
-  " is a residue iff " r " is even."
+  (2g)^r eq.triple y^2 " (mod "p") always; but, "g^r eq.triple y^2 " (mod "p")"
+  arrow.l.r.double.long r eq.triple 0 " (mod "2")"
   $
 
   Bob can compute the Legendre symbol $C^((p-1)/2) mod p$ efficiently.
@@ -391,3 +506,8 @@ If $x eq.not y$, Alice wins.
   partial information about $x$ from the Legendre symbol of $C$. In
   particular, a non-residue commitment proves that $x=1$.
 ]
+
+#pagebreak()
+
+#bibliography("resources.bib", full: true, style: "mla-8", title:
+"Resources")
