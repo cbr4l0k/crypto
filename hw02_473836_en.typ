@@ -68,6 +68,9 @@ A description of the method can be found, for example, in section 5.3 at the
 
 #block(inset: 0.8em, stroke: 0.5pt + gray, radius: 4pt)[
 #strong[Solution:]
+#link("https://github.com/cbr4l0k/modern_cryptographic_algorithms/blob/main/assets/labs/01_encryption_is_super.ipynb")[
+[EN]
+]
 
 #strong[Resources:] @berkovits_factoring_1982, @noauthor_possible_2021, @s_answer_2021
 ]
