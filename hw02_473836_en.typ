@@ -105,8 +105,7 @@ $B = 26699295561$, where $B = g^b "mod" p$
 
 You can familiarize yourself with the Pohlig-Hellman algorithm at the
 #link("https://cacr.uwaterloo.ca/hac/about/chap3.pdf")[link].
-The use of library functions that implement discrete logarithm algorithms is
-prohibited in the programming implementations.
+The use of library functions that implement discrete logarithm algorithms is prohibited in the programming implementations.
 
 #block(inset: 0.8em, stroke: 0.5pt + gray, radius: 4pt)[
 #strong[Solution:]
@@ -116,7 +115,8 @@ prohibited in the programming implementations.
 [RU]
 ]
 
-#strong[Resources:] @bill_buchanan_obe_solving_2018
+#strong[Resources:] @bill_buchanan_obe_solving_2018,
+@menezes_handbook_2018[alg. ~3.63]
 ]
 #pagebreak(weak: true)
 
