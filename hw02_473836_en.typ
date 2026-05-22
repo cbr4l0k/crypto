@@ -73,7 +73,8 @@ A description of the method can be found, for example, in section 5.3 at the
 #link("https://github.com/cbr4l0k/modern_cryptographic_algorithms/blob/main/assets/labs/ru/01_encryption_is_super_ru.ipynb")[
 [RU]]
 
-#strong[Resources:] @berkovits_factoring_1982, @noauthor_possible_2021, @s_answer_2021
+#strong[Resources:] @berkovits_factoring_1982, @noauthor_possible_2021,
+@s_answer_2021, @menezes_handbook_2018[chap. ~8.2.2 vii]
 ]
 #pagebreak(weak: true)
 
@@ -115,7 +116,7 @@ prohibited in the programming implementations.
 [RU]
 ]
 
-#strong[Resources:]
+#strong[Resources:] @bill_buchanan_obe_solving_2018
 ]
 #pagebreak(weak: true)
 
@@ -150,8 +151,6 @@ the form of lists of the following kind:
 
 One share of the secret key corresponds to one vote on the company's board of
 directors.
-
-The software code at the #link("https://drive.google.com/file/d/1wdY82se8b6zit4gdaCc6PXX13JSOGL11/view?usp=sharing")[link]
 was used to generate the secret key shares.
 
 Alice, Dave, Gaby, and Hank voted for "Secret Strategic Decision No. 2". The
@@ -204,7 +203,8 @@ Tasks:
 #link("https://github.com/cbr4l0k/modern_cryptographic_algorithms/blob/main/assets/labs/ru/03_board_of_directors_ru.ipynb")[
 [RU]]
 
-#strong[Resources:]
+#strong[Resources:] @cryptoclear_basics_2018, @cryptoclear_shamirs_2018,
+@cryptoclear_basics_2018-1, @paar_understanding_2024[chap.~10.3.1]
 ]
 #pagebreak(weak: true)
 
