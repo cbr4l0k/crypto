@@ -69,8 +69,9 @@ A description of the method can be found, for example, in section 5.3 at the
 #block(inset: 0.8em, stroke: 0.5pt + gray, radius: 4pt)[
 #strong[Solution:]
 #link("https://github.com/cbr4l0k/modern_cryptographic_algorithms/blob/main/assets/labs/01_encryption_is_super.ipynb")[
-[EN]
-]
+[EN]],
+#link("https://github.com/cbr4l0k/modern_cryptographic_algorithms/blob/main/assets/labs/ru/01_encryption_is_super_ru.ipynb")[
+[RU]]
 
 #strong[Resources:] @berkovits_factoring_1982, @noauthor_possible_2021, @s_answer_2021
 ]
@@ -108,6 +109,11 @@ prohibited in the programming implementations.
 
 #block(inset: 0.8em, stroke: 0.5pt + gray, radius: 4pt)[
 #strong[Solution:]
+#link("https://github.com/cbr4l0k/modern_cryptographic_algorithms/blob/main/assets/labs/02_dlp_for_adults.ipynb")[
+[EN]],
+#link("https://github.com/cbr4l0k/modern_cryptographic_algorithms/blob/main/assets/labs/ru/02_dlp_for_adults_ru.ipynb")[
+[RU]
+]
 
 #strong[Resources:]
 ]
@@ -193,6 +199,10 @@ Tasks:
 
 #block(inset: 0.8em, stroke: 0.5pt + gray, radius: 4pt)[
 #strong[Solution:]
+#link("https://github.com/cbr4l0k/modern_cryptographic_algorithms/blob/main/assets/labs/03_board_of_directors.ipynb")[
+[EN]],
+#link("https://github.com/cbr4l0k/modern_cryptographic_algorithms/blob/main/assets/labs/ru/03_board_of_directors_ru.ipynb")[
+[RU]]
 
 #strong[Resources:]
 ]
@@ -255,6 +265,10 @@ implementation.
 
 #block(inset: 0.8em, stroke: 0.5pt + gray, radius: 4pt)[
 #strong[Solution:]
+#link("https://github.com/cbr4l0k/modern_cryptographic_algorithms/blob/main/assets/labs/04_alice_and_bob_commitment_scheme.ipynb")[
+[EN]],
+#link("https://github.com/cbr4l0k/modern_cryptographic_algorithms/blob/main/assets/labs/ru/04_alice_and_bob_commitment_scheme_ru.ipynb")[
+[RU]]
 
 #strong[Resources:]
 ]
@@ -292,6 +306,10 @@ Tasks:
 
 #block(inset: 0.8em, stroke: 0.5pt + gray, radius: 4pt)[
 #strong[Solution:]
+#link("https://github.com/cbr4l0k/modern_cryptographic_algorithms/blob/main/assets/labs/05_zeroknowledge_authentication_protocol_based_on_quadratic_residues.ipynb")[
+[EN]],
+#link("https://github.com/cbr4l0k/modern_cryptographic_algorithms/blob/main/assets/labs/ru/05_zeroknowledge_authentication_protocol_based_on_quadratic_residues_ru.ipynb")[
+[RU]]
 
 #strong[Resources:]
 ]
