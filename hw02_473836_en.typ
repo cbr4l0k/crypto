@@ -204,7 +204,8 @@ Tasks:
 [RU]]
 
 #strong[Resources:] @cryptoclear_basics_2018, @cryptoclear_shamirs_2018,
-@cryptoclear_basics_2018-1, @paar_understanding_2024[chap.~10.3.1]
+@cryptoclear_basics_2018-1, @paar_understanding_2024[chap.~10.3.1],
+@shamir_how_1979, @noauthor_shamirs_nodate
 ]
 #pagebreak(weak: true)
 
