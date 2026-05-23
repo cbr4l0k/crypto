@@ -272,7 +272,7 @@ implementation.
 [RU]]
 
 #strong[Resources:] @teamPedersenCommitmentsMath2026,
-@billbuchananobePedersenCommitment2018, @WhatArePedersen
+@billbuchananobePedersenCommitment2018, @WhatArePedersen, @SipprotocolSipprotocol2026
 ]
 #pagebreak(weak: true)
 
