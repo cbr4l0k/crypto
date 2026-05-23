@@ -73,8 +73,8 @@ A description of the method can be found, for example, in section 5.3 at the
 #link("https://github.com/cbr4l0k/modern_cryptographic_algorithms/blob/main/assets/labs/ru/01_encryption_is_super_ru.ipynb")[
 [RU]]
 
-#strong[Resources:] @berkovits_factoring_1982, @noauthor_possible_2021,
-@s_answer_2021, @menezes_handbook_2018[chap. ~8.2.2 vii]
+#strong[Resources:] @berkovitsFACTORINGSUPERENCYRPTION1982, @PossibleAttacksRSA2021,
+@sAnswerHowFind2021, @menezesHandbookAppliedCryptography2018[chap. ~8.2.2 vii]
 ]
 #pagebreak(weak: true)
 
@@ -115,8 +115,8 @@ The use of library functions that implement discrete logarithm algorithms is pro
 [RU]
 ]
 
-#strong[Resources:] @bill_buchanan_obe_solving_2018,
-@menezes_handbook_2018[alg. ~3.63]
+#strong[Resources:] @billbuchananobePedersenCommitment2018,
+@menezesHandbookAppliedCryptography2018[alg. ~3.63]
 ]
 #pagebreak(weak: true)
 
@@ -203,9 +203,9 @@ Tasks:
 #link("https://github.com/cbr4l0k/modern_cryptographic_algorithms/blob/main/assets/labs/ru/03_board_of_directors_ru.ipynb")[
 [RU]]
 
-#strong[Resources:] @cryptoclear_basics_2018, @cryptoclear_shamirs_2018,
-@cryptoclear_basics_2018-1, @paar_understanding_2024[chap.~10.3.1],
-@shamir_how_1979, @noauthor_shamirs_nodate
+#strong[Resources:] @cryptoclearBasicsSecureMultiparty2018, @cryptoclearShamirsSecretSharing2018,
+@paarUnderstandingCryptographyEstablished2024[chap.~10.3.1],
+@shamirHowShareSecret1979, @ShamirsSecretSharing
 ]
 #pagebreak(weak: true)
 
@@ -271,7 +271,8 @@ implementation.
 #link("https://github.com/cbr4l0k/modern_cryptographic_algorithms/blob/main/assets/labs/ru/04_alice_and_bob_commitment_scheme_ru.ipynb")[
 [RU]]
 
-#strong[Resources:]
+#strong[Resources:] @teamPedersenCommitmentsMath2026,
+@billbuchananobePedersenCommitment2018, @WhatArePedersen
 ]
 #pagebreak(weak: true)
 
