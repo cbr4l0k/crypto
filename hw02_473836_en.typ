@@ -67,17 +67,22 @@ A description of the method can be found, for example, in section 5.3 at the
 
 
 #block(inset: 0.8em, stroke: 0.5pt + gray, radius: 4pt)[
-#strong[Solution:]
-#link("https://github.com/cbr4l0k/modern_cryptographic_algorithms/blob/main/assets/labs/01_encryption_is_super.ipynb")[
-[EN]],
-#link("https://github.com/cbr4l0k/modern_cryptographic_algorithms/blob/main/assets/labs/ru/01_encryption_is_super_ru.ipynb")[
-[RU]]
 
 #strong[Resources:] @berkovitsFACTORINGSUPERENCYRPTION1982, @PossibleAttacksRSA2021,
 @sAnswerHowFind2021, @menezesHandbookAppliedCryptography2018[chap. ~8.2.2 vii]
 ]
 #pagebreak(weak: true)
 
+
+#page(margin: 0pt, image("assets/labs/ru/pdf/01_encryption_is_super_ru.pdf", page: 1, width: 100%))
+#page(margin: 0pt, image("assets/labs/ru/pdf/01_encryption_is_super_ru.pdf", page: 2, width: 100%))
+#page(margin: 0pt, image("assets/labs/ru/pdf/01_encryption_is_super_ru.pdf", page: 3, width: 100%))
+#page(margin: 0pt, image("assets/labs/ru/pdf/01_encryption_is_super_ru.pdf", page: 4, width: 100%))
+#page(margin: 0pt, image("assets/labs/ru/pdf/01_encryption_is_super_ru.pdf", page: 5, width: 100%))
+#page(margin: 0pt, image("assets/labs/ru/pdf/01_encryption_is_super_ru.pdf", page: 6, width: 100%))
+
+
+#pagebreak(weak: true)
 
 = Problem 2. DLP for adults. (2 points)
 
@@ -112,14 +117,23 @@ The use of library functions that implement discrete logarithm algorithms is pro
 #link("https://github.com/cbr4l0k/modern_cryptographic_algorithms/blob/main/assets/labs/02_dlp_for_adults.ipynb")[
 [EN]],
 #link("https://github.com/cbr4l0k/modern_cryptographic_algorithms/blob/main/assets/labs/ru/02_dlp_for_adults_ru.ipynb")[
-[RU]
-]
+[RU] ]
 
 #strong[Resources:] @billbuchananobeSolvingDiscreteLogarithms2018,
 @menezesHandbookAppliedCryptography2018[chap. ~3.6.4],
 @menezesHandbookAppliedCryptography2018[alg. ~3.6.2],
 @paarUnderstandingCryptographyEstablished2024[chap. ~8.3.3], @theoreticallyPohligHellmanAlgorithm2014
 ]
+#pagebreak(weak: true)
+#page(margin: 0pt, image("assets/labs/ru/pdf/02_dlp_for_adults_ru.pdf", page: 1, width: 100%))
+#page(margin: 0pt, image("assets/labs/ru/pdf/02_dlp_for_adults_ru.pdf", page: 2, width: 100%))
+#page(margin: 0pt, image("assets/labs/ru/pdf/02_dlp_for_adults_ru.pdf", page: 3, width: 100%))
+#page(margin: 0pt, image("assets/labs/ru/pdf/02_dlp_for_adults_ru.pdf", page: 4, width: 100%))
+#page(margin: 0pt, image("assets/labs/ru/pdf/02_dlp_for_adults_ru.pdf", page: 5, width: 100%))
+#page(margin: 0pt, image("assets/labs/ru/pdf/02_dlp_for_adults_ru.pdf", page: 6, width: 100%))
+#page(margin: 0pt, image("assets/labs/ru/pdf/02_dlp_for_adults_ru.pdf", page: 7, width: 100%))
+#page(margin: 0pt, image("assets/labs/ru/pdf/02_dlp_for_adults_ru.pdf", page: 8, width: 100%))
+
 #pagebreak(weak: true)
 
 = Problem 3. Board of directors. (3 points)
@@ -210,6 +224,14 @@ Tasks:
 @shamirHowShareSecret1979, @ShamirsSecretSharing
 ]
 #pagebreak(weak: true)
+#for p in range(1, 15) {
+  page(
+    margin: 0pt,
+    image("assets/labs/ru/pdf/03_board_of_directors_ru.pdf", page: p, width: 100%)
+  )
+}
+
+#pagebreak(weak: true)
 
 = Problem 4. Alice and Bob's commitment scheme. (2 points)
 
@@ -278,6 +300,14 @@ implementation.
 ]
 #pagebreak(weak: true)
 
+#for p in range(1, 12) {
+  page(
+    margin: 0pt,
+    image("assets/labs/ru/pdf/04_alice_and_bob_commitment_scheme_ru.pdf", page: p, width: 100%)
+  )
+}
+#pagebreak(weak: true)
+
 = Problem 5. Zero-knowledge authentication protocol based on quadratic residues. (2 points)
 
 Consider the following zero-knowledge authentication protocol ($A$ is the prover,
@@ -318,6 +348,14 @@ Tasks:
 #strong[Resources:] @CS555Lectures[Topic. ~23], @fiatHowProveYourself2006,
 @asecuritysite_98604
 ]
+
+#pagebreak(weak: true)
+#for p in range(1, 11) {
+  page(
+    margin: 0pt,
+    image("assets/labs/ru/pdf/05_zeroknowledge_authentication_protocol_based_on_quadratic_residues_ru.pdf", page: p, width: 100%)
+  )
+}
 
 #pagebreak(weak: true)
 #bibliography("hw02_resources.bib", full: true, title: "Resources")
