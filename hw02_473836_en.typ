@@ -313,7 +313,8 @@ Tasks:
 #link("https://github.com/cbr4l0k/modern_cryptographic_algorithms/blob/main/assets/labs/ru/05_zeroknowledge_authentication_protocol_based_on_quadratic_residues_ru.ipynb")[
 [RU]]
 
-#strong[Resources:] @CS555Lectures[Topic. ~23], @fiatHowProveYourself2006
+#strong[Resources:] @CS555Lectures[Topic. ~23], @fiatHowProveYourself2006,
+@asecuritysite_98604
 ]
 
 #pagebreak(weak: true)
