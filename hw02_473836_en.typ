@@ -115,8 +115,10 @@ The use of library functions that implement discrete logarithm algorithms is pro
 [RU]
 ]
 
-#strong[Resources:] @billbuchananobePedersenCommitment2018,
-@menezesHandbookAppliedCryptography2018[alg. ~3.63]
+#strong[Resources:] @billbuchananobeSolvingDiscreteLogarithms2018,
+@menezesHandbookAppliedCryptography2018[chap. ~3.6.4],
+@menezesHandbookAppliedCryptography2018[alg. ~3.6.2],
+@paarUnderstandingCryptographyEstablished2024[chap. ~8.3.3], @theoreticallyPohligHellmanAlgorithm2014
 ]
 #pagebreak(weak: true)
 
