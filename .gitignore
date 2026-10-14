@@ -162,3 +162,6 @@ stenography_for_data_protection/imhex-sdk/
 stenography_for_data_protection/*.tar.gz
 # build output
 **/target/
+
+# root-owned packet captures (unreadable as user; chown to track)
+courses/stego/lab_03/captures/
