@@ -1,5 +1,0 @@
-# Nmap 7.99 scan initiated Wed Jul  1 17:16:08 2026 as: nmap -p- -sS -sV -sC -O -A -vv --version-all --reason --open --min-rate 5000 -T4 -oA htb_full_scan 10.129.8.123
-# Ports scanned: TCP(65535;1-65535) UDP(0;) SCTP(0;) PROTOCOLS(0;)
-Host: 10.129.8.123 (enigma.htb)	Status: Up
-Host: 10.129.8.123 (enigma.htb)	Ports: 22/open/tcp//ssh//OpenSSH 9.6p1 Ubuntu 3ubuntu13.16 (Ubuntu Linux; protocol 2.0)/, 80/open/tcp//http//nginx 1.24.0 (Ubuntu)/, 110/open/tcp//pop3//Dovecot pop3d/, 111/open/tcp//rpcbind//2-4 (RPC #100000)/, 143/open/tcp//imap//Dovecot imapd (Ubuntu)/, 993/open/tcp//ssl|imap//Dovecot imapd (Ubuntu)/, 995/open/tcp//ssl|pop3//Dovecot pop3d/, 2049/open/tcp//nfs//3-4 (RPC #100003)/, 41155/open/tcp//nlockmgr//1-4 (RPC #100021)/, 44349/open/tcp//mountd//1-3 (RPC #100005)/, 45657/open/tcp//status//1 (RPC #100024)/, 50343/open/tcp//mountd//1-3 (RPC #100005)/, 55907/open/tcp//mountd//1-3 (RPC #100005)/	OS: Linux 4.15 - 5.19|MikroTik RouterOS 7.2 - 7.5 (Linux 5.6.3)	Seq Index: 257	IP ID Seq: All zeros
-# Nmap done at Wed Jul  1 17:16:55 2026 -- 1 IP address (1 host up) scanned in 46.76 seconds
