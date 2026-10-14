@@ -73,13 +73,13 @@ A description of the method can be found, for example, in section 5.3 at the
 ]
 #pagebreak(weak: true)
 
+#for p in range(1, 8) {
+  page(
+    margin: 0pt,
+    image("assets/labs/ru/pdf/01_encryption_is_super_ru.pdf", page: p, width: 100%)
+  )
+}
 
-#page(margin: 0pt, image("assets/labs/ru/pdf/01_encryption_is_super_ru.pdf", page: 1, width: 100%))
-#page(margin: 0pt, image("assets/labs/ru/pdf/01_encryption_is_super_ru.pdf", page: 2, width: 100%))
-#page(margin: 0pt, image("assets/labs/ru/pdf/01_encryption_is_super_ru.pdf", page: 3, width: 100%))
-#page(margin: 0pt, image("assets/labs/ru/pdf/01_encryption_is_super_ru.pdf", page: 4, width: 100%))
-#page(margin: 0pt, image("assets/labs/ru/pdf/01_encryption_is_super_ru.pdf", page: 5, width: 100%))
-#page(margin: 0pt, image("assets/labs/ru/pdf/01_encryption_is_super_ru.pdf", page: 6, width: 100%))
 
 
 #pagebreak(weak: true)
@@ -350,7 +350,7 @@ Tasks:
 ]
 
 #pagebreak(weak: true)
-#for p in range(1, 11) {
+#for p in range(1, 12) {
   page(
     margin: 0pt,
     image("assets/labs/ru/pdf/05_zeroknowledge_authentication_protocol_based_on_quadratic_residues_ru.pdf", page: p, width: 100%)

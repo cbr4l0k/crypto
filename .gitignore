@@ -1,2 +1,5 @@
 assets/labs/.ipynb_checkpoints/
 assets/labs/ru/.ipynb_checkpoints/
+.ipynb_checkpoints/
+.~lock.*#
+*.zip
