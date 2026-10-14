@@ -1,4 +1,0 @@
-#!/bin/bash
-
-dd if=/dev/urandom of=./.key bs=16 count=1
-chmod 600 ./.key

@@ -154,7 +154,7 @@ ipython_config.py
 # End of https://mrkandreev.name/snippets/gitignore-generator/#Python,JupyterNotebooks,uv
 
 # == My personal ignore list
-basic_course_of_mathematics_for_cryptography/**/*.pdf
+courses/math-for-crypto/**/*.pdf
 
 # third-party / vendored (re-download when needed)
 stenography_for_data_protection/ImHex/
