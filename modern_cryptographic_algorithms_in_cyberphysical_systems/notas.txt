@@ -1,0 +1,3 @@
+Teniendo en cuenta todas las posible combinaciones de primos, como sabemos
+que k<2n tenemos garantizado de que por lo menos dos llaves publicas
+comparten un primo (palomar).
