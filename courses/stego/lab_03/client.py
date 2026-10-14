@@ -1,6 +1,6 @@
 import socket
 import os
-from random import randint
+from random import randint, sample
 from time import sleep
 
 from tools import (
@@ -78,7 +78,7 @@ class Client:
                     print("[❌] No ACK received. Retrying...")
 
     def send_payloads(self) -> None:
-            for b, e in self.payloads:
+            for b, e in sample(self.payloads, k=len(self.payloads)):
                 with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:
 
                     sock.bind(("0.0.0.0", self.source_port + b))
