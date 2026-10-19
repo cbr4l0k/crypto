@@ -19,7 +19,9 @@ services:
         RUN apk add --no-cache tshark
     network_mode: service:server
     cap_add: [NET_RAW, NET_ADMIN]
-    command: tshark -i eth0 -f udp -P -w /captures/capture.pcapng
+    command: >-
+      tshark -i eth0 -f udp -l -P -w /captures/capture.pcapng
+      -T fields -e udp.srcport -e udp.dstport -e udp.length
     volumes:
       - ./captures:/captures
     depends_on: [server]

@@ -5,7 +5,7 @@ load_dotenv()
 LOWER_LIMIT = int(os.environ["LOWER_LIMIT"]) # 32
 UPPER_LIMIT = int(os.environ["UPPER_LIMIT"]) # 126
 BASE_PORT_CLIENT = int(os.environ["BASE_PORT_CLIENT"]) # 40000
-BASE_PORT_SERVER = int(os.environ["BASE_PORT_SERVER"]) # 40000
+BASE_PORT_SERVER = int(os.environ["BASE_PORT_SERVER"]) # 3000
 MAX_PAYLOAD_SIZE = int(os.environ["MAX_PAYLOAD_SIZE"]) # 1500
 BASE = UPPER_LIMIT - LOWER_LIMIT + 1
 BLOCK_SIZE = (MAX_PAYLOAD_SIZE + 1) // BASE

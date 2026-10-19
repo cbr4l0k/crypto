@@ -86,7 +86,7 @@ class Client:
 
                     data = self._get_bytes(e)
                     sock.sendto(data, self.address)
-                sleep(0.03)
+                sleep(0.02)
 
     def send_end(self) -> None:
         with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:
