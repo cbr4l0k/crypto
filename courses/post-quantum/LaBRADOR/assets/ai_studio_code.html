@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>LaBRADOR, step by step</title>
+<style>
+  :root {
+    --paper: #f6f3ea;
+    --sheet: #fffdf7;
+    --rule: #d8d1c0;
+    --ink: #1b1a17;
+    --muted: #6e6a5e;
+    --prover: #1f4e79;
+    --verifier: #9a3a12;
+    --recurse: #2e6a4e;
+    --mark: #f2e3a0;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --math: "STIX Two Text", "STIX Two Math", "Cambria Math", "Latin Modern Roman", "Times New Roman", serif;
+    --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 17px/1.55 var(--serif);
+  }
+  .page { max-width: 1240px; margin: 0 auto; padding: 36px 32px 64px; }
+
+  header { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 16px;
+           border-bottom: 1px solid var(--ink); padding-bottom: 14px; margin-bottom: 28px; }
+  h1 { font-size: 2rem; font-weight: 600; margin: 0; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); margin: 4px 0 0; font-size: 0.95rem; }
+  .sub kbd { font: 0.8rem var(--sans); border: 1px solid var(--rule); border-radius: 3px; padding: 0 4px; background: var(--sheet); }
+
+  .toggle { display: inline-flex; border: 1px solid var(--ink); font: 13px var(--sans); }
+  .toggle button { border: 0; background: transparent; padding: 6px 12px; cursor: pointer; color: var(--ink); font: inherit; }
+  .toggle button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+
+  .layout { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+  @media (max-width: 980px) { .layout { grid-template-columns: 1fr; } }
+
+  /* Ladder (sequence diagram) */
+  .lanes { display: grid; grid-template-columns: 1fr 130px 1fr; font: 600 13px var(--sans);
+           border-bottom: 1px solid var(--rule); padding-bottom: 6px; }
+  .lanes .p { color: var(--prover); }
+  .lanes .v { color: var(--verifier); text-align: right; }
+  .step { border-bottom: 1px solid var(--rule); padding: 10px 6px 12px; cursor: pointer; opacity: 0.6; transition: opacity 150ms; }
+  .step:hover { opacity: 0.75; }
+  .step.on { opacity: 1; background: linear-gradient(var(--mark), var(--mark)) left / 3px 100% no-repeat; }
+  .step h3 { margin: 0 0 6px; font: 600 13px var(--sans); color: var(--muted); }
+  .step h3 b { color: var(--ink); margin-right: 6px; }
+  .row { display: grid; grid-template-columns: 1fr 130px 1fr; align-items: center; gap: 8px; margin: 4px 0; }
+  .cell { font-size: 0.92rem; min-width: 0; overflow-wrap: anywhere; }
+  @media (max-width: 600px) {
+    .page { padding: 20px 14px 40px; }
+    .lanes, .row { grid-template-columns: minmax(0, 1fr) 36px minmax(0, 1fr); }
+  }
+  .cell.v { text-align: right; }
+  .cap { display: block; color: var(--muted); font-size: 0.85rem; line-height: 1.35; }
+  .arrow { position: relative; height: 1px; background: var(--muted); }
+  .arrow.pv::after, .arrow.vp::before { position: absolute; top: -9px; font-size: 12px; }
+  .arrow.pv::after { content: "▶"; right: -2px; color: var(--prover); }
+  .arrow.vp::before { content: "◀"; left: -2px; color: var(--verifier); }
+  .step.on .arrow.pv { background: var(--prover); }
+  .step.on .arrow.vp { background: var(--verifier); }
+  .loop { color: var(--recurse); font: 600 13px var(--sans); text-align: center; }
+
+  /* Explanation */
+  .explain { position: sticky; top: 20px; max-height: calc(100vh - 40px); overflow-y: auto; padding-right: 6px; }
+  @media (max-width: 980px) { .explain { position: static; max-height: none; } }
+  .explain h2 { font-size: 1.5rem; font-weight: 600; margin: 0 0 4px; }
+  .purpose { font-style: italic; color: var(--muted); margin: 0 0 14px; }
+  .explain p { margin: 0 0 12px; }
+  .eqs { background: var(--sheet); border: 1px solid var(--rule); padding: 10px 14px; margin: 14px 0; }
+  .eq { font-family: var(--math); font-size: 1.08rem; margin: 6px 0; overflow-x: auto; white-space: nowrap; }
+  .eq .note { font: 0.8rem var(--sans); color: var(--muted); margin-left: 10px; white-space: normal; }
+  ol.checks { font-family: var(--math); padding-left: 1.4em; margin: 6px 0; }
+  ol.checks li { margin: 4px 0; }
+  ol.checks .note { font: 0.8rem var(--sans); color: var(--muted); margin-left: 8px; }
+  .why { border-top: 1px solid var(--rule); padding-top: 10px; font-style: italic; }
+  .ref { font: 12px var(--sans); color: var(--muted); }
+  .controls { display: flex; gap: 8px; margin: 16px 0 0; }
+  .controls button { font: 13px var(--sans); padding: 6px 12px; border: 1px solid var(--ink); background: var(--sheet); cursor: pointer; }
+  .controls button:hover:not(:disabled) { background: var(--mark); }
+  .controls button:disabled { opacity: 0.4; cursor: default; }
+
+  /* Symbols */
+  var { font-family: var(--math); font-style: italic; cursor: help; border-radius: 2px; }
+  var.up { font-style: normal; }
+  var:focus { outline: 1px dotted var(--ink); }
+  var.hl { background: var(--mark); }
+  .where { margin: 0; font-size: 0.9rem; }
+  .where h4, .glossary h4 { font: 600 12px var(--sans); color: var(--muted); margin: 14px 0 6px; text-transform: none; }
+  dl.defs { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 0; }
+  dl.defs dt { font-family: var(--math); text-align: right; }
+  dl.defs dd { margin: 0; }
+  dl.defs .hl { background: var(--mark); }
+  body.words .math-only { display: none; }
+
+  /* Recursion strip */
+  .strip { margin: 10px 0 4px; font: 12px var(--sans); }
+  .strip div { display: grid; grid-template-columns: 70px 1fr 70px; align-items: center; gap: 8px; margin: 3px 0; }
+  .strip i { display: block; height: 10px; background: var(--recurse); }
+  .strip span:last-child { font-family: var(--math); font-size: 0.85rem; }
+
+  .glossary { margin-top: 48px; border-top: 1px solid var(--ink); padding-top: 12px; }
+  .glossary summary { cursor: pointer; font-weight: 600; font-size: 1.1rem; }
+  .glossary .cols { columns: 2 420px; column-gap: 40px; }
+  .glossary section { break-inside: avoid; }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div>
+      <h1>LaBRADOR, step by step</h1>
+      <p class="sub">Lattice-Based Recursively Amortized Demonstration Of R1CS: compact proofs for R1CS from Module-SIS (Beullens &amp; Seiler, ePrint 2022/1341).
+        Click a step or use <kbd>←</kbd> <kbd>→</kbd>. Click any symbol to see what it means.</p>
+    </div>
+    <div class="toggle" role="group" aria-label="Detail level">
+      <button data-mode="words" aria-pressed="false">Words</button>
+      <button data-mode="math" aria-pressed="true">Words + math</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <div>
+      <div class="lanes"><span class="p">Prover (holds the witness)</span><span></span><span class="v">Verifier (holds the public statement)</span></div>
+      <div id="ladder"></div>
+    </div>
+    <article class="explain" id="explain"></article>
+  </div>
+
+  <details class="glossary">
+    <summary>All symbols</summary>
+    <div class="cols" id="glossary"></div>
+  </details>
+</div>
+
+<script>
+// ---------- Symbols: one place, every symbol used below must be here ----------
+const GROUPS = {
+  ring: "Ring and notation",
+  stmt: "The statement",
+  com: "Commitments and digits",
+  jl: "Projection (shortness check)",
+  agg: "Aggregation",
+  amo: "Amortization",
+  rec: "Recursion",
+};
+const SYM = {
+  Rq: ["ring", "R<sub>q</sub>", "The ring ℤ<sub>q</sub>[X]/(X<sup>d</sup>+1): polynomials of degree below d with coefficients mod q. Witness entries, matrix entries and challenges live here. The projection p and the weights ψ, ω are plain integers mod q (ℤ<sub>q</sub>).", "up"],
+  Zq: ["ring", "ℤ<sub>q</sub>", "Integers mod q. ℤ<sub>q</sub><sup>m</sup> is a list of m of them.", "up"],
+  X: ["ring", "X", "The polynomial variable. In R<sub>q</sub>, X<sup>d</sup> = −1, which keeps every degree below d."],
+  q: ["ring", "q", "The coefficient modulus, q ≈ 2<sup>32</sup> in the paper's examples. This is not the modulus of the R1CS being proven (2<sup>64</sup>+1 in the paper's benchmarks)."],
+  d: ["ring", "d", "The ring degree, a power of two. d = 64 in the concrete instantiation."],
+  norm: ["ring", "‖·‖", "ℓ<sub>2</sub> norm of the coefficient vector: write out all integer coefficients (centred mod q) and take the Euclidean length. ‖·‖<sub>∞</sub> is the largest coefficient.", "up"],
+  ip: ["ring", "⟨·,·⟩", "Inner product ⟨a, b⟩ = Σ<sub>k</sub> a<sub>k</sub>b<sub>k</sub>. For vectors of ring elements the result is a polynomial in R<sub>q</sub>. For integer vectors (as in ⟨ω, p⟩) it is the usual dot product mod q.", "up"],
+  ct: ["ring", "ct", "ct(f) is the constant coefficient of the polynomial f.", "up"],
+  sigma: ["ring", "σ<sub>−1</sub>", "The automorphism X ↦ X<sup>−1</sup>. Useful because ct(⟨σ<sub>−1</sub>(a), b⟩) equals the dot product (mod q) of the coefficient vectors of a and b. That lets equations about coefficients be written as ring equations.", "up"],
+  cat: ["ring", "‖", "Between two vectors (as in t ‖ g ‖ h) it means concatenation, not a norm.", "up"],
+
+  s: ["stmt", "s", "The witness vectors s<sub>1</sub>, …, s<sub>r</sub> ∈ R<sub>q</sub><sup>n</sup>. This is the prover's secret input."],
+  r: ["stmt", "r", "Number of witness vectors (the paper calls it the multiplicity)."],
+  n: ["stmt", "n", "Length of each witness vector (the rank). Each s<sub>i</sub> has n·d integer coefficients."],
+  beta: ["stmt", "β", "Norm bound on the witness: Σ ‖s<sub>i</sub>‖<sup>2</sup> ≤ β<sup>2</sup>. Not the same as the aggregation challenge <b>β</b> in step 3."],
+  F: ["stmt", "𝓕", "The K constraints f that must be exactly zero as polynomials.", "up"],
+  Fp: ["stmt", "𝓕′", "The L constraints f′ of which only the constant coefficient must be zero.", "up"],
+  K: ["stmt", "K", "Number of constraints in 𝓕."],
+  L: ["stmt", "L", "Number of constraints in 𝓕′."],
+  f: ["stmt", "f", "One constraint: f(s) = Σ a<sub>ij</sub>⟨s<sub>i</sub>, s<sub>j</sub>⟩ + Σ ⟨φ<sub>i</sub>, s<sub>i</sub>⟩ − b. It has a quadratic part, a linear part and a constant."],
+  a: ["stmt", "a", "a<sub>ij</sub> ∈ R<sub>q</sub>: public coefficients of the quadratic part of a constraint, symmetric (a<sub>ij</sub> = a<sub>ji</sub>). After step 3 the same letter names the coefficients of the combined constraint F."],
+  phi: ["stmt", "φ", "φ<sub>i</sub> ∈ R<sub>q</sub><sup>n</sup>: public vectors forming the linear part of a constraint. After step 3 the same letter names those of F."],
+  b: ["stmt", "b", "The public constant polynomial of a constraint (b′ for constraints in 𝓕′; b′<sub>0</sub> is its constant coefficient). After step 3 it names the constant of F."],
+
+  A: ["com", "A", "Public matrix in R<sub>q</sub><sup>κ×n</sup> used for the inner commitments t<sub>i</sub> = A s<sub>i</sub> (Ajtai commitments). They are binding as long as Module-SIS is hard and the committed vector is short."],
+  kappa: ["com", "κ", "Height of A, so each t<sub>i</sub> has κ ring elements. κ<sub>1</sub> and κ<sub>2</sub> are the sizes of the outer commitments u<sub>1</sub> and u<sub>2</sub>."],
+  t: ["com", "t", "Inner commitment t<sub>i</sub> = A s<sub>i</sub> ∈ R<sub>q</sub><sup>κ</sup>. Its coefficients look uniform mod q, so they are not short. Don't confuse it with the digit counts t<sub>1</sub>, t<sub>2</sub>."],
+  digits: ["com", "x<sup>(k)</sup>", "Digit decomposition (the old page's \"decomp\"). Each coefficient is written in a small base with centred digits: x = x<sup>(0)</sup> + x<sup>(1)</sup>·base + x<sup>(2)</sup>·base<sup>2</sup> + …, every digit in [−base/2, base/2]. The digits are short even when x is not, and short vectors are what Ajtai commitments need. Example in base 16: 1000 = 8 + (−2)·16 + 4·256.", "up"],
+  b1: ["com", "b<sub>1</sub>", "Digit base for the t<sub>i</sub> and the h<sub>ij</sub>."],
+  t1: ["com", "t<sub>1</sub>", "Number of base-b<sub>1</sub> digits, about log q / log b<sub>1</sub>."],
+  b2: ["com", "b<sub>2</sub>", "Digit base for the g<sub>ij</sub>."],
+  t2: ["com", "t<sub>2</sub>", "Number of base-b<sub>2</sub> digits for the g<sub>ij</sub>."],
+  g: ["com", "g", "\"Garbage\" term g<sub>ij</sub> = ⟨s<sub>i</sub>, s<sub>j</sub>⟩ for i ≤ j. These are the pairwise products that the final check needs (step 5). They don't depend on any challenge, so they are committed right at the start."],
+  h: ["com", "h", "Garbage term h<sub>ij</sub> = ½(⟨φ<sub>i</sub>, s<sub>j</sub>⟩ + ⟨φ<sub>j</sub>, s<sub>i</sub>⟩): the linear cross terms of the combined constraint F."],
+  B: ["com", "B", "Public matrices B<sub>ik</sub> of the outer commitment u<sub>1</sub>, one for each digit of each t<sub>i</sub>."],
+  C: ["com", "C", "Public matrices C<sub>ijk</sub> of the outer commitment u<sub>1</sub>, one for each digit of each g<sub>ij</sub>. Not the challenge space 𝒞."],
+  D: ["com", "D", "Public matrices D<sub>ijk</sub> of the outer commitment u<sub>2</sub>, one for each digit of each h<sub>ij</sub>."],
+  u1: ["com", "u<sub>1</sub>", "First outer commitment ∈ R<sub>q</sub><sup>κ<sub>1</sub></sup>. It commits to all digits of the t<sub>i</sub> and the g<sub>ij</sub>, and is a few ring elements however large r is."],
+  u2: ["com", "u<sub>2</sub>", "Second outer commitment ∈ R<sub>q</sub><sup>κ<sub>2</sub></sup>, committing to all digits of the h<sub>ij</sub>."],
+
+  Pi: ["jl", "Π", "Π<sub>i</sub> ∈ {−1, 0, 1}<sup>256×nd</sup>: a random projection matrix, one for each witness vector, chosen by the verifier. Each entry is −1, 0 or 1 with probability ¼, ½, ¼."],
+  pirow: ["jl", "π", "π<sub>i</sub><sup>(j)</sup>: the j-th row of Π<sub>i</sub>, read as a vector of polynomials so it can appear in a ring inner product."],
+  p: ["jl", "p", "The projection p = Σ Π<sub>i</sub> s<sub>i</sub> ∈ ℤ<sub>q</sub><sup>256</sup>, where s<sub>i</sub> is read as its list of nd coefficients. It is 256 integers whose length tracks the witness's length."],
+
+  psi: ["agg", "ψ", "ψ<sup>(k)</sup> ∈ ℤ<sub>q</sub><sup>L</sup>: random integer weights for the constraints in 𝓕′."],
+  omega: ["agg", "ω", "ω<sup>(k)</sup> ∈ ℤ<sub>q</sub><sup>256</sup>: random integer weights for the 256 projection constraints."],
+  reps: ["agg", "⌈128/log q⌉", "How often the integer aggregation is repeated. One random integer combination misses a false constraint with probability about 1/q, so ⌈128/log q⌉ copies push that to about 2<sup>−128</sup>.", "up"],
+  fpp: ["agg", "f″", "f″<sup>(k)</sup>: the k-th random integer combination of the constant-coefficient constraints. b″<sup>(k)</sup> is its constant polynomial, which the prover sends. The verifier can check only its constant coefficient b″<sub>0</sub><sup>(k)</sup>. a″<sub>ij</sub> and φ″<sub>i</sub> are its quadratic and linear coefficients: the same ψ, ω weighted sums applied to the a′, φ′ and the projection rows σ<sub>−1</sub>(π)."],
+  alpha: ["agg", "α", "α ∈ R<sub>q</sub><sup>K</sup>: random polynomials, one weight per constraint of 𝓕."],
+  betav: ["agg", "<b>β</b>", "<b>β</b> ∈ R<sub>q</sub><sup>⌈128/log q⌉</sup>: random polynomial weights for the f″<sup>(k)</sup>. The paper uses the same letter as the norm bound β. They are unrelated.", "up"],
+  Fagg: ["agg", "F", "The single combined constraint Σ α<sub>k</sub>f<sup>(k)</sup> + Σ <b>β</b><sub>k</sub>f″<sup>(k)</sup>. Its coefficients are again written a<sub>ij</sub>, φ<sub>i</sub>, b."],
+
+  c: ["amo", "c", "Challenge polynomials c<sub>1</sub>, …, c<sub>r</sub> ∈ 𝒞, chosen by the verifier after the commitments."],
+  Cset: ["amo", "𝒞", "Challenge space. Its polynomials have 64 coefficients: 23 zeros, 31 that are ±1 and 10 that are ±2. That makes more than 2<sup>128</sup> choices, with squared ℓ<sub>2</sub> norm 31 + 4·10 = 71. Challenges are resampled until ‖c‖<sub>op</sub> &lt; 15, and the difference of two distinct challenges is invertible.", "up"],
+  tau: ["amo", "τ", "A number, not a function: it measures how big a challenge is. §2 defines it as the bound ‖c‖<sub>2</sub> ≤ τ. The parameter formulas of §5.4 use τ = Σ c<sub>k</sub><sup>2</sup> = 71 for the concrete 𝒞, so that ‖z‖ ≈ γ = β√τ (and ‖c‖<sub>2</sub> = √71 ≈ 8.4). The paper is loose about which of the two it means."],
+  T: ["amo", "T", "Operator-norm bound ‖c‖<sub>op</sub> ≤ T = 15, where ‖c‖<sub>op</sub> = max ‖c·x‖ / ‖x‖. It caps how much multiplying by a challenge can stretch a short vector."],
+  z: ["amo", "z", "Amortized opening z = c<sub>1</sub>s<sub>1</sub> + … + c<sub>r</sub>s<sub>r</sub> ∈ R<sub>q</sub><sup>n</sup>: one vector that stands in for all r witness vectors."],
+  gamma: ["amo", "γ", "Norm bounds the honest prover stays within: γ = β√τ for z, γ<sub>1</sub> for the digits of t and g (both inside u<sub>1</sub>), γ<sub>2</sub> for the digits of h (§5.4)."],
+
+  N: ["rec", "N", "Size of the witness (number of coefficients) at the start of an iteration. Used only in the schematic."],
+  z01: ["rec", "z<sup>(0)</sup>, z<sup>(1)</sup>", "Base-b digits of z: z = z<sup>(0)</sup> + b·z<sup>(1)</sup>. Splitting stops z's coefficients from growing across iterations.", "up"],
+  bz: ["rec", "b", "Digit base used to split z (chosen so b ≈ b<sub>1</sub> ≈ b<sub>2</sub>). It is a different b from the constant of a constraint."],
+  v: ["rec", "v", "v = t ‖ g ‖ h: all digit parts of the t<sub>i</sub>, g<sub>ij</sub> and h<sub>ij</sub>, concatenated into one vector."],
+  betap: ["rec", "β′", "Norm bound for the next iteration, from ‖z<sup>(0)</sup>‖<sup>2</sup> + ‖z<sup>(1)</sup>‖<sup>2</sup> + ‖v‖<sup>2</sup> ≤ (2/b<sup>2</sup>)γ<sup>2</sup> + γ<sub>1</sub><sup>2</sup> + γ<sub>2</sub><sup>2</sup> = (β′)<sup>2</sup>."],
+  rp: ["rec", "r′, n′", "Shape of the next witness: z<sup>(0)</sup> and z<sup>(1)</sup> are each cut into ν pieces and v into μ pieces, giving r′ = 2ν + μ vectors each of length n′.", "up"],
+};
+
+const v = (k, inner) => {
+  const [, g, , cls] = SYM[k];
+  const tip = SYM[k][2].replace(/<sup>/g, "^").replace(/<[^>]+>/g, "").replace(/"/g, "&quot;");
+  return `<var data-s="${k}" tabindex="0" title="${tip}"${cls ? ` class="${cls}"` : ""}>${inner ?? g}</var>`;
+};
+const sub = (x) => `<sub>${x}</sub>`;
+const sup = (x) => `<sup>${x}</sup>`;
+const eq = (html, note) => `<div class="eq">${html}${note ? `<span class="note">${note}</span>` : ""}</div>`;
+
+// common pieces
+const s_i = v("s") + sub("i"), s_j = v("s") + sub("j"), t_i = v("t") + sub("i");
+const g_ij = v("g") + sub("ij"), h_ij = v("h") + sub("ij"), c_i = v("c") + sub("i");
+const ip = (x, y) => `${v("ip", "⟨")}${x}, ${y}${v("ip", "⟩")}`;
+const nrm = (x) => `${v("norm", "‖")}${x}${v("norm", "‖")}`;
+const Rq = v("Rq");
+
+// ---------- Steps ----------
+// row: [lane, math, caption]   lane: "p" | "v" | "pv" | "vp" | "loop"
+const STEPS = [
+  {
+    title: "The statement",
+    purpose: "What exactly is being proven.",
+    rows: [
+      ["p", `${v("s")}${sub("1")}, …, ${v("s")}${sub(v("r"))} ∈ ${Rq}${sup(v("n"))}`, "Holds r short vectors of polynomials."],
+      ["v", `${v("F")}, ${v("Fp")}: ${v("a")}${sub("ij")}, ${v("phi")}${sub("i")}, ${v("b")}`, "Knows the equations and the public matrices."],
+    ],
+    words: [
+      `LaBRADOR proves one kind of statement: <em>I know short vectors s<sub>1</sub>, …, s<sub>r</sub> that satisfy a list of quadratic equations.</em> Any R1CS circuit can be rewritten in this form (§6 of the paper), so this covers general computation.`,
+      `Each entry of these vectors is a polynomial of degree below 64 with coefficients mod q. "Short" means the coefficients are small. Shortness is part of the statement because the commitments used later are only binding for short vectors.`,
+    ],
+    math: [
+      eq(`${Rq} = ${v("Zq")}[${v("X")}] / (${v("X")}${sup(v("d"))} + 1),&nbsp; ${v("d")} = 64, &nbsp;${v("q")} ≈ 2${sup("32")}`),
+      eq(`Σ${sub("i")} ${nrm(s_i)}${sup("2")} ≤ ${v("beta")}${sup("2")}`, "the witness is short"),
+      eq(`${v("f")}(s) = Σ${sub("i,j")} ${v("a")}${sub("ij")} ${ip(s_i, s_j)} + Σ${sub("i")} ${ip(v("phi") + sub("i"), s_i)} − ${v("b")} = 0`, `for each of the ${v("K")} constraints in ${v("F")}`),
+      eq(`${v("ct")}(${v("Fp", "f′")}(s)) = 0`, `for each of the ${v("L")} constraints in ${v("Fp")}`),
+    ],
+    why: "Every later step turns this relation into a smaller instance of the same relation.",
+    ref: "§5.1 · Fig. 2 (top)",
+  },
+  {
+    title: "Commit",
+    purpose: "Pin down the witness without sending it.",
+    rows: [
+      ["p", `${t_i} = ${v("A")}${s_i}, &nbsp;${g_ij} = ${ip(s_i, s_j)}`, "Commits to each vector, computes pairwise products."],
+      ["p", `split into digits ${v("digits", "x<sup>(k)</sup>")}`, "Writes them in a small base."],
+      ["pv", `${v("u1")}`, "Sends one small outer commitment."],
+    ],
+    words: [
+      `The prover commits to each witness vector as t<sub>i</sub> = A·s<sub>i</sub>. This is an Ajtai commitment: finding a second short vector with the same t<sub>i</sub> is as hard as Module-SIS. Sending all r of them would be expensive. So the prover commits to the commitments and sends only that.`,
+      `One catch: the t<sub>i</sub> are not short, and they need to be short to go inside another Ajtai commitment. The fix is <strong>digit decomposition</strong>, which the old page called "decomp". Each coefficient is written in a small base b<sub>1</sub> with digits in [−b<sub>1</sub>/2, b<sub>1</sub>/2]. For example, in base 16, 1000 = 8 + (−2)·16 + 4·256. The digits are short, so they can be committed.`,
+      `The prover also computes the pairwise products g<sub>ij</sub> = ⟨s<sub>i</sub>, s<sub>j</sub>⟩, which the final check needs. These are digit-split in base b<sub>2</sub> and go into the same outer commitment u<sub>1</sub>.`,
+    ],
+    math: [
+      eq(`${t_i} = ${v("A")}${s_i} = ${t_i}${sup("(0)")} + ${t_i}${sup("(1)")}${v("b1")} + … + ${t_i}${sup(`(${v("t1")}−1)`)}${v("b1")}${sup(v("t1") + "−1")}`, `digits with ${nrm(t_i + sup("(k)"))}${sub("∞")} ≤ ${v("b1")}/2`),
+      eq(`${g_ij} = ${ip(s_i, s_j)} = Σ${sub("k")} ${g_ij}${sup("(k)")}${v("b2")}${sup("k")}`, `${v("t2")} digits`),
+      eq(`${v("u1")} = Σ${sub("i,k")} ${v("B")}${sub("ik")}${t_i}${sup("(k)")} + Σ${sub("i≤j,k")} ${v("C")}${sub("ijk")}${g_ij}${sup("(k)")} ∈ ${Rq}${sup(v("kappa", "κ") + sub("1"))}`),
+    ],
+    why: "Two layers of commitment (inner t<sub>i</sub>, outer u<sub>1</sub>) mean the prover sends κ<sub>1</sub> ring elements no matter how large r is.",
+    ref: "§5.2 eq. (1) · Fig. 2",
+  },
+  {
+    title: "Project",
+    purpose: "Prove the witness is short using only 256 numbers.",
+    rows: [
+      ["vp", `${v("Pi")}${sub("1")}, …, ${v("Pi")}${sub("r")}`, "Sends random ±1/0 matrices."],
+      ["pv", `${v("p")} = Σ ${v("Pi")}${sub("i")}${s_i}`, "Sends 256 numbers."],
+      ["v", `${nrm(v("p"))} ≤ √128·${v("beta")} ?`, "Checks they are small."],
+    ],
+    words: [
+      `The verifier can't see s<sub>i</sub>, but it needs evidence that the s<sub>i</sub> are short. The tool is the Johnson–Lindenstrauss lemma. Multiply a long vector by a random matrix of −1/0/1 entries with 256 rows, and the result's length tracks the original's. Each output entry has variance ½‖s‖², so ‖p‖² ≈ 128·Σ‖s<sub>i</sub>‖².`,
+      `So the prover sends just the 256 numbers p and the verifier checks ‖p‖ ≤ √128·β. An honest prover passes about half the time and simply asks for fresh matrices otherwise. If Σ‖s<sub>i</sub>‖² is above (128/30)β², the check passes only with probability around 2<sup>−128</sup>. Witnesses between β² and that threshold can slip through, and that gap is the slack mentioned below. The mod-q version also needs q to be much larger than β (Thm 5.1: β ≤ √(30/128)·q/125).`,
+      `The verifier still has to be convinced that p was computed from the committed s<sub>i</sub>. That becomes 256 new constraints, one per entry of p. Each is an equation about coefficients mod q, which in the ring reads "constant coefficient = 0", so they join 𝓕′. The automorphism σ<sub>−1</sub> is what turns a row times a coefficient vector into a ring inner product.`,
+    ],
+    math: [
+      eq(`${v("p")} = Σ${sub("i")} ${v("Pi")}${sub("i")}${s_i} ∈ ${v("Zq")}${sup("256")}`, `${s_i} read as its nd coefficients`),
+      eq(`${nrm(v("p"))} ≤ √128 · ${v("beta")} &nbsp;⟹&nbsp; Σ ${nrm(s_i)}${sup("2")} ≤ (128/30)·${v("beta")}${sup("2")}`, "with overwhelming probability"),
+      eq(`${v("ct")}( Σ${sub("i")} ${ip(v("sigma") + "(" + v("pirow") + sub("i") + sup("(j)") + ")", s_i)} − ${v("p")}${sub("j")} ) = 0, &nbsp;j = 1…256`, `added to ${v("Fp")}`),
+    ],
+    why: "Shortness is proven with 256 integers instead of the whole witness. The price is slack: the verifier only learns Σ‖s<sub>i</sub>‖² ≤ (128/30)β², about (2.07β)², not ≤ β².",
+    ref: "§5.2 Projecting · Lemmas 4.1–4.2",
+  },
+  {
+    title: "Aggregate",
+    purpose: "Turn thousands of equations into one.",
+    rows: [
+      ["vp", `${v("psi")}${sup("(k)")}, ${v("omega")}${sup("(k)")}`, "Random integer weights."],
+      ["pv", `${v("fpp", "b″")}${sup("(k)")}`, "Sends constants of the combined equations."],
+      ["v", `check ${v("fpp", "b″")}${sub("0")}${sup("(k)")}`, "Checks the part it can check."],
+      ["vp", `${v("alpha")}, ${v("betav")}`, "Random polynomial weights."],
+      ["p", `${h_ij} = ½(${ip(v("phi") + sub("i"), s_j)} + ${ip(v("phi") + sub("j"), s_i)})`, "Computes cross terms."],
+      ["pv", `${v("u2")}`, "Commits to them."],
+    ],
+    words: [
+      `There are now K + L + 256 equations. Checking one random combination is as good as checking them all: if even one equation is false, a random weighted sum is non-zero except with tiny probability.`,
+      `It happens in two rounds. <strong>First</strong>, the "constant-coefficient only" equations (𝓕′ plus the 256 projection equations) are combined with random integer weights ψ, ω. One such combination misses a false equation with probability about 1/q, so it is repeated ⌈128/log q⌉ times. Each result f″<sup>(k)</sup> is promoted to a full polynomial equation. The prover sends its constant b″<sup>(k)</sup>, and the verifier checks the one coefficient it can compute itself.`,
+      `<strong>Second</strong>, everything (𝓕 and the f″) is combined with random polynomials α, <b>β</b> into one equation F. The prover then computes the cross terms h<sub>ij</sub> that the final check of F will need. It digit-splits them in base b<sub>1</sub> and commits to them in u<sub>2</sub>.`,
+    ],
+    math: [
+      eq(`${v("fpp")}${sup("(k)")} = Σ${sub("l")} ${v("psi")}${sub("l")}${sup("(k)")} f′${sup("(l)")} + Σ${sub("j")} ${v("omega")}${sub("j")}${sup("(k)")} ( Σ${sub("i")} ${ip(v("sigma") + "(" + v("pirow") + sub("i") + sup("(j)") + ")", s_i)} − ${v("p")}${sub("j")} )`, `k = 1 … ${v("reps")}; only its constant coefficient vanishes`),
+      eq(`${v("fpp")}${sup("(k)")} = Σ ${v("fpp", "a″")}${sub("ij")}${sup("(k)")}${ip(s_i, s_j)} + Σ ${ip(v("fpp", "φ″") + sub("i") + sup("(k)"), s_i)} − ${v("fpp", "b″")}${sup("(k)")}`, "the prover picks the whole polynomial b″ so f″ vanishes completely, like the constraints in 𝓕"),
+      eq(`${v("fpp", "b″")}${sub("0")}${sup("(k)")} = ${ip(v("omega") + sup("(k)"), v("p"))} + Σ${sub("l")} ${v("psi")}${sub("l")}${sup("(k)")} ${v("b")}′${sub("0")}${sup("(l)")}`, "the verifier's check"),
+      eq(`${v("Fagg")} = Σ${sub("k")} ${v("alpha")}${sub("k")}${v("f")}${sup("(k)")} + Σ${sub("k")} ${v("betav")}${sub("k")}${v("fpp")}${sup("(k)")} = Σ ${v("a")}${sub("ij")}${ip(s_i, s_j)} + Σ ${ip(v("phi") + sub("i"), s_i)} − ${v("b")}`),
+      eq(`${h_ij} = ½(${ip(v("phi") + sub("i"), s_j)} + ${ip(v("phi") + sub("j"), s_i)}) = Σ${sub("k")} ${h_ij}${sup("(k)")}${v("b1")}${sup("k")}`),
+      eq(`${v("u2")} = Σ${sub("i≤j,k")} ${v("D")}${sub("ijk")}${h_ij}${sup("(k)")} ∈ ${Rq}${sup(v("kappa", "κ") + sub("2"))}`),
+    ],
+    why: "Thousands of checks become one equation F, at the cost of two short rounds and one more small commitment.",
+    ref: "§5.2 Aggregating · Fig. 2",
+  },
+  {
+    title: "Amortize",
+    purpose: "Open one combined vector instead of r vectors.",
+    rows: [
+      ["vp", `${v("c")}${sub("1")}, …, ${v("c")}${sub("r")} ∈ ${v("Cset")}`, "Random small polynomials."],
+      ["pv", `${v("z")} = Σ ${c_i}${s_i}, &nbsp;${v("t")}, ${v("g")}, ${v("h")}`, "One combined vector, plus the openings."],
+    ],
+    words: [
+      `Instead of revealing all r witness vectors, the prover reveals a single random combination z = Σ c<sub>i</sub>s<sub>i</sub>. It also opens what is behind the outer commitments: the t<sub>i</sub>, g<sub>ij</sub> and h<sub>ij</sub>.`,
+      `The challenges c<sub>i</sub> have small coefficients (0, ±1, ±2), so z stays fairly short. Multiplying by a challenge stretches a vector by at most T = 15 (its operator norm). The challenges are fixed only after all the commitments, so a cheating prover can't pick z to satisfy the checks in step 5 unless each s<sub>i</sub> matches its t<sub>i</sub>.`,
+    ],
+    math: [
+      eq(`${v("z")} = ${v("c")}${sub("1")}${v("s")}${sub("1")} + … + ${v("c")}${sub("r")}${v("s")}${sub("r")} ∈ ${Rq}${sup(v("n"))}, &nbsp;${nrm(v("z"))} ≤ ${v("gamma")} = ${v("beta")}√${v("tau")}`),
+      eq(`${v("c")} ∈ ${v("Cset")}: &nbsp;${nrm(v("c"))}${sub("2")} ≤ ${v("tau")}, &nbsp;${nrm(v("c"))}${sub("op")} ≤ ${v("T")} = 15`, "c − c′ invertible for c ≠ c′"),
+    ],
+    why: "This is the \"amortized\" part: r openings for the price of one vector of length n.",
+    ref: "§5.2 Amortizing · §2 Challenge space",
+  },
+  {
+    title: "Verify, or recurse",
+    purpose: "The checks are themselves a smaller instance of step 0.",
+    rows: [
+      ["v", `checks on (${v("z")}, ${v("t")}, ${v("g")}, ${v("h")})`, "Linear or quadratic equations plus a norm bound."],
+      ["loop", `↻ (${v("z01")}, ${v("v")}) becomes the next witness`, "Same protocol, smaller witness."],
+    ],
+    words: [
+      `The verifier's checks on the last message (z, t, g, h) are all linear or quadratic dot-product equations, plus one norm bound. That is exactly the kind of statement step 0 started with.`,
+      `So the prover doesn't send this message. It <strong>proves it knows it</strong> by running LaBRADOR again with (z, t, g, h) as the new witness. First z is digit-split as z<sup>(0)</sup> + b·z<sup>(1)</sup>, so its coefficients don't grow from one iteration to the next. Then everything is cut into r′ vectors of a convenient length n′. Once the witness is small enough, the prover simply sends it.`,
+      `Why checks 2–4 work: expanding ⟨z, z⟩ gives Σ c<sub>i</sub>c<sub>j</sub>⟨s<sub>i</sub>, s<sub>j</sub>⟩. If that equals Σ c<sub>i</sub>c<sub>j</sub>g<sub>ij</sub> for random c<sub>i</sub>, then g<sub>ij</sub> really is ⟨s<sub>i</sub>, s<sub>j</sub>⟩, and similarly for h<sub>ij</sub>. Check 4 is then F(s) = 0 written in terms of g and h.`,
+    ],
+    math: [
+      `<ol class="checks">
+        <li>${v("A")}${v("z")} = Σ ${c_i}${t_i}<span class="note">z opens the inner commitments</span></li>
+        <li>${ip(v("z"), v("z"))} = Σ ${g_ij}${c_i}${v("c")}${sub("j")}</li>
+        <li>Σ ${ip(v("phi") + sub("i"), v("z"))}${c_i} = Σ ${h_ij}${c_i}${v("c")}${sub("j")}</li>
+        <li>Σ ${v("a")}${sub("ij")}${g_ij} + Σ ${v("h")}${sub("ii")} − ${v("b")} = 0<span class="note">F(s) = 0</span></li>
+        <li>${v("u1")}, ${v("u2")} open to the digits of ${v("t")}, ${v("g")}, ${v("h")}</li>
+        <li>${nrm(v("z01", "z<sup>(0)</sup>"))}${sup("2")} + ${nrm(v("z01", "z<sup>(1)</sup>"))}${sup("2")} + ${nrm(v("v"))}${sup("2")} ≤ (${v("betap")})${sup("2")}</li>
+        <li>${g_ij} = ${v("g")}${sub("ji")}, ${h_ij} = ${v("h")}${sub("ji")}; the low digits are in range, e.g. ${nrm(v("z01", "z<sup>(0)</sup>"))}${sub("∞")} ≤ ${v("bz")}/2<span class="note">symmetry, and low digits ≤ base/2 (Fig. 3, lines 08–13). The top digits and z<sup>(1)</sup> are controlled by check 6 instead.</span></li>
+      </ol>`,
+      eq(`${v("z")} = ${v("z01", "z<sup>(0)</sup>")} + ${v("bz")}·${v("z01", "z<sup>(1)</sup>")}, &nbsp;${v("v")} = ${v("t")} ${v("cat")} ${v("g")} ${v("cat")} ${v("h")}`),
+      eq(`checks 1–5 = ${v("kappa", "κ")} + ${v("kappa", "κ")}${sub("1")} + ${v("kappa", "κ")}${sub("2")} + 3 dot-product equations over ${v("rp", "r′ = 2ν + μ")} vectors`, "check 6 is the new norm bound; 7 are range and symmetry conditions"),
+    ],
+    strip: true,
+    why: "Each iteration shrinks a witness of size N to roughly N<sup>2/3</sup>. After O(log log N) iterations (6–7 in practice) the last witness is sent in the clear. The whole proof is 47–58 KB for R1CS with 2<sup>10</sup> to 2<sup>20</sup> constraints.",
+    ref: "§5.3 eqs. (5)–(6) · Fig. 3",
+  },
+];
+
+// ---------- Rendering ----------
+let cur = 0;
+let mode = "math";
+let picked = null;
+const ladder = document.getElementById("ladder");
+const explain = document.getElementById("explain");
+
+function rowHtml([lane, math, cap]) {
+  const body = `<span class="math-only">${math}</span><span class="cap">${cap}</span>`;
+  if (lane === "p") return `<div class="row"><div class="cell">${body}</div><div></div><div></div></div>`;
+  if (lane === "v") return `<div class="row"><div></div><div></div><div class="cell v">${body}</div></div>`;
+  if (lane === "loop") return `<div class="row"><div class="cell loop" style="grid-column:1/4">${body}</div></div>`;
+  const left = lane === "pv" ? `<div class="cell">${body}</div>` : "<div></div>";
+  const right = lane === "vp" ? `<div class="cell v">${body}</div>` : "<div></div>";
+  return `<div class="row">${left}<div class="arrow ${lane}"></div>${right}</div>`;
+}
+
+ladder.innerHTML = STEPS.map((s, i) =>
+  `<section class="step" data-i="${i}" tabindex="0"><h3><b>${i}</b>${s.title}</h3>${s.rows.map(rowHtml).join("")}</section>`
+).join("");
+
+function stripHtml() {
+  const rows = [0, 1, 2, 3, 4, 5, 6].map((k) => {
+    const e = Math.pow(2 / 3, k);
+    const label = k === 0 ? v("N") : `${v("N")}<sup>${e.toFixed(2)}</sup>`;
+    return `<div><span>${k === 0 ? "start" : "iteration " + k}</span><i style="width:${(e * 100).toFixed(1)}%"></i><span>${label}</span></div>`;
+  });
+  return `<div class="strip">${rows.join("")}</div><p class="ref">Bar length is log(witness size), with N counted in coefficients. This shows the shape of N → N<sup>2/3</sup>, not measured data. Real sizes depend on the parameters, and shrinking stops once fixed overheads dominate.</p>`;
+}
+
+function whereHtml(root) {
+  const els = [...ladder.querySelectorAll(".step.on var[data-s]"), ...root.querySelectorAll(".eqs var[data-s]")];
+  const keys = [...new Set(els.map((el) => el.dataset.s))];
+  if (!keys.length) return "";
+  return `<div class="where"><h4>Where</h4><dl class="defs">${keys.map(defHtml).join("")}</dl></div>`;
+}
+function defHtml(k) {
+  const [, g, d] = SYM[k];
+  return `<dt data-d="${k}">${g}</dt><dd data-d="${k}">${d}</dd>`;
+}
+
+function render() {
+  document.body.classList.toggle("words", mode === "words");
+  document.querySelectorAll(".toggle button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.mode === mode));
+  ladder.querySelectorAll(".step").forEach((el) => el.classList.toggle("on", +el.dataset.i === cur));
+  const s = STEPS[cur];
+  explain.innerHTML = `
+    <div class="ref">Step ${cur} · ${s.ref}</div>
+    <h2>${s.title}</h2>
+    <p class="purpose">${s.purpose}</p>
+    ${s.words.map((p) => `<p>${p}</p>`).join("")}
+    <div class="math-only"><div class="eqs">${s.math.join("")}</div></div>
+    <div id="where"></div>
+    ${s.strip ? stripHtml() : ""}
+    <p class="why">${s.why}</p>
+    <div class="controls"><button id="prev"${cur === 0 ? " disabled" : ""}>← Previous</button><button id="next"${cur === STEPS.length - 1 ? " disabled" : ""}>Next →</button></div>`;
+  explain.querySelector("#where").innerHTML = whereHtml(explain);
+  explain.querySelector("#prev").onclick = () => go(cur - 1);
+  explain.querySelector("#next").onclick = () => go(cur + 1);
+  highlight();
+}
+
+function highlight() {
+  document.querySelectorAll(".hl").forEach((el) => el.classList.remove("hl"));
+  if (!picked) return;
+  document.querySelectorAll(`var[data-s="${picked}"], [data-d="${picked}"]`).forEach((el) => el.classList.add("hl"));
+}
+
+function go(i) {
+  cur = Math.max(0, Math.min(STEPS.length - 1, i));
+  render();
+}
+
+document.getElementById("glossary").innerHTML = Object.entries(GROUPS).map(([gk, name]) =>
+  `<section><h4>${name}</h4><dl class="defs">${Object.keys(SYM).filter((k) => SYM[k][0] === gk).map(defHtml).join("")}</dl></section>`
+).join("");
+
+ladder.addEventListener("click", (e) => {
+  if (e.target.closest("var")) return;
+  const st = e.target.closest(".step");
+  if (st) go(+st.dataset.i);
+});
+document.addEventListener("click", (e) => {
+  const el = e.target.closest("var[data-s]");
+  if (!el) return;
+  picked = picked === el.dataset.s ? null : el.dataset.s;
+  const st = el.closest(".step");
+  if (st && +st.dataset.i !== cur) go(+st.dataset.i); else highlight();
+});
+document.querySelectorAll(".toggle button").forEach((b) => b.addEventListener("click", () => { mode = b.dataset.mode; render(); }));
+document.addEventListener("keydown", (e) => {
+  if (e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+  if (e.key === "Enter" && document.activeElement.matches(".step")) return go(+document.activeElement.dataset.i);
+  if (e.key === "ArrowRight") go(cur + 1);
+  else if (e.key === "ArrowLeft") go(cur - 1);
+  else if (e.key === "1") { mode = "words"; render(); }
+  else if (e.key === "2") { mode = "math"; render(); }
+  else if (e.key === "Enter" && document.activeElement.matches("var[data-s]")) document.activeElement.click();
+});
+
+render();
+</script>
+</body>
+</html>
