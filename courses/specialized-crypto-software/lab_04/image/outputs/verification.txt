@@ -1,0 +1,17 @@
+Python helper syntax: OK
+Whole-image counts, LSB length, and actual identical center-crop preparation: OK
+zsteg: three full scans completed; LSB payload prefix found
+Binwalk pan.bmp: 68 signature hits; {'zlib': 61, 'srecord_generic': 6, 'copyright': 1}
+Binwalk hidden_pan.bmp: 56 signature hits; {'zlib': 52, 'srecord_generic': 4}
+Binwalk hidden_f5_pan.bmp: 60 signature hits; {'zlib': 60}
+Binwalk + ExifTool: three scans and three metadata checks completed; hits are not proof of a payload
+Aletheia: six SPA/RS runs completed; six WS/triples runs correctly marked failed
+StegExpose: cover and F5 below threshold; LSB above threshold
+Pretrained effnetb0-A-alaska2-lsbr pan: score=0.667; stego
+Pretrained effnetb0-A-alaska2-lsbr hidden_pan: score=0.887; stego
+Pretrained effnetb0-A-alaska2-lsbr hidden_f5_pan: score=0.000; cover
+Pretrained effnetb0-A-alaska2-nsf5 pan: score=0.841; stego
+Pretrained effnetb0-A-alaska2-nsf5 hidden_pan: score=0.834; stego
+Pretrained effnetb0-A-alaska2-nsf5 hidden_f5_pan: score=0.997; stego
+Pretrained NN: six actual predictions; six optional WS/triples probes unavailable
+Verification passed. These checks do not establish general detection accuracy.

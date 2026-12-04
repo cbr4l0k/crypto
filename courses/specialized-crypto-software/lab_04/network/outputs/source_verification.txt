@@ -1,0 +1,1 @@
+PASS: all seven copied source/config/message files exactly match the read-only originals

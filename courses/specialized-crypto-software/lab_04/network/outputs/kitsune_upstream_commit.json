@@ -1,0 +1,106 @@
+{
+  "sha": "7c8ea51e89268d9a20399dca4bf32d663e638eb4",
+  "node_id": "C_kwDOCE3YgNoAKDdjOGVhNTFlODkyNjhkOWEyMDM5OWRjYTRiZjMyZDY2M2U2MzhlYjQ",
+  "commit": {
+    "author": {
+      "name": "Yisroel Mirsky",
+      "email": "yisroel@post.bgu.ac.il",
+      "date": "2026-03-24T14:32:49Z"
+    },
+    "committer": {
+      "name": "GitHub",
+      "email": "noreply@github.com",
+      "date": "2026-03-24T14:32:49Z"
+    },
+    "message": "Merge pull request #36 from qingtian805/master\n\nfix AttributeError: 'KitNET' object has no attribute 'ensembleLayer' when passing feature_map paramter to KitNET",
+    "tree": {
+      "sha": "ad3e005e32428a551b71a705304b073acb0a70b1",
+      "url": "https://api.github.com/repos/ymirsky/Kitsune-py/git/trees/ad3e005e32428a551b71a705304b073acb0a70b1"
+    },
+    "url": "https://api.github.com/repos/ymirsky/Kitsune-py/git/commits/7c8ea51e89268d9a20399dca4bf32d663e638eb4",
+    "comment_count": 0,
+    "verification": {
+      "verified": true,
+      "reason": "valid",
+      "signature": "-----BEGIN PGP SIGNATURE-----\n\nwsFcBAABCAAQBQJpwqCRCRC1aQ7uu5UhlAAAimwQAEX0Ze9r5FMmhOhdhp+fTD/P\ndCdLPul3wvON/sqSlbLZy3Z6PhcBEfSFmxESU4KHrO+hM/fC8wL9+OKDBPsFDWgi\nwLxMJYwJZataAgDqdRNv5DJLR8an7YHQKnE0eynxqZv7XVWMsSXkfl8pyXTYzz6m\nFhdeBSFCfdXgKrqEN1WOUnw1WWPOrL/Cad4DHIf7/nBHXaNo35IG5qy+j0CrToZj\n7xowosUdixrQyjYmffDN+5ctNRKPsjO7PcTgVvAtdvhB0bnyoO8Uh/IgQqCi9hMM\nyPklxRRU0qDVC34ptvviVEFEfiD4i8fZyOFuZZWT9m2xR6svoRV9eGLxxEcxFOUE\neCzYJmKp7k7ZtubAw7e92vJsd8QcFKn+pN7uw5Ece7qXaZLv7WXpXUc68r1UtXwo\nUW/PS7FUn9pROoW1HDapKZoGdsD4J6ty7ADWWv96mYafDzg4/JV5eje+y9C2uBh/\nfda4gD7XevakaPuwqBK6H9adTiS3M3xFK+riZcqCLTYd+k6HRmtgBBCVN17+QqXX\n3suy1D6xF2KtZjBS6Bjyv0LqiN+4LIbUZ+/EIjXzSIRTCEgZeYtIspEi3pFTqZ6t\nHvbulNBUbf9Lq1J6NN6AZuzOOnIKhY4664tSaQ1IEG+ncNnEfBxFYjXG00J0+Iia\nkeNkb3tgx02SrdIiTZmO\n=UoCT\n-----END PGP SIGNATURE-----\n",
+      "payload": "tree ad3e005e32428a551b71a705304b073acb0a70b1\nparent 28a654b5813936380d264c0934136efda672174a\nparent 39f81a51b4ff08593878661cbaafb77ad8f41120\nauthor Yisroel Mirsky <yisroel@post.bgu.ac.il> 1774362769 +0200\ncommitter GitHub <noreply@github.com> 1774362769 +0200\n\nMerge pull request #36 from qingtian805/master\n\nfix AttributeError: 'KitNET' object has no attribute 'ensembleLayer' when passing feature_map paramter to KitNET",
+      "verified_at": "2026-03-24T14:32:50Z"
+    }
+  },
+  "url": "https://api.github.com/repos/ymirsky/Kitsune-py/commits/7c8ea51e89268d9a20399dca4bf32d663e638eb4",
+  "html_url": "https://github.com/ymirsky/Kitsune-py/commit/7c8ea51e89268d9a20399dca4bf32d663e638eb4",
+  "comments_url": "https://api.github.com/repos/ymirsky/Kitsune-py/commits/7c8ea51e89268d9a20399dca4bf32d663e638eb4/comments",
+  "author": {
+    "login": "ymirsky",
+    "id": 11553515,
+    "node_id": "MDQ6VXNlcjExNTUzNTE1",
+    "avatar_url": "https://avatars.githubusercontent.com/u/11553515?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/ymirsky",
+    "html_url": "https://github.com/ymirsky",
+    "followers_url": "https://api.github.com/users/ymirsky/followers",
+    "following_url": "https://api.github.com/users/ymirsky/following{/other_user}",
+    "gists_url": "https://api.github.com/users/ymirsky/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/ymirsky/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/ymirsky/subscriptions",
+    "organizations_url": "https://api.github.com/users/ymirsky/orgs",
+    "repos_url": "https://api.github.com/users/ymirsky/repos",
+    "events_url": "https://api.github.com/users/ymirsky/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/ymirsky/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "committer": {
+    "login": "web-flow",
+    "id": 19864447,
+    "node_id": "MDQ6VXNlcjE5ODY0NDQ3",
+    "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+    "gravatar_id": "",
+    "url": "https://api.github.com/users/web-flow",
+    "html_url": "https://github.com/web-flow",
+    "followers_url": "https://api.github.com/users/web-flow/followers",
+    "following_url": "https://api.github.com/users/web-flow/following{/other_user}",
+    "gists_url": "https://api.github.com/users/web-flow/gists{/gist_id}",
+    "starred_url": "https://api.github.com/users/web-flow/starred{/owner}{/repo}",
+    "subscriptions_url": "https://api.github.com/users/web-flow/subscriptions",
+    "organizations_url": "https://api.github.com/users/web-flow/orgs",
+    "repos_url": "https://api.github.com/users/web-flow/repos",
+    "events_url": "https://api.github.com/users/web-flow/events{/privacy}",
+    "received_events_url": "https://api.github.com/users/web-flow/received_events",
+    "type": "User",
+    "user_view_type": "public",
+    "site_admin": false
+  },
+  "parents": [
+    {
+      "sha": "28a654b5813936380d264c0934136efda672174a",
+      "url": "https://api.github.com/repos/ymirsky/Kitsune-py/commits/28a654b5813936380d264c0934136efda672174a",
+      "html_url": "https://github.com/ymirsky/Kitsune-py/commit/28a654b5813936380d264c0934136efda672174a"
+    },
+    {
+      "sha": "39f81a51b4ff08593878661cbaafb77ad8f41120",
+      "url": "https://api.github.com/repos/ymirsky/Kitsune-py/commits/39f81a51b4ff08593878661cbaafb77ad8f41120",
+      "html_url": "https://github.com/ymirsky/Kitsune-py/commit/39f81a51b4ff08593878661cbaafb77ad8f41120"
+    }
+  ],
+  "stats": {
+    "total": 4,
+    "additions": 2,
+    "deletions": 2
+  },
+  "files": [
+    {
+      "sha": "24b8df73714f41f9aa15805bffe0a71a7a47cf50",
+      "filename": "KitNET/KitNET.py",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 2,
+      "changes": 4,
+      "blob_url": "https://github.com/ymirsky/Kitsune-py/blob/7c8ea51e89268d9a20399dca4bf32d663e638eb4/KitNET%2FKitNET.py",
+      "raw_url": "https://github.com/ymirsky/Kitsune-py/raw/7c8ea51e89268d9a20399dca4bf32d663e638eb4/KitNET%2FKitNET.py",
+      "contents_url": "https://api.github.com/repos/ymirsky/Kitsune-py/contents/KitNET%2FKitNET.py?ref=7c8ea51e89268d9a20399dca4bf32d663e638eb4",
+      "patch": "@@ -33,6 +33,8 @@ def __init__(self,n,max_autoencoder_size=10,FM_grace_period=None,AD_grace_period\n         self.n = n\r\n \r\n         # Variables\r\n+        self.ensembleLayer = []\r\n+        self.outputLayer = None\r\n         self.n_trained = 0 # the number of training instances so far\r\n         self.n_executed = 0 # the number of executed instances so far\r\n         self.v = feature_map\r\n@@ -42,8 +44,6 @@ def __init__(self,n,max_autoencoder_size=10,FM_grace_period=None,AD_grace_period\n             self.__createAD__()\r\n             print(\"Feature-Mapper: execute-mode, Anomaly-Detector: train-mode\")\r\n         self.FM = CC.corClust(self.n) #incremental feature cluatering for the feature mapping process\r\n-        self.ensembleLayer = []\r\n-        self.outputLayer = None\r\n \r\n     #If FM_grace_period+AM_grace_period has passed, then this function executes KitNET on x. Otherwise, this function learns from x.\r\n     #x: a numpy array of length n\r"
+    }
+  ]
+}

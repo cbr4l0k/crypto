@@ -1,0 +1,36 @@
+Coordinates are zero-based; RGB channel values, not file bytes. Bit 0 is LSB.
+Image shape: (3072, 3072, 3) RGB values: 28311552
+
+pan.bmp SHA256=e90be68ad20a427bb6bd798df87460372f880b2799435ba57bcce438404c6b8e
+changed_values=0/28311552 fraction=0.000000000 (0.000000%)
+changed_values_by_channel_RGB= [0, 0, 0]
+changed_pixels= 0 / 9437184
+bit_plane_changed_counts_0_to_7= [0, 0, 0, 0, 0, 0, 0, 0]
+changed fractions by row quarter: [0.0, 0.0, 0.0, 0.0]
+center crop changed fraction= 0.0
+
+hidden_pan.bmp SHA256=9d92a38cf476b94f3e817ea69e05b5172cfe6685e48d4885642134c0b2021ae6
+changed_values=8387514/28311552 fraction=0.296257655 (29.625765%)
+changed_values_by_channel_RGB= [2796196, 2794462, 2796856]
+changed_pixels= 4884162 / 9437184
+bit_plane_changed_counts_0_to_7= [8387514, 0, 0, 0, 0, 0, 0, 0]
+changed bounding box: x=0..3071, y=0..1820; first/last flat RGB index=[1, 16777246]
+changed fractions by row quarter: [0.49992907488787613, 0.5001051161024306, 0.1849964283130787, 0.0]
+center crop changed fraction= 0.49953587849934894
+LSB header length= 2097152 bytes; occupied carriers= 16777248 fraction= 0.5925937228732638
+payload first 64 bytes= b'36f3fde3a19fe2e78cd9e3f04a3afb4dcf223640e4434c6bebdd635b27ad0be8'
+payload SHA256= efa22f023c83a4f3cf79baf553df2c1bd09d63be15b099b062a1ce7af6dce047
+payload ASCII-hex fraction= 1.0
+changed values beyond claimed payload= 0
+
+hidden_f5_pan.bmp SHA256=e523e408c07f98748ab3b0bcda8167b207bb839e08680839e1f226d7ce45e05a
+changed_values=27123000/28311552 fraction=0.958018833 (95.801883%)
+changed_values_by_channel_RGB= [9009307, 8981700, 9131993]
+changed_pixels= 9430725 / 9437184
+bit_plane_changed_counts_0_to_7= [14156062, 14193330, 14299667, 14548248, 11361577, 5924433, 2169332, 249953]
+changed bounding box: x=0..3071, y=0..3071; first/last flat RGB index=[0, 28311551]
+changed fractions by row quarter: [0.9631209196867766, 0.9635898448802807, 0.9568504050925926, 0.9485141612865307]
+center crop changed fraction= 0.9438985188802084
+
+Center crop: x=[1280,1792), y=[1280,1792), 512x512; no scaling.
+Full PNG and crop pixels match decoded BMP pixels: yes (all three files).

@@ -1,0 +1,266 @@
+
+### binwalk data/pan.bmp
+command: timeout 90 binwalk --search-all --threads 2 --log outputs/binwalk_pan.json data/pan.bmp
+
+                                               /home/cbr4l0k/code/github.com/cbr4l0k/crypto/courses/specialized-crypto-software/lab_04/image/data/pan.bmp
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+DECIMAL                            HEXADECIMAL                        DESCRIPTION
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+3922193                            0x3BD911                           Zlib compressed file, total size: 2352 bytes
+4013690                            0x3D3E7A                           Zlib compressed file, total size: 24 bytes
+4292531                            0x417FB3                           Zlib compressed file, total size: 358 bytes
+4872555                            0x4A596B                           Zlib compressed file, total size: 81 bytes
+5007481                            0x4C6879                           Zlib compressed file, total size: 23 bytes
+5440612                            0x530464                           Zlib compressed file, total size: 446 bytes
+6002345                            0x5B96A9                           Zlib compressed file, total size: 297 bytes
+6032699                            0x5C0D3B                           Zlib compressed file, total size: 235 bytes
+6087974                            0x5CE526                           Zlib compressed file, total size: 264 bytes
+6115601                            0x5D5111                           Zlib compressed file, total size: 291 bytes
+6206202                            0x5EB2FA                           Zlib compressed file, total size: 33 bytes
+6212464                            0x5ECB70                           Zlib compressed file, total size: 22 bytes
+6939889                            0x69E4F1                           Zlib compressed file, total size: 184 bytes
+7244542                            0x6E8AFE                           Zlib compressed file, total size: 19 bytes
+7603876                            0x7406A4                           Zlib compressed file, total size: 98 bytes
+7625248                            0x745A20                           Zlib compressed file, total size: 62 bytes
+7884137                            0x784D69                           Zlib compressed file, total size: 109 bytes
+8160513                            0x7C8501                           Zlib compressed file, total size: 251 bytes
+8590970                            0x83167A                           Motorola S-record, origin OS: Unix, total size: 19490 bytes
+8611372                            0x83662C                           Zlib compressed file, total size: 49 bytes
+8667226                            0x84405A                           Zlib compressed file, total size: 26 bytes
+8759689                            0x85A989                           Zlib compressed file, total size: 92 bytes
+8974432                            0x88F060                           Zlib compressed file, total size: 254 bytes
+9043120                            0x89FCB0                           Zlib compressed file, total size: 104 bytes
+9225667                            0x8CC5C3                           Zlib compressed file, total size: 803 bytes
+9662005                            0x936E35                           Zlib compressed file, total size: 20 bytes
+9751390                            0x94CB5E                           Zlib compressed file, total size: 104 bytes
+9751579                            0x94CC1B                           Zlib compressed file, total size: 203 bytes
+10000270                           0x98978E                           Zlib compressed file, total size: 157 bytes
+10027402                           0x99018A                           Zlib compressed file, total size: 95 bytes
+10056256                           0x997240                           Zlib compressed file, total size: 74 bytes
+10122889                           0x9A7689                           Zlib compressed file, total size: 127 bytes
+10479877                           0x9FE905                           Zlib compressed file, total size: 107 bytes
+10509221                           0xA05BA5                           Motorola S-record, origin OS: Unix, total size: 700988 bytes
+11239408                           0xAB7FF0                           Zlib compressed file, total size: 53 bytes
+11308366                           0xAC8D4E                           Zlib compressed file, total size: 338 bytes
+11392375                           0xADD577                           Zlib compressed file, total size: 387 bytes
+11585755                           0xB0C8DB                           Zlib compressed file, total size: 69 bytes
+12221461                           0xBA7C15                           Zlib compressed file, total size: 68 bytes
+12272824                           0xBB44B8                           Zlib compressed file, total size: 77 bytes
+12930496                           0xC54DC0                           Zlib compressed file, total size: 232 bytes
+13166250                           0xC8E6AA                           Zlib compressed file, total size: 51 bytes
+13392988                           0xCC5C5C                           Zlib compressed file, total size: 110 bytes
+14086906                           0xD6F2FA                           Zlib compressed file, total size: 785 bytes
+14137693                           0xD7B95D                           Zlib compressed file, total size: 119 bytes
+14294207                           0xDA1CBF                           Motorola S-record, origin OS: Windows, total size: 743861 bytes
+15084215                           0xE62AB7                           Motorola S-record, origin OS: Unix, total size: 163967 bytes
+15280364                           0xE928EC                           Motorola S-record, origin OS: Unix, total size: 113363 bytes
+15398485                           0xEAF655                           Zlib compressed file, total size: 200 bytes
+15437351                           0xEB8E27                           Motorola S-record, origin OS: Unix, total size: 1414472 bytes
+17369824                           0x1090AE0                          Zlib compressed file, total size: 11 bytes
+18060448                           0x11394A0                          Zlib compressed file, total size: 224 bytes
+18235102                           0x1163EDE                          Zlib compressed file, total size: 116 bytes
+18484654                           0x11A0DAE                          Zlib compressed file, total size: 62 bytes
+18948544                           0x12121C0                          Zlib compressed file, total size: 151 bytes
+19464367                           0x12900AF                          Zlib compressed file, total size: 226 bytes
+19663594                           0x12C0AEA                          Zlib compressed file, total size: 89 bytes
+20086644                           0x1327F74                          Zlib compressed file, total size: 98 bytes
+20105079                           0x132C777                          Zlib compressed file, total size: 95 bytes
+20123511                           0x1330F77                          Zlib compressed file, total size: 95 bytes
+20169510                           0x133C326                          Zlib compressed file, total size: 180 bytes
+20289300                           0x1359714                          Zlib compressed file, total size: 368 bytes
+20879349                           0x13E97F5                          Zlib compressed file, total size: 399 bytes
+23598580                           0x16815F4                          Zlib compressed file, total size: 41 bytes
+25039097                           0x17E10F9                          Zlib compressed file, total size: 3082 bytes
+26251499                           0x19090EB                          Zlib compressed file, total size: 147 bytes
+26260715                           0x190B4EB                          Zlib compressed file, total size: 439 bytes
+28312054                           0x1B001F6                          Copyright text: "Copyright Xiaomi Communications Co., Ltd. 2022"
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Analyzed 1 file for 85 file signatures (196 magic patterns) in 683.0 milliseconds
+
+exit=0; status=completed
+
+### exiftool data/pan.bmp
+command: timeout 30 exiftool -s -FileType -MIMEType -FileSize# -BMPVersion -ImageWidth -ImageHeight -BitDepth -Compression -ImageLength -ProfileDescription -Comment -Warning -Error data/pan.bmp
+FileType                        : BMP
+MIMEType                        : image/bmp
+FileSize                        : 28312322
+BMPVersion                      : Windows V5
+ImageWidth                      : 3072
+ImageHeight                     : 3072
+BitDepth                        : 24
+Compression                     : None
+ImageLength                     : 28311552
+ProfileDescription              : sRGB EOTF with DCI-P3 Color Gamut
+
+exit=0; status=completed
+
+### binwalk data/hidden_pan.bmp
+command: timeout 90 binwalk --search-all --threads 2 --log outputs/binwalk_hidden_pan.json data/hidden_pan.bmp
+
+                                            /home/cbr4l0k/code/github.com/cbr4l0k/crypto/courses/specialized-crypto-software/lab_04/image/data/hidden_pan.bmp
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+DECIMAL                            HEXADECIMAL                        DESCRIPTION
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+3922109                            0x3BD8BD                           Zlib compressed file, total size: 2352 bytes
+4013606                            0x3D3E26                           Zlib compressed file, total size: 24 bytes
+4292447                            0x417F5F                           Zlib compressed file, total size: 358 bytes
+4872471                            0x4A5917                           Zlib compressed file, total size: 81 bytes
+5007397                            0x4C6825                           Zlib compressed file, total size: 23 bytes
+5440528                            0x530410                           Zlib compressed file, total size: 446 bytes
+6002261                            0x5B9655                           Zlib compressed file, total size: 297 bytes
+6032615                            0x5C0CE7                           Zlib compressed file, total size: 235 bytes
+6087890                            0x5CE4D2                           Zlib compressed file, total size: 264 bytes
+6115517                            0x5D50BD                           Zlib compressed file, total size: 291 bytes
+6206118                            0x5EB2A6                           Zlib compressed file, total size: 33 bytes
+6212380                            0x5ECB1C                           Zlib compressed file, total size: 22 bytes
+6939805                            0x69E49D                           Zlib compressed file, total size: 184 bytes
+7244458                            0x6E8AAA                           Zlib compressed file, total size: 19 bytes
+7603792                            0x740650                           Zlib compressed file, total size: 98 bytes
+7625164                            0x7459CC                           Zlib compressed file, total size: 62 bytes
+7884053                            0x784D15                           Zlib compressed file, total size: 109 bytes
+8160429                            0x7C84AD                           Zlib compressed file, total size: 251 bytes
+8590886                            0x831626                           Motorola S-record, origin OS: Unix, total size: 19490 bytes
+8611288                            0x8365D8                           Zlib compressed file, total size: 49 bytes
+8667142                            0x844006                           Zlib compressed file, total size: 26 bytes
+8759605                            0x85A935                           Zlib compressed file, total size: 92 bytes
+8974348                            0x88F00C                           Zlib compressed file, total size: 254 bytes
+9043036                            0x89FC5C                           Zlib compressed file, total size: 104 bytes
+9225583                            0x8CC56F                           Zlib compressed file, total size: 803 bytes
+9661921                            0x936DE1                           Zlib compressed file, total size: 20 bytes
+9751306                            0x94CB0A                           Zlib compressed file, total size: 104 bytes
+9751495                            0x94CBC7                           Zlib compressed file, total size: 203 bytes
+10000186                           0x98973A                           Zlib compressed file, total size: 157 bytes
+10027318                           0x990136                           Zlib compressed file, total size: 95 bytes
+10056172                           0x9971EC                           Zlib compressed file, total size: 74 bytes
+10122805                           0x9A7635                           Zlib compressed file, total size: 127 bytes
+10479793                           0x9FE8B1                           Zlib compressed file, total size: 107 bytes
+10509137                           0xA05B51                           Motorola S-record, origin OS: Unix, total size: 700988 bytes
+11239324                           0xAB7F9C                           Zlib compressed file, total size: 53 bytes
+11308282                           0xAC8CFA                           Zlib compressed file, total size: 338 bytes
+11392291                           0xADD523                           Zlib compressed file, total size: 387 bytes
+11421088                           0xAE45A0                           Motorola S-record, origin OS: Unix, total size: 1373169 bytes
+12857407                           0xC4303F                           Zlib compressed file, total size: 79 bytes
+13028716                           0xC6CD6C                           Zlib compressed file, total size: 33 bytes
+13221043                           0xC9BCB3                           Zlib compressed file, total size: 351 bytes
+13459579                           0xCD607B                           Zlib compressed file, total size: 32 bytes
+13484962                           0xCDC3A2                           Zlib compressed file, total size: 461 bytes
+13653166                           0xD054AE                           Zlib compressed file, total size: 77 bytes
+14047348                           0xD65874                           Zlib compressed file, total size: 140 bytes
+14459980                           0xDCA44C                           Zlib compressed file, total size: 119 bytes
+14516827                           0xDD825B                           Zlib compressed file, total size: 32 bytes
+14879576                           0xE30B58                           Zlib compressed file, total size: 42 bytes
+14942723                           0xE40203                           Zlib compressed file, total size: 163 bytes
+15252982                           0xE8BDF6                           Zlib compressed file, total size: 497 bytes
+15515356                           0xECBEDC                           Zlib compressed file, total size: 59 bytes
+15545858                           0xED3602                           Motorola S-record, origin OS: Unix, total size: 7813658 bytes
+23533981                           0x167199D                          Zlib compressed file, total size: 68 bytes
+24965975                           0x17CF357                          Zlib compressed file, total size: 196 bytes
+24975227                           0x17D177B                          Zlib compressed file, total size: 163 bytes
+26288270                           0x191208E                          Zlib compressed file, total size: 457 bytes
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Analyzed 1 file for 85 file signatures (196 magic patterns) in 457.0 milliseconds
+
+exit=0; status=completed
+
+### exiftool data/hidden_pan.bmp
+command: timeout 30 exiftool -s -FileType -MIMEType -FileSize# -BMPVersion -ImageWidth -ImageHeight -BitDepth -Compression -ImageLength -ProfileDescription -Comment -Warning -Error data/hidden_pan.bmp
+FileType                        : BMP
+MIMEType                        : image/bmp
+FileSize                        : 28311606
+BMPVersion                      : Windows V3
+ImageWidth                      : 3072
+ImageHeight                     : 3072
+BitDepth                        : 24
+Compression                     : None
+ImageLength                     : 28311552
+
+exit=0; status=completed
+
+### binwalk data/hidden_f5_pan.bmp
+command: timeout 90 binwalk --search-all --threads 2 --log outputs/binwalk_hidden_f5_pan.json data/hidden_f5_pan.bmp
+
+                                          /home/cbr4l0k/code/github.com/cbr4l0k/crypto/courses/specialized-crypto-software/lab_04/image/data/hidden_f5_pan.bmp
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+DECIMAL                            HEXADECIMAL                        DESCRIPTION
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+40757                              0x9F35                             Zlib compressed file, total size: 5647 bytes
+468245                             0x72515                            Zlib compressed file, total size: 1255 bytes
+4328525                            0x420C4D                           Zlib compressed file, total size: 832 bytes
+5268591                            0x50646F                           Zlib compressed file, total size: 19 bytes
+6591769                            0x649519                           Zlib compressed file, total size: 484 bytes
+6914213                            0x6980A5                           Zlib compressed file, total size: 37 bytes
+7182046                            0x6D96DE                           Zlib compressed file, total size: 116 bytes
+7421844                            0x713F94                           Zlib compressed file, total size: 159 bytes
+7526617                            0x72D8D9                           Zlib compressed file, total size: 89 bytes
+8628934                            0x83AAC6                           Zlib compressed file, total size: 13 bytes
+8638282                            0x83CF4A                           Zlib compressed file, total size: 442 bytes
+9392575                            0x8F51BF                           Zlib compressed file, total size: 31 bytes
+9447730                            0x902932                           Zlib compressed file, total size: 745 bytes
+9512350                            0x91259E                           Zlib compressed file, total size: 55 bytes
+9725203                            0x946513                           Zlib compressed file, total size: 220 bytes
+9806131                            0x95A133                           Zlib compressed file, total size: 392 bytes
+10121584                           0x9A7170                           Zlib compressed file, total size: 59 bytes
+10149322                           0x9ADDCA                           Zlib compressed file, total size: 68 bytes
+10156641                           0x9AFA61                           Zlib compressed file, total size: 450 bytes
+10174741                           0x9B4115                           Zlib compressed file, total size: 86 bytes
+10199377                           0x9BA151                           Zlib compressed file, total size: 416 bytes
+10233523                           0x9C26B3                           Zlib compressed file, total size: 35 bytes
+10518904                           0xA08178                           Zlib compressed file, total size: 20 bytes
+10583605                           0xA17E35                           Zlib compressed file, total size: 83 bytes
+10644754                           0xA26D12                           Zlib compressed file, total size: 200 bytes
+10709281                           0xA36921                           Zlib compressed file, total size: 125 bytes
+10727908                           0xA3B1E4                           Zlib compressed file, total size: 176 bytes
+11225776                           0xAB4AB0                           Zlib compressed file, total size: 325 bytes
+11384266                           0xADB5CA                           Zlib compressed file, total size: 788 bytes
+11510875                           0xAFA45B                           Zlib compressed file, total size: 245 bytes
+11529583                           0xAFED6F                           Zlib compressed file, total size: 1004 bytes
+11788459                           0xB3E0AB                           Zlib compressed file, total size: 212 bytes
+11916661                           0xB5D575                           Zlib compressed file, total size: 416 bytes
+11963476                           0xB68C54                           Zlib compressed file, total size: 64 bytes
+12128356                           0xB91064                           Zlib compressed file, total size: 86 bytes
+12608596                           0xC06454                           Zlib compressed file, total size: 109 bytes
+12626734                           0xC0AB2E                           Zlib compressed file, total size: 247 bytes
+13022683                           0xC6B5DB                           Zlib compressed file, total size: 479 bytes
+13041115                           0xC6FDDB                           Zlib compressed file, total size: 170 bytes
+14049952                           0xD662A0                           Zlib compressed file, total size: 830 bytes
+14181805                           0xD865AD                           Zlib compressed file, total size: 374 bytes
+14227882                           0xD919AA                           Zlib compressed file, total size: 240 bytes
+14953265                           0xE42B31                           Zlib compressed file, total size: 598 bytes
+15169961                           0xE779A9                           Zlib compressed file, total size: 106 bytes
+15269200                           0xE8FD50                           Zlib compressed file, total size: 233 bytes
+15640555                           0xEEA7EB                           Zlib compressed file, total size: 236 bytes
+16128376                           0xF61978                           Zlib compressed file, total size: 212 bytes
+16137559                           0xF63D57                           Zlib compressed file, total size: 143 bytes
+16351567                           0xF9814F                           Zlib compressed file, total size: 386 bytes
+16382347                           0xF9F98B                           Zlib compressed file, total size: 410 bytes
+16400779                           0xFA418B                           Zlib compressed file, total size: 340 bytes
+16668109                           0xFE55CD                           Zlib compressed file, total size: 26 bytes
+16754692                           0xFFA804                           Zlib compressed file, total size: 47 bytes
+17153341                           0x105BD3D                          Zlib compressed file, total size: 392 bytes
+17598136                           0x10C86B8                          Zlib compressed file, total size: 47 bytes
+17837821                           0x1102EFD                          Zlib compressed file, total size: 662 bytes
+18280069                           0x116EE85                          Zlib compressed file, total size: 520 bytes
+20335562                           0x1364BCA                          Zlib compressed file, total size: 115 bytes
+20804603                           0x13D73FB                          Zlib compressed file, total size: 94 bytes
+22032297                           0x1502FA9                          Zlib compressed file, total size: 24 bytes
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Analyzed 1 file for 85 file signatures (196 magic patterns) in 2.1 seconds
+
+exit=0; status=completed
+
+### exiftool data/hidden_f5_pan.bmp
+command: timeout 30 exiftool -s -FileType -MIMEType -FileSize# -BMPVersion -ImageWidth -ImageHeight -BitDepth -Compression -ImageLength -ProfileDescription -Comment -Warning -Error data/hidden_f5_pan.bmp
+FileType                        : BMP
+MIMEType                        : image/bmp
+FileSize                        : 28311606
+BMPVersion                      : Windows V3
+ImageWidth                      : 3072
+ImageHeight                     : 3072
+BitDepth                        : 24
+Compression                     : None
+ImageLength                     : 28311552
+
+exit=0; status=completed

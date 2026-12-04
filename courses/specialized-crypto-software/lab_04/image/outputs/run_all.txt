@@ -1,0 +1,92 @@
+effnetb0-init: bytes=16804768; SHA256=c1421ad80a9fc67c2cc4000f666aa50789ce39eedb4e06d531b0c593890ccff3
+source=https://raw.githubusercontent.com/daniellerch/aletheia/1baf974ea8fcf0b51802935d9acbe59903d06845/aletheia-models/effnetb0-init.h5
+effnetb0-A-alaska2-lsbr: bytes=49175192; SHA256=ce1812dd133cde2309fd75a4d96582bd6357d9dc3e3d9b70f69b8e1a02bf8e55
+source=https://raw.githubusercontent.com/daniellerch/aletheia/1baf974ea8fcf0b51802935d9acbe59903d06845/aletheia-models/effnetb0-A-alaska2-lsbr.h5
+effnetb0-A-alaska2-nsf5: bytes=49175192; SHA256=1f4f55626fe76538877cd944dd8234acf0c1a510c48405e1cb06ec532ec3b30c
+source=https://raw.githubusercontent.com/daniellerch/aletheia/1baf974ea8fcf0b51802935d9acbe59903d06845/aletheia-models/effnetb0-A-alaska2-nsf5.h5
+Python 3.11.18 (main, Oct 26 2026, 22:56:34) [GCC 14.2.0]
+TensorFlow 2.15.1 NumPy 1.26.4
+Aletheia revision: 1baf974ea8fcf0b51802935d9acbe59903d06845
+Input: identical 512x512 center crops x=[1280,1792), y=[1280,1792); no resizing or JPEG encoding.
+
+### effnetb0-A-alaska2-lsbr pan.png
+command: timeout 180 /work/.cache/aletheia-py311/bin/python -I -u tools/aletheia-src/aletheia.py effnetb0-predict data/crops/pan.png .cache/aletheia-models/effnetb0-A-alaska2-lsbr/effnetb0-A-alaska2-lsbr.h5 CPU
+Running with CPU. It could be very slow!
+Loading .cache/aletheia-models/effnetb0-A-alaska2-lsbr/effnetb0-A-alaska2-lsbr.h5 ...
+data/crops/pan.png 0.929
+exit=0; status=completed
+
+### effnetb0-A-alaska2-lsbr hidden_pan.png
+command: timeout 180 /work/.cache/aletheia-py311/bin/python -I -u tools/aletheia-src/aletheia.py effnetb0-predict data/crops/hidden_pan.png .cache/aletheia-models/effnetb0-A-alaska2-lsbr/effnetb0-A-alaska2-lsbr.h5 CPU
+Running with CPU. It could be very slow!
+Loading .cache/aletheia-models/effnetb0-A-alaska2-lsbr/effnetb0-A-alaska2-lsbr.h5 ...
+data/crops/hidden_pan.png 1.0
+exit=0; status=completed
+
+### effnetb0-A-alaska2-lsbr hidden_f5_pan.png
+command: timeout 180 /work/.cache/aletheia-py311/bin/python -I -u tools/aletheia-src/aletheia.py effnetb0-predict data/crops/hidden_f5_pan.png .cache/aletheia-models/effnetb0-A-alaska2-lsbr/effnetb0-A-alaska2-lsbr.h5 CPU
+Running with CPU. It could be very slow!
+Loading .cache/aletheia-models/effnetb0-A-alaska2-lsbr/effnetb0-A-alaska2-lsbr.h5 ...
+data/crops/hidden_f5_pan.png 0.0
+exit=0; status=completed
+
+### effnetb0-A-alaska2-nsf5 pan.png
+command: timeout 180 /work/.cache/aletheia-py311/bin/python -I -u tools/aletheia-src/aletheia.py effnetb0-predict data/crops/pan.png .cache/aletheia-models/effnetb0-A-alaska2-nsf5/effnetb0-A-alaska2-nsf5.h5 CPU
+Running with CPU. It could be very slow!
+Loading .cache/aletheia-models/effnetb0-A-alaska2-nsf5/effnetb0-A-alaska2-nsf5.h5 ...
+data/crops/pan.png 0.803
+exit=0; status=completed
+
+### effnetb0-A-alaska2-nsf5 hidden_pan.png
+command: timeout 180 /work/.cache/aletheia-py311/bin/python -I -u tools/aletheia-src/aletheia.py effnetb0-predict data/crops/hidden_pan.png .cache/aletheia-models/effnetb0-A-alaska2-nsf5/effnetb0-A-alaska2-nsf5.h5 CPU
+Running with CPU. It could be very slow!
+Loading .cache/aletheia-models/effnetb0-A-alaska2-nsf5/effnetb0-A-alaska2-nsf5.h5 ...
+data/crops/hidden_pan.png 0.747
+exit=0; status=completed
+
+### effnetb0-A-alaska2-nsf5 hidden_f5_pan.png
+command: timeout 180 /work/.cache/aletheia-py311/bin/python -I -u tools/aletheia-src/aletheia.py effnetb0-predict data/crops/hidden_f5_pan.png .cache/aletheia-models/effnetb0-A-alaska2-nsf5/effnetb0-A-alaska2-nsf5.h5 CPU
+Running with CPU. It could be very slow!
+Loading .cache/aletheia-models/effnetb0-A-alaska2-nsf5/effnetb0-A-alaska2-nsf5.h5 ...
+data/crops/hidden_f5_pan.png 1.0
+exit=0; status=completed
+
+### WS/triples container probe (optional; Octave is not installed)
+
+### ws pan.png
+command: timeout 60 /work/.cache/aletheia-py311/bin/python -I -u tools/aletheia-src/aletheia.py ws data/crops/pan.png
+Using threshold: 0.05
+ERROR: you need to install Octave to run this command!
+exit=0; status=failed
+
+### ws hidden_pan.png
+command: timeout 60 /work/.cache/aletheia-py311/bin/python -I -u tools/aletheia-src/aletheia.py ws data/crops/hidden_pan.png
+Using threshold: 0.05
+ERROR: you need to install Octave to run this command!
+exit=0; status=failed
+
+### ws hidden_f5_pan.png
+command: timeout 60 /work/.cache/aletheia-py311/bin/python -I -u tools/aletheia-src/aletheia.py ws data/crops/hidden_f5_pan.png
+Using threshold: 0.05
+ERROR: you need to install Octave to run this command!
+exit=0; status=failed
+
+### triples pan.png
+command: timeout 60 /work/.cache/aletheia-py311/bin/python -I -u tools/aletheia-src/aletheia.py triples data/crops/pan.png
+Using threshold: 0.05
+ERROR: you need to install Octave to run this command!
+exit=0; status=failed
+
+### triples hidden_pan.png
+command: timeout 60 /work/.cache/aletheia-py311/bin/python -I -u tools/aletheia-src/aletheia.py triples data/crops/hidden_pan.png
+Using threshold: 0.05
+ERROR: you need to install Octave to run this command!
+exit=0; status=failed
+
+### triples hidden_f5_pan.png
+command: timeout 60 /work/.cache/aletheia-py311/bin/python -I -u tools/aletheia-src/aletheia.py triples data/crops/hidden_f5_pan.png
+Using threshold: 0.05
+ERROR: you need to install Octave to run this command!
+exit=0; status=failed
+Finished. Raw outputs include exit codes and completed/failed status.
+A failed detector is unavailable, not a clean-image result. See REPORT.md.

@@ -1,0 +1,7 @@
+timeout 1800 java -jar tools/StegExpose/StegExpose.jar data/png default 0.2   116.76s user 0.35s system 104% cpu 1:52.07 total
+exit=0
+
+File name,Above stego threshold?,Secret message size in bytes (ignore for clean files),Primary Sets,Chi Square,Sample Pairs,RS analysis,Fusion (mean)
+hidden_f5_pan.png,false,2088,0.0018877679697636232,1.6698675439515338E-4,2.0940066726110676E-5,4.976817757532152E-4,6.433441416595256E-4
+hidden_pan.png,true,1820867,NaN,0.5994913591024865,0.41217988164281977,0.40306079856587207,0.47157734643705945
+pan.png,false,4125,0.0013602331567221363,3.164371376006188E-4,0.0012139612468752643,0.0022038324657974655,0.0012736160017488712

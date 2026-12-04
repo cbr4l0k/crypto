@@ -1,0 +1,114 @@
+{
+  "links": {
+    "155": {
+      "from": 312,
+      "id": 155,
+      "to": 314
+    },
+    "156": {
+      "from": 313,
+      "id": 156,
+      "to": 315
+    },
+    "157": {
+      "from": 316,
+      "id": 157,
+      "to": 317
+    },
+    "158": {
+      "from": 318,
+      "id": 158,
+      "to": 321
+    },
+    "161": {
+      "from": 316,
+      "id": 161,
+      "to": 329
+    }
+  },
+  "nodes": {
+    "158": {
+      "attrs": [
+        312
+      ],
+      "data": {
+        "input": "0x00"
+      },
+      "id": 158,
+      "name": "hex.builtin.nodes.constants.int.header",
+      "pos": {
+        "x": 312.0,
+        "y": 74.0
+      },
+      "type": "hex.builtin.nodes.constants.int"
+    },
+    "159": {
+      "attrs": [
+        313
+      ],
+      "data": null,
+      "id": 159,
+      "name": "hex.builtin.nodes.data_access.size.header",
+      "pos": {
+        "x": 345.0,
+        "y": 166.0
+      },
+      "type": "hex.builtin.nodes.data_access.size"
+    },
+    "160": {
+      "attrs": [
+        314,
+        315,
+        316
+      ],
+      "data": null,
+      "id": 160,
+      "name": "hex.builtin.nodes.data_access.read.header",
+      "pos": {
+        "x": 475.0,
+        "y": 133.0
+      },
+      "type": "hex.builtin.nodes.data_access.read"
+    },
+    "161": {
+      "attrs": [
+        317,
+        318
+      ],
+      "data": null,
+      "id": 161,
+      "name": "LSB retrieve",
+      "pos": {
+        "x": 616.0,
+        "y": 136.0
+      },
+      "type": "LSB retrieve"
+    },
+    "164": {
+      "attrs": [
+        321
+      ],
+      "data": null,
+      "id": 164,
+      "name": "hex.builtin.nodes.display.string.header",
+      "pos": {
+        "x": 1297.254638671875,
+        "y": 40.573333740234375
+      },
+      "type": "hex.builtin.nodes.display.string"
+    },
+    "167": {
+      "attrs": [
+        329
+      ],
+      "data": null,
+      "id": 167,
+      "name": "hex.builtin.nodes.visualizer.image.header",
+      "pos": {
+        "x": 719.254638671875,
+        "y": 333.5733337402344
+      },
+      "type": "hex.builtin.nodes.visualizer.image"
+    }
+  }
+}

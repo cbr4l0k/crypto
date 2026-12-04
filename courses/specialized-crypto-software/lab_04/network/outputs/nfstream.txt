@@ -1,0 +1,30 @@
+NFStream: 6.6.0
+ndpiReader was not installed in the tool container; using NFStream with bundled nDPI.
+
+FILE: /work/data/cover.pcapng
+Flows: 217; packets: 1696
+Application flow counts: {'Unknown': 128, 'IMO': 1, 'DNS': 64, 'HTTP': 24}
+Application packet counts: {'HTTP': 288, 'DNS': 128, 'Unknown': 1278, 'IMO': 2}
+10.89.0.4:47849 -> 10.89.0.2:3001 protocol=17 packets=1024 application=Unknown guessed=0
+10.89.0.4:36277 -> 10.89.0.2:3001 protocol=17 packets=2 application=Unknown guessed=0
+10.89.0.4:51204 -> 10.89.0.2:3001 protocol=17 packets=2 application=Unknown guessed=0
+10.89.0.4:48077 -> 10.89.0.2:3001 protocol=17 packets=2 application=Unknown guessed=0
+10.89.0.4:43459 -> 10.89.0.2:3001 protocol=17 packets=2 application=Unknown guessed=0
+10.89.0.4:33597 -> 10.89.0.2:3001 protocol=17 packets=2 application=Unknown guessed=0
+10.89.0.4:37315 -> 10.89.0.2:3001 protocol=17 packets=2 application=Unknown guessed=0
+10.89.0.4:38588 -> 10.89.0.2:3001 protocol=17 packets=2 application=Unknown guessed=0
+Covert-channel verdict: no dedicated covert-channel detection; application labels alone do not prove a secret.
+
+FILE: /work/data/stego.pcapng
+Flows: 531; packets: 757
+Application flow counts: {'Unknown': 531}
+Application packet counts: {'Unknown': 757}
+10.89.0.3:40000 -> 10.89.0.2:3000 protocol=17 packets=3 application=Unknown guessed=0
+10.89.0.3:40666 -> 10.89.0.2:3000 protocol=17 packets=2 application=Unknown guessed=0
+10.89.0.3:40110 -> 10.89.0.2:3000 protocol=17 packets=1 application=Unknown guessed=0
+10.89.0.3:40331 -> 10.89.0.2:3000 protocol=17 packets=3 application=Unknown guessed=0
+10.89.0.3:40477 -> 10.89.0.2:3000 protocol=17 packets=2 application=Unknown guessed=0
+10.89.0.3:40065 -> 10.89.0.2:3000 protocol=17 packets=3 application=Unknown guessed=0
+10.89.0.3:40318 -> 10.89.0.2:3000 protocol=17 packets=1 application=Unknown guessed=0
+10.89.0.3:40672 -> 10.89.0.2:3000 protocol=17 packets=3 application=Unknown guessed=0
+Covert-channel verdict: no dedicated covert-channel detection; application labels alone do not prove a secret.

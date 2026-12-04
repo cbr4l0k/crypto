@@ -1,0 +1,9 @@
+PASS: all Python scripts parse
+PASS: cover hash, <10MB size and all 1408 tshark UDP rows independently match Scapy
+PASS: cover Suricata EVE/fast.log agree, alerts=0
+PASS: stego hash, <10MB size and all 757 tshark UDP rows independently match Scapy
+PASS: stego Suricata EVE/fast.log agree, alerts=10
+PASS: clean-only train/calibration/stego phases and cover-only threshold reproduce all alarm counts
+PASS: every combined-PCAP packet byte matches original evidence; only documented timestamp shift; PNG present
+PASS: unchanged student decoder recovered the complete message
+PASS: four-tool report present and obsolete synthetic results removed
