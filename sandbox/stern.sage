@@ -182,6 +182,17 @@ def verify(pk, m, sig, pp):
 # Demo
 # ============================================================
 
+n = 10
+p = random_permutation(n)
+u = random_vector(n)                                    # 2
+
+print(f"{p=}")
+print(f"{u=}")
+print(enc_perm(p))
+print(enc_vec(u))
+print(enc_perm(p) + enc_vec(u))
+#print(apply_perm(p, u))
+
 # level = int(sys.argv[1]) if len(sys.argv) > 1 else 128
 # pp = setup(level)
 # print(f"{level}-bit level: n={pp.n} k={pp.k} w={pp.w} delta={pp.delta}")
