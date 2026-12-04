@@ -1,0 +1,39 @@
+{
+  "revision": "7c8ea51e89268d9a20399dca4bf32d663e638eb4",
+  "hashes": {
+    "cover": "aa7f9ccb800288bc73b7aa01d6b3ec257bc95d58d3410c1700fe9496396ddaac",
+    "stego": "f3b800ace7783f7ebbc8f06288594aa1dfc632ae99aaa2e643b577b4cab66dc9"
+  },
+  "FM_grace": 100,
+  "AD_grace": 1000,
+  "cover_packets": 1696,
+  "stego_packets": 757,
+  "stego_timestamp_shift_seconds": "19.594699253",
+  "kitsune": {
+    "threshold": 3.2169756314798734,
+    "threshold_method": "max held-out cover RMSE; strict >",
+    "training_packets": 1101,
+    "captures": {
+      "cover_holdout": {
+        "packets": 595,
+        "flagged": 0,
+        "percent": 0.0,
+        "min": 0.07456137495465719,
+        "mean": 1.7333786583158037,
+        "max": 3.2169756314798734
+      },
+      "stego": {
+        "packets": 757,
+        "flagged": 757,
+        "percent": 100.0,
+        "min": 5.907362071545278,
+        "mean": 41.99367256949142,
+        "max": 101.98998037656274
+      }
+    },
+    "features": 100,
+    "ensemble_autoencoders": 14,
+    "executed_packets": 1352
+  },
+  "elapsed_seconds": 7.438996036999015
+}

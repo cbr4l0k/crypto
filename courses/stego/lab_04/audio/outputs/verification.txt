@@ -1,0 +1,9 @@
+PASS: CNN, extractor, dataset labels, and trainer source match pinned repository blobs.
+PASS: original pretrained checkpoint size, Git blob, and SHA-256 match; no conversion or retraining.
+PASS: stego-lsb adapter recovers the exact known 140000-byte payload.
+Unadapted WAV CLI, sample-12s: stored length=0 (wrong byte selected).
+Unadapted WAV CLI, sample-12s_hidden: stored length=0 (wrong byte selected).
+2026-10-27 13:49:36.018944: E tensorflow/core/framework/node_def_util.cc:680] NodeDef mentions attribute use_unbounded_threadpool which is not in the op definition: Op<name=MapDataset; signature=input_dataset:variant, other_arguments: -> handle:variant; attr=f:func; attr=Targuments:list(type),min=0; attr=output_types:list(type),min=1; attr=output_shapes:list(shape),min=1; attr=use_inter_op_parallelism:bool,default=true; attr=preserve_cardinality:bool,default=false; attr=force_synchronous:bool,default=false; attr=metadata:string,default=""> This may be expected if your graph generating binary is newer  than this binary. Unknown attributes will be ignored. NodeDef: {{node ParallelMapDatasetV2/_14}}
+PASS: independently reloaded checkpoint reproduces both original-file and all six window scores.
+PASS: windows are exact, contiguous PCM slices including the tail; thresholds and means are correct.
+LIMIT: upstream truncates 431 mel frames to 216 at 44100 Hz; sliced-file coverage is NOT full feature coverage.

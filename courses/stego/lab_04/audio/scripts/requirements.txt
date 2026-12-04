@@ -1,0 +1,7 @@
+tensorflow-cpu==2.15.1
+numpy==1.26.4
+scipy==1.12.0
+librosa==0.10.2.post1
+numba==0.59.1
+scikit-learn==1.4.2
+stego-lsb==1.7.0

@@ -1,0 +1,84 @@
+{
+  "commit": "d246c311f071c0c30ffc84f7dd8fa9b6630dd872",
+  "checkpoint_sha256": "5c1cc3e49c29de6449aa77dab496f008d3e728ec13b290b73b16364db1917f6b",
+  "checkpoint_bytes": 76983010,
+  "parameters": 6408705,
+  "tensorflow": "2.20.0",
+  "keras": "3.13.2",
+  "results": [
+    {
+      "file": "sample-12s.wav",
+      "frames": 563712,
+      "sample_rate": 44100,
+      "original_file_score": 0.49386849999427795,
+      "original_file_flagged": false,
+      "clips": [
+        {
+          "clip": 0,
+          "start_frame": 0,
+          "frames": 220500,
+          "start_seconds": 0.0,
+          "seconds": 5.0,
+          "score": 0.49386849999427795,
+          "flagged": false
+        },
+        {
+          "clip": 1,
+          "start_frame": 220500,
+          "frames": 220500,
+          "start_seconds": 5.0,
+          "seconds": 5.0,
+          "score": 0.4962579011917114,
+          "flagged": false
+        },
+        {
+          "clip": 2,
+          "start_frame": 441000,
+          "frames": 122712,
+          "start_seconds": 10.0,
+          "seconds": 2.7825850340136054,
+          "score": 0.4936085343360901,
+          "flagged": false
+        }
+      ],
+      "mean_score": 0.4945783118406932
+    },
+    {
+      "file": "sample-12s_hidden.wav",
+      "frames": 563712,
+      "sample_rate": 44100,
+      "original_file_score": 0.4938759505748749,
+      "original_file_flagged": false,
+      "clips": [
+        {
+          "clip": 0,
+          "start_frame": 0,
+          "frames": 220500,
+          "start_seconds": 0.0,
+          "seconds": 5.0,
+          "score": 0.4938759505748749,
+          "flagged": false
+        },
+        {
+          "clip": 1,
+          "start_frame": 220500,
+          "frames": 220500,
+          "start_seconds": 5.0,
+          "seconds": 5.0,
+          "score": 0.4962208867073059,
+          "flagged": false
+        },
+        {
+          "clip": 2,
+          "start_frame": 441000,
+          "frames": 122712,
+          "start_seconds": 10.0,
+          "seconds": 2.7825850340136054,
+          "score": 0.4936203360557556,
+          "flagged": false
+        }
+      ],
+      "mean_score": 0.49457239111264545
+    }
+  ]
+}

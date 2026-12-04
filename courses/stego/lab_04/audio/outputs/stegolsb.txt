@@ -1,0 +1,6 @@
+stego-lsb 1.7.0 library API; little-endian PCM low-byte adapter
+sample-12s.wav: stored length=1019477007, capacity=140924
+  Invalid plugin length; not detected.
+sample-12s_hidden.wav: stored length=140000, capacity=140924
+  Extracted payload bytes=140000, SHA-256=fc2ccb7861aed56e4a67db0843106c21692d90403d41d2619ea6e29d8ed3f844
+  Matches project payload: True

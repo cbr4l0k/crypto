@@ -1,0 +1,610 @@
+[
+{
+  "Analysis": {
+    "file_path": "/home/cbr4l0k/code/github.com/cbr4l0k/crypto/courses/specialized-crypto-software/lab_04/image/data/hidden_f5_pan.bmp",
+    "file_map": [
+      {
+        "offset": 40757,
+        "id": "c796ada3-77a8-469f-bebc-dd63c5d6c6ff",
+        "size": 5647,
+        "name": "zlib",
+        "confidence": 250,
+        "description": "Zlib compressed file, total size: 5647 bytes",
+        "always_display": false,
+        "extraction_declined": false
+      },
+      {
+        "offset": 468245,
+        "id": "2e6810b6-e17d-42c1-b7da-8deb7f67b8b6",
+        "size": 1255,
+        "name": "zlib",
+        "confidence": 250,
+        "description": "Zlib compressed file, total size: 1255 bytes",
+        "always_display": false,
+        "extraction_declined": false
+      },
+      {
+        "offset": 4328525,
+        "id": "791cf15a-714d-4f5e-aed4-c9c650314fb8",
+        "size": 832,
+        "name": "zlib",
+        "confidence": 250,
+        "description": "Zlib compressed file, total size: 832 bytes",
+        "always_display": false,
+        "extraction_declined": false
+      },
+      {
+        "offset": 5268591,
+        "id": "c767eb0d-6790-46a4-ab6a-8efb8935c29e",
+        "size": 19,
+        "name": "zlib",
+        "confidence": 250,
+        "description": "Zlib compressed file, total size: 19 bytes",
+        "always_display": false,
+        "extraction_declined": false
+      },
+      {
+        "offset": 6591769,
+        "id": "9fc7c7da-3475-4bfa-a97b-4de890821acb",
+        "size": 484,
+        "name": "zlib",
+        "confidence": 250,
+        "description": "Zlib compressed file, total size: 484 bytes",
+        "always_display": false,
+        "extraction_declined": false
+      },
+      {
+        "offset": 6914213,
+        "id": "03bebaff-d445-4d47-a820-b72a55bf868f",
+        "size": 37,
+        "name": "zlib",
+        "confidence": 250,
+        "description": "Zlib compressed file, total size: 37 bytes",
+        "always_display": false,
+        "extraction_declined": false
+      },
+      {
+        "offset": 7182046,
+        "id": "93b51050-44df-48cf-8a1d-7e229dd5fcf5",
+        "size": 116,
+        "name": "zlib",
+        "confidence": 250,
+        "description": "Zlib compressed file, total size: 116 bytes",
+        "always_display": false,
+        "extraction_declined": false
+      },
+      {
+        "offset": 7421844,
+        "id": "257c9783-e664-4aac-b048-43918d901172",
+        "size": 159,
+        "name": "zlib",
+        "confidence": 250,
+        "description": "Zlib compressed file, total size: 159 bytes",
+        "always_display": false,
+        "extraction_declined": false
+      },
+      {
+        "offset": 7526617,
+        "id": "629c1300-f3a2-405e-b52e-dbcaedbfc279",
+        "size": 89,
+        "name": "zlib",
+        "confidence": 250,
+        "description": "Zlib compressed file, total size: 89 bytes",
+        "always_display": false,
+        "extraction_declined": false
+      },
+      {
+        "offset": 8628934,
+        "id": "4db4a0cf-0252-43a5-af6e-d8f611db1828",
+        "size": 13,
+        "name": "zlib",
+        "confidence": 250,
+        "description": "Zlib compressed file, total size: 13 bytes",
+        "always_display": false,
+        "extraction_declined": false
+      },
+      {
+        "offset": 8638282,
+        "id": "3e4ce66e-16e9-4332-aa2b-61bec86045bd",
+        "size": 442,
+        "name": "zlib",
+        "confidence": 250,
+        "description": "Zlib compressed file, total size: 442 bytes",
+        "always_display": false,
+        "extraction_declined": false
+      },
+      {
+        "offset": 9392575,
+        "id": "ff43d4bf-d3ea-44f1-939a-6d892170d366",
+        "size": 31,
+        "name": "zlib",
+        "confidence": 250,
+        "description": "Zlib compressed file, total size: 31 bytes",
+        "always_display": false,
+        "extraction_declined": false
+      },
+      {
+        "offset": 9447730,
+        "id": "143183e1-a883-478c-bea2-6905d236db31",
+        "size": 745,
+        "name": "zlib",
+        "confidence": 250,
+        "description": "Zlib compressed file, total size: 745 bytes",
+        "always_display": false,
+        "extraction_declined": false
+      },
+      {
+        "offset": 9512350,
+        "id": "8461dd66-97e4-4efa-bec0-3e0f830e98bb",
+        "size": 55,
+        "name": "zlib",
+        "confidence": 250,
+        "description": "Zlib compressed file, total size: 55 bytes",
+        "always_display": false,
+        "extraction_declined": false
+      },
+      {
+        "offset": 9725203,
+        "id": "2c831cd7-d0f4-4d5b-9407-68723b5fbf17",
+        "size": 220,
+        "name": "zlib",
+        "confidence": 250,
+        "description": "Zlib compressed file, total size: 220 bytes",
+        "always_display": false,
+        "extraction_declined": false
+      },
+      {
+        "offset": 9806131,
+        "id": "ec2856e7-293f-40ec-85ac-113a01209483",
+        "size": 392,
+        "name": "zlib",
+        "confidence": 250,
+        "description": "Zlib compressed file, total size: 392 bytes",
+        "always_display": false,
+        "extraction_declined": false
+      },
+      {
+        "offset": 10121584,
+        "id": "f0d58547-41ef-4128-8ee9-368062d24de1",
+        "size": 59,
+        "name": "zlib",
+        "confidence": 250,
+        "description": "Zlib compressed file, total size: 59 bytes",
+        "always_display": false,
+        "extraction_declined": false
+      },
+      {
+        "offset": 10149322,
+        "id": "36976731-eec1-4968-aeee-d9cb15e9a153",
+        "size": 68,
+        "name": "zlib",
+        "confidence": 250,
+        "description": "Zlib compressed file, total size: 68 bytes",
+        "always_display": false,
+        "extraction_declined": false
+      },
+      {
+        "offset": 10156641,
+        "id": "7b8d1782-baec-4190-98f7-f3658283336a",
+        "size": 450,
+        "name": "zlib",
+        "confidence": 250,
+        "description": "Zlib compressed file, total size: 450 bytes",
+        "always_display": false,
+        "extraction_declined": false
+      },
+      {
+        "offset": 10174741,
+        "id": "8c30950a-634f-4d3f-a048-1eede3c0ca00",
+        "size": 86,
+        "name": "zlib",
+        "confidence": 250,
+        "description": "Zlib compressed file, total size: 86 bytes",
+        "always_display": false,
+        "extraction_declined": false
+      },
+      {
+        "offset": 10199377,
+        "id": "9d483b7d-3d02-4c53-834a-2e13df3df74f",
+        "size": 416,
+        "name": "zlib",
+        "confidence": 250,
+        "description": "Zlib compressed file, total size: 416 bytes",
+        "always_display": false,
+        "extraction_declined": false
+      },
+      {
+        "offset": 10233523,
+        "id": "2019e122-9851-48fe-be2a-79c0749dbe6f",
+        "size": 35,
+        "name": "zlib",
+        "confidence": 250,
+        "description": "Zlib compressed file, total size: 35 bytes",
+        "always_display": false,
+        "extraction_declined": false
+      },
+      {
+        "offset": 10518904,
+        "id": "bb1ef26a-d77b-4ef1-878c-5f5c8bef5301",
+        "size": 20,
+        "name": "zlib",
+        "confidence": 250,
+        "description": "Zlib compressed file, total size: 20 bytes",
+        "always_display": false,
+        "extraction_declined": false
+      },
+      {
+        "offset": 10583605,
+        "id": "360fc06f-1c85-4327-b9b5-ddfacf14066c",
+        "size": 83,
+        "name": "zlib",
+        "confidence": 250,
+        "description": "Zlib compressed file, total size: 83 bytes",
+        "always_display": false,
+        "extraction_declined": false
+      },
+      {
+        "offset": 10644754,
+        "id": "6b52271d-3fba-43e0-878f-d7c292e1dc53",
+        "size": 200,
+        "name": "zlib",
+        "confidence": 250,
+        "description": "Zlib compressed file, total size: 200 bytes",
+        "always_display": false,
+        "extraction_declined": false
+      },
+      {
+        "offset": 10709281,
+        "id": "b85d8ddd-eece-4df5-a136-23065ffcb8fe",
+        "size": 125,
+        "name": "zlib",
+        "confidence": 250,
+        "description": "Zlib compressed file, total size: 125 bytes",
+        "always_display": false,
+        "extraction_declined": false
+      },
+      {
+        "offset": 10727908,
+        "id": "8def3eb4-ce7e-4f4e-a88d-ce653d3921d8",
+        "size": 176,
+        "name": "zlib",
+        "confidence": 250,
+        "description": "Zlib compressed file, total size: 176 bytes",
+        "always_display": false,
+        "extraction_declined": false
+      },
+      {
+        "offset": 11225776,
+        "id": "fa22d48f-62a5-4388-8aa9-94840316c59e",
+        "size": 325,
+        "name": "zlib",
+        "confidence": 250,
+        "description": "Zlib compressed file, total size: 325 bytes",
+        "always_display": false,
+        "extraction_declined": false
+      },
+      {
+        "offset": 11384266,
+        "id": "dea16c20-e36c-45f3-bc76-d7d44994427e",
+        "size": 788,
+        "name": "zlib",
+        "confidence": 250,
+        "description": "Zlib compressed file, total size: 788 bytes",
+        "always_display": false,
+        "extraction_declined": false
+      },
+      {
+        "offset": 11510875,
+        "id": "79c8590b-b671-4510-90d8-c4f752c7fbf5",
+        "size": 245,
+        "name": "zlib",
+        "confidence": 250,
+        "description": "Zlib compressed file, total size: 245 bytes",
+        "always_display": false,
+        "extraction_declined": false
+      },
+      {
+        "offset": 11529583,
+        "id": "b04296f6-05fc-4b67-b320-c83dde209d58",
+        "size": 1004,
+        "name": "zlib",
+        "confidence": 250,
+        "description": "Zlib compressed file, total size: 1004 bytes",
+        "always_display": false,
+        "extraction_declined": false
+      },
+      {
+        "offset": 11788459,
+        "id": "69e515cd-1ceb-460b-b648-ece0ed133933",
+        "size": 212,
+        "name": "zlib",
+        "confidence": 250,
+        "description": "Zlib compressed file, total size: 212 bytes",
+        "always_display": false,
+        "extraction_declined": false
+      },
+      {
+        "offset": 11916661,
+        "id": "c4a45891-15d7-4704-9449-9b1439590e25",
+        "size": 416,
+        "name": "zlib",
+        "confidence": 250,
+        "description": "Zlib compressed file, total size: 416 bytes",
+        "always_display": false,
+        "extraction_declined": false
+      },
+      {
+        "offset": 11963476,
+        "id": "ea480e5c-e812-4521-bfa6-7e9e727f9e02",
+        "size": 64,
+        "name": "zlib",
+        "confidence": 250,
+        "description": "Zlib compressed file, total size: 64 bytes",
+        "always_display": false,
+        "extraction_declined": false
+      },
+      {
+        "offset": 12128356,
+        "id": "b01fc378-b237-46fa-b980-a4c5239749d8",
+        "size": 86,
+        "name": "zlib",
+        "confidence": 250,
+        "description": "Zlib compressed file, total size: 86 bytes",
+        "always_display": false,
+        "extraction_declined": false
+      },
+      {
+        "offset": 12608596,
+        "id": "109e06ab-8f3d-481f-bf4d-4791405f0431",
+        "size": 109,
+        "name": "zlib",
+        "confidence": 250,
+        "description": "Zlib compressed file, total size: 109 bytes",
+        "always_display": false,
+        "extraction_declined": false
+      },
+      {
+        "offset": 12626734,
+        "id": "e7ff21c7-5445-45d7-b0eb-d9ba2ce73d3d",
+        "size": 247,
+        "name": "zlib",
+        "confidence": 250,
+        "description": "Zlib compressed file, total size: 247 bytes",
+        "always_display": false,
+        "extraction_declined": false
+      },
+      {
+        "offset": 13022683,
+        "id": "1511cbe3-28ea-4b1e-bcba-65d644743651",
+        "size": 479,
+        "name": "zlib",
+        "confidence": 250,
+        "description": "Zlib compressed file, total size: 479 bytes",
+        "always_display": false,
+        "extraction_declined": false
+      },
+      {
+        "offset": 13041115,
+        "id": "106211af-0ad7-4836-82e4-726132eaff39",
+        "size": 170,
+        "name": "zlib",
+        "confidence": 250,
+        "description": "Zlib compressed file, total size: 170 bytes",
+        "always_display": false,
+        "extraction_declined": false
+      },
+      {
+        "offset": 14049952,
+        "id": "ee653a4d-53aa-45bf-95fe-dff2f4c9808c",
+        "size": 830,
+        "name": "zlib",
+        "confidence": 250,
+        "description": "Zlib compressed file, total size: 830 bytes",
+        "always_display": false,
+        "extraction_declined": false
+      },
+      {
+        "offset": 14181805,
+        "id": "6cfce471-b808-485b-bba8-47951fd315e6",
+        "size": 374,
+        "name": "zlib",
+        "confidence": 250,
+        "description": "Zlib compressed file, total size: 374 bytes",
+        "always_display": false,
+        "extraction_declined": false
+      },
+      {
+        "offset": 14227882,
+        "id": "48954667-980c-418c-b5e7-c2dd91345327",
+        "size": 240,
+        "name": "zlib",
+        "confidence": 250,
+        "description": "Zlib compressed file, total size: 240 bytes",
+        "always_display": false,
+        "extraction_declined": false
+      },
+      {
+        "offset": 14953265,
+        "id": "ffe56f0f-d7db-4868-b2b9-6e33a08a1bc0",
+        "size": 598,
+        "name": "zlib",
+        "confidence": 250,
+        "description": "Zlib compressed file, total size: 598 bytes",
+        "always_display": false,
+        "extraction_declined": false
+      },
+      {
+        "offset": 15169961,
+        "id": "4cdb14c1-e61c-4ded-ac9a-b27e0a877b80",
+        "size": 106,
+        "name": "zlib",
+        "confidence": 250,
+        "description": "Zlib compressed file, total size: 106 bytes",
+        "always_display": false,
+        "extraction_declined": false
+      },
+      {
+        "offset": 15269200,
+        "id": "208a0b56-0868-47e9-9f8e-2e1bee6670e6",
+        "size": 233,
+        "name": "zlib",
+        "confidence": 250,
+        "description": "Zlib compressed file, total size: 233 bytes",
+        "always_display": false,
+        "extraction_declined": false
+      },
+      {
+        "offset": 15640555,
+        "id": "932a3e33-d5f7-46fa-9626-e2f96a8a9acf",
+        "size": 236,
+        "name": "zlib",
+        "confidence": 250,
+        "description": "Zlib compressed file, total size: 236 bytes",
+        "always_display": false,
+        "extraction_declined": false
+      },
+      {
+        "offset": 16128376,
+        "id": "67f1d1f5-0d95-4549-8fe6-fefb382da15d",
+        "size": 212,
+        "name": "zlib",
+        "confidence": 250,
+        "description": "Zlib compressed file, total size: 212 bytes",
+        "always_display": false,
+        "extraction_declined": false
+      },
+      {
+        "offset": 16137559,
+        "id": "d07de347-c308-4350-8c80-91fbe4a92c5e",
+        "size": 143,
+        "name": "zlib",
+        "confidence": 250,
+        "description": "Zlib compressed file, total size: 143 bytes",
+        "always_display": false,
+        "extraction_declined": false
+      },
+      {
+        "offset": 16351567,
+        "id": "3c39654e-1730-436a-803e-696fb7e07ac5",
+        "size": 386,
+        "name": "zlib",
+        "confidence": 250,
+        "description": "Zlib compressed file, total size: 386 bytes",
+        "always_display": false,
+        "extraction_declined": false
+      },
+      {
+        "offset": 16382347,
+        "id": "ba2a76d6-ee86-4554-a56a-80f7faf616f4",
+        "size": 410,
+        "name": "zlib",
+        "confidence": 250,
+        "description": "Zlib compressed file, total size: 410 bytes",
+        "always_display": false,
+        "extraction_declined": false
+      },
+      {
+        "offset": 16400779,
+        "id": "fc97600c-7f1f-4a58-b675-cdac47a1ca61",
+        "size": 340,
+        "name": "zlib",
+        "confidence": 250,
+        "description": "Zlib compressed file, total size: 340 bytes",
+        "always_display": false,
+        "extraction_declined": false
+      },
+      {
+        "offset": 16668109,
+        "id": "0014af33-39f4-4f72-8ca2-292035e36804",
+        "size": 26,
+        "name": "zlib",
+        "confidence": 250,
+        "description": "Zlib compressed file, total size: 26 bytes",
+        "always_display": false,
+        "extraction_declined": false
+      },
+      {
+        "offset": 16754692,
+        "id": "f438a4bc-5680-4b05-90fb-a0376634f7c5",
+        "size": 47,
+        "name": "zlib",
+        "confidence": 250,
+        "description": "Zlib compressed file, total size: 47 bytes",
+        "always_display": false,
+        "extraction_declined": false
+      },
+      {
+        "offset": 17153341,
+        "id": "c7ee3dda-07a7-429d-a4dd-6da3345ca2b7",
+        "size": 392,
+        "name": "zlib",
+        "confidence": 250,
+        "description": "Zlib compressed file, total size: 392 bytes",
+        "always_display": false,
+        "extraction_declined": false
+      },
+      {
+        "offset": 17598136,
+        "id": "63838106-9f9c-41b5-b010-d0e59d9d293c",
+        "size": 47,
+        "name": "zlib",
+        "confidence": 250,
+        "description": "Zlib compressed file, total size: 47 bytes",
+        "always_display": false,
+        "extraction_declined": false
+      },
+      {
+        "offset": 17837821,
+        "id": "dc4056b5-31b8-444b-a275-8833b7ceb4dd",
+        "size": 662,
+        "name": "zlib",
+        "confidence": 250,
+        "description": "Zlib compressed file, total size: 662 bytes",
+        "always_display": false,
+        "extraction_declined": false
+      },
+      {
+        "offset": 18280069,
+        "id": "0901ac4e-dc06-4801-9e09-cbde4010a6c9",
+        "size": 520,
+        "name": "zlib",
+        "confidence": 250,
+        "description": "Zlib compressed file, total size: 520 bytes",
+        "always_display": false,
+        "extraction_declined": false
+      },
+      {
+        "offset": 20335562,
+        "id": "50c0079e-c9fd-47f2-8bf0-523630551a60",
+        "size": 115,
+        "name": "zlib",
+        "confidence": 250,
+        "description": "Zlib compressed file, total size: 115 bytes",
+        "always_display": false,
+        "extraction_declined": false
+      },
+      {
+        "offset": 20804603,
+        "id": "7ea642e3-8c89-41e9-9824-ae160b59809e",
+        "size": 94,
+        "name": "zlib",
+        "confidence": 250,
+        "description": "Zlib compressed file, total size: 94 bytes",
+        "always_display": false,
+        "extraction_declined": false
+      },
+      {
+        "offset": 22032297,
+        "id": "a4bda566-4862-40d6-b083-b28e89ff6573",
+        "size": 24,
+        "name": "zlib",
+        "confidence": 250,
+        "description": "Zlib compressed file, total size: 24 bytes",
+        "always_display": false,
+        "extraction_declined": false
+      }
+    ],
+    "extractions": {}
+  }
+}
+]

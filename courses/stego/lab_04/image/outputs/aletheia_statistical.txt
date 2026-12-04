@@ -1,0 +1,88 @@
+
+### spa data/crops/pan.png
+command: timeout 90 .venv/bin/python -I -u tools/aletheia-src/aletheia.py spa data/crops/pan.png
+Using threshold: 0.05
+No hidden data found
+
+exit=0; status=completed
+
+### spa data/crops/hidden_pan.png
+command: timeout 90 .venv/bin/python -I -u tools/aletheia-src/aletheia.py spa data/crops/hidden_pan.png
+Using threshold: 0.05
+Hidden data found in channel R 0.426
+Hidden data found in channel G 0.43
+Hidden data found in channel B 0.417
+
+exit=0; status=completed
+
+### spa data/crops/hidden_f5_pan.png
+command: timeout 90 .venv/bin/python -I -u tools/aletheia-src/aletheia.py spa data/crops/hidden_f5_pan.png
+Using threshold: 0.05
+No hidden data found
+
+exit=0; status=completed
+
+### rs data/crops/pan.png
+command: timeout 90 .venv/bin/python -I -u tools/aletheia-src/aletheia.py rs data/crops/pan.png
+Using threshold: 0.05
+No hidden data found
+
+exit=0; status=completed
+
+### rs data/crops/hidden_pan.png
+command: timeout 90 .venv/bin/python -I -u tools/aletheia-src/aletheia.py rs data/crops/hidden_pan.png
+Using threshold: 0.05
+Hidden data found in channel R 0.482
+Hidden data found in channel G 0.472
+Hidden data found in channel B 0.483
+
+exit=0; status=completed
+
+### rs data/crops/hidden_f5_pan.png
+command: timeout 90 .venv/bin/python -I -u tools/aletheia-src/aletheia.py rs data/crops/hidden_f5_pan.png
+Using threshold: 0.05
+No hidden data found
+
+exit=0; status=completed
+
+### ws data/crops/pan.png
+command: timeout 90 .venv/bin/python -I -u tools/aletheia-src/aletheia.py ws data/crops/pan.png
+Using threshold: 0.05
+ERROR: you need to install Octave to run this command!
+
+exit=0; status=failed
+
+### ws data/crops/hidden_pan.png
+command: timeout 90 .venv/bin/python -I -u tools/aletheia-src/aletheia.py ws data/crops/hidden_pan.png
+Using threshold: 0.05
+ERROR: you need to install Octave to run this command!
+
+exit=0; status=failed
+
+### ws data/crops/hidden_f5_pan.png
+command: timeout 90 .venv/bin/python -I -u tools/aletheia-src/aletheia.py ws data/crops/hidden_f5_pan.png
+Using threshold: 0.05
+ERROR: you need to install Octave to run this command!
+
+exit=0; status=failed
+
+### triples data/crops/pan.png
+command: timeout 90 .venv/bin/python -I -u tools/aletheia-src/aletheia.py triples data/crops/pan.png
+Using threshold: 0.05
+ERROR: you need to install Octave to run this command!
+
+exit=0; status=failed
+
+### triples data/crops/hidden_pan.png
+command: timeout 90 .venv/bin/python -I -u tools/aletheia-src/aletheia.py triples data/crops/hidden_pan.png
+Using threshold: 0.05
+ERROR: you need to install Octave to run this command!
+
+exit=0; status=failed
+
+### triples data/crops/hidden_f5_pan.png
+command: timeout 90 .venv/bin/python -I -u tools/aletheia-src/aletheia.py triples data/crops/hidden_f5_pan.png
+Using threshold: 0.05
+ERROR: you need to install Octave to run this command!
+
+exit=0; status=failed

@@ -1,0 +1,37 @@
+sox:      SoX v14.4.2
+
+COVER: data/sample-12s.wav
+             Overall     Left      Right
+DC offset       -619      -619      -619
+Min level      -8075     -8075     -8075
+Max level       7067      7067      7067
+Pk lev dB     -12.17    -12.17    -12.17
+RMS lev dB    -25.86    -25.86    -25.86
+RMS Pk dB     -22.52    -22.52    -22.52
+RMS Tr dB     -39.94    -39.94    -39.94
+Crest factor       -      4.84      4.84
+Flat factor     0.00      0.00      0.00
+Pk count           2         2         2
+Bit-depth      14/16     14/16     14/16
+Num samples     564k
+Length s      12.783
+Scale max      32767
+Window s       0.050
+
+STEGO: data/sample-12s_hidden.wav
+             Overall     Left      Right
+DC offset       -619      -619      -619
+Min level      -8076     -8076     -8075
+Max level       7067      7066      7067
+Pk lev dB     -12.17    -12.17    -12.17
+RMS lev dB    -25.86    -25.86    -25.86
+RMS Pk dB     -22.52    -22.52    -22.52
+RMS Tr dB     -39.94    -39.94    -39.94
+Crest factor       -      4.84      4.84
+Flat factor     0.00      0.00      0.00
+Pk count           2         2         2
+Bit-depth      14/16     14/16     14/16
+Num samples     564k
+Length s      12.783
+Scale max      32767
+Window s       0.050

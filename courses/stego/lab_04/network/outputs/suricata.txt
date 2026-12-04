@@ -1,0 +1,43 @@
+Checking for capability sys_nice: no
+Warning: no sys_nice capability, use --cap-add sys_nice
+Checking for capability net_admin: no
+Warning: no net_admin capability, use --cap-add net_admin
+Warning: running as root due to missing capabilities
+This is Suricata version 8.0.7 RELEASE
+
+FILE: data/cover.pcapng
+Checking for capability sys_nice: no
+Warning: no sys_nice capability, use --cap-add sys_nice
+Checking for capability net_admin: no
+Warning: no net_admin capability, use --cap-add net_admin
+Warning: running as root due to missing capabilities
+i: suricata: This is Suricata version 8.0.7 RELEASE running in USER mode
+i: threads: Threads created -> W: 1 FM: 1 FR: 1   Engine started.
+i: suricata: Signal Received.  Stopping engine.
+i: pcap: read 1 file, 1696 packets, 999140 bytes
+
+fast.log:
+(no alerts)
+
+FILE: data/stego.pcapng
+Checking for capability sys_nice: no
+Warning: no sys_nice capability, use --cap-add sys_nice
+Checking for capability net_admin: no
+Warning: no net_admin capability, use --cap-add net_admin
+Warning: running as root due to missing capabilities
+i: suricata: This is Suricata version 8.0.7 RELEASE running in USER mode
+i: threads: Threads created -> W: 1 FM: 1 FR: 1   Engine started.
+i: suricata: Signal Received.  Stopping engine.
+i: pcap: read 1 file, 757 packets, 575598 bytes
+
+fast.log:
+10/27/2026-13:13:43.218980  [**] [1:1000001:1] LAB03 possible 51-block length channel handshake [**] [Classification: (null)] [Priority: 3] {UDP} 10.89.0.3:40000 -> 10.89.0.2:3000
+10/27/2026-13:13:43.404310  [**] [1:1000002:1] LAB03 possible encoded length and source-port channel [**] [Classification: (null)] [Priority: 3] {UDP} 10.89.0.3:40541 -> 10.89.0.2:3000
+10/27/2026-13:13:45.423067  [**] [1:1000002:1] LAB03 possible encoded length and source-port channel [**] [Classification: (null)] [Priority: 3] {UDP} 10.89.0.3:40332 -> 10.89.0.2:3000
+10/27/2026-13:13:47.424822  [**] [1:1000002:1] LAB03 possible encoded length and source-port channel [**] [Classification: (null)] [Priority: 3] {UDP} 10.89.0.3:40508 -> 10.89.0.2:3000
+10/27/2026-13:13:49.440843  [**] [1:1000002:1] LAB03 possible encoded length and source-port channel [**] [Classification: (null)] [Priority: 3] {UDP} 10.89.0.3:40378 -> 10.89.0.2:3000
+10/27/2026-13:13:51.443234  [**] [1:1000002:1] LAB03 possible encoded length and source-port channel [**] [Classification: (null)] [Priority: 3] {UDP} 10.89.0.3:40112 -> 10.89.0.2:3000
+10/27/2026-13:13:53.459501  [**] [1:1000002:1] LAB03 possible encoded length and source-port channel [**] [Classification: (null)] [Priority: 3] {UDP} 10.89.0.3:40092 -> 10.89.0.2:3000
+10/27/2026-13:13:55.476296  [**] [1:1000002:1] LAB03 possible encoded length and source-port channel [**] [Classification: (null)] [Priority: 3] {UDP} 10.89.0.3:40550 -> 10.89.0.2:3000
+10/27/2026-13:13:57.492796  [**] [1:1000002:1] LAB03 possible encoded length and source-port channel [**] [Classification: (null)] [Priority: 3] {UDP} 10.89.0.3:40778 -> 10.89.0.2:3000
+10/27/2026-13:13:58.591441  [**] [1:1000003:1] LAB03 possible channel end marker [**] [Classification: (null)] [Priority: 3] {UDP} 10.89.0.3:40000 -> 10.89.0.2:3000

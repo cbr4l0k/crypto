@@ -1,0 +1,21 @@
+Importing Scapy Library
+Upstream revision: 7c8ea51e89268d9a20399dca4bf32d663e638eb4
+Original captures: cover=1696; stego=757; no replays, no recapture
+Analysis PCAP: all cover then all stego; stego timestamp shift=19.594699253s; gap=0.001s
+Bytes, addresses and relative timing within each capture are unchanged.
+Training scores returned by process() are zero placeholders, NOT measured anomaly RMSE.
+tshark not found. Trying scapy...
+Reading PCAP file via Scapy...
+Loaded 2453 Packets.
+Feature-Mapper: train-mode, Anomaly-Detector: off-mode
+The Feature-Mapper found a mapping: 100 features to 14 autoencoders.
+Feature-Mapper: execute-mode, Anomaly-Detector: train-mode
+Feature-Mapper: execute-mode, Anomaly-Detector: execute-mode
+
+Kitsune: FM=100; AD=1000; training packets=1101
+Kitsune: threshold=max(held-out cover RMSE)=3.21697563148; alarm if RMSE > threshold
+Kitsune cover_holdout: flagged=0/595 (0.0000%); RMSE min/mean/max=0.0745614/1.73338/3.21698
+Kitsune stego: flagged=757/757 (100.0000%); RMSE min/mean/max=5.90736/41.9937/101.99
+Cover is threshold-calibration data, not an independent false-positive test; 0% is by construction.
+Elapsed analysis seconds: 7.439
+These two sessions differ in hosts, services and timing; alarms cannot establish steganography or generalization.

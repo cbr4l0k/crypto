@@ -1,0 +1,12 @@
+{
+  "cover.pcapng": {
+    "bytes": 1056400,
+    "sha256": "aa7f9ccb800288bc73b7aa01d6b3ec257bc95d58d3410c1700fe9496396ddaac",
+    "synthetic_pcap": false
+  },
+  "stego.pcapng": {
+    "bytes": 601324,
+    "sha256": "f3b800ace7783f7ebbc8f06288594aa1dfc632ae99aaa2e643b577b4cab66dc9",
+    "synthetic_pcap": false
+  }
+}
