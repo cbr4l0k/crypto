@@ -1,0 +1,19 @@
+{
+  "name": "bbs-miniapp",
+  "type": "module",
+  "private": true,
+  "workspaces": [
+      "packages/*",
+      "apps/*"
+  ],
+  "scripts": {
+      "typecheck": "tsc",
+      "test": "bun test",
+      "lint": "biome check ."
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.10",
+    "@types/bun": "^1.4.5",
+    "typescript": "^7.0.2"
+  }
+}
