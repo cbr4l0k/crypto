@@ -1,5 +1,6 @@
 import { expect, test } from "bun:test";
-import { utf8ToBytes, hexToBytes } from "@noble/hashes/utils.js";
+import { hexToBytes } from "@noble/hashes/utils.js";
+import { API_ID } from "../src/constants";
 import { hashToScalar, messagesToScalars } from "../src/hash";
 
 /*
@@ -10,8 +11,6 @@ import { hashToScalar, messagesToScalars } from "../src/hash";
 
 import M2H from "./vectors/MapMessageToScalarAsHash.json";
 import H2S from "./vectors/h2s.json";
-
-const API_ID = utf8ToBytes("BBS_BLS12381G1_XMD:SHA-256_SSWU_RO_H2G_HM2S_");
 
 test(M2H.caseName, () => {
   const messages = M2H.cases.map((c) => hexToBytes(c.message));
