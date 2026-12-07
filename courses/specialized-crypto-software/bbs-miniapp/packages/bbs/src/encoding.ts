@@ -90,7 +90,7 @@ export function octetsToSignature(bytes: Uint8Array): {A: G1Point, e: bigint} {
     const e = os2ip(bytes.subarray(OCTET_POINT_LENGTH, FULL_LENGHT));
 
     if (e === 0n || e >= FR_ORDER) {
-      throw new Error("Invalid A: identity point");
+      throw new Error("Invalid e: scalar is either 0 or bigger than Field order");
     }
 
     return {A, e};

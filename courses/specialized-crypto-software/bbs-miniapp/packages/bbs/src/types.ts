@@ -10,3 +10,5 @@ export interface ExpandMessage {
   remain(): number;
   readAll(): Uint8Array;
 }
+
+export type Serializable = G1Point | G2Point | bigint | number;
