@@ -1,9 +1,11 @@
 import { bls12_381 } from "@noble/curves/bls12-381.js";
 import type { G1Point } from "./types";
 import { DST_SUFFIX, U64_MAX } from "./constants";
-import { i2osp, serialize } from "./encoding";
+import { i2osp, serialize, signatureToOctets } from "./encoding";
 import { concatBytes } from "@noble/hashes/utils.js";
 import { hashToScalar } from "./hash";
+import { P1 } from "./generators";
+
 
 export function multiExponentiationG1(points: G1Point[], scalars: bigint[]): G1Point {
     if (points.length !== scalars.length) {
@@ -44,4 +46,33 @@ export function calculateDomain(
         );
         const hashToScalarDst = concatBytes(apiId, DST_SUFFIX.HASH_TO_SCALAR);
         return hashToScalar(domInput, hashToScalarDst);
+}
+
+export function coreSign(
+    sk: bigint,
+    pk: Uint8Array,
+    generators: G1Point[],
+    header: Uint8Array = new Uint8Array(),
+    messages: bigint[] = [],
+    apiId: Uint8Array = new Uint8Array(),
+): Uint8Array {
+    const hashToScalarDst = concatBytes(apiId, DST_SUFFIX.HASH_TO_SCALAR);
+    const domain = calculateDomain(pk, generators, header, apiId);
+    const e = hashToScalar(serialize([sk, ...messages, domain]) ,hashToScalarDst);
+    const B = multiExponentiationG1([P1, ...generators], [1n, domain, ...messages]);
+
+    const { Fr } = bls12_381.fields;
+    const denominator = Fr.add(sk, e);
+
+    if (denominator === 0n || e === 0n) {
+        throw new Error("Neither the denominator nor e can be equal to 0.")
+    }
+
+    const A = B.multiply(Fr.inv(denominator));
+
+    if (A.is0()) {
+      throw new Error("Invalid A: identity point");
+    }
+
+    return signatureToOctets(A, e);
 }
