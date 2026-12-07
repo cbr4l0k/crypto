@@ -1,10 +1,9 @@
 import { bls12_381 } from "@noble/curves/bls12-381.js";
-import { CIPHERSUITE_ID, DST_SUFFIX, FR_ORDER, OCTET_SCALAR_LENGTH } from "./constants";
 import { concatBytes } from "@noble/hashes/utils.js";
+import { CIPHERSUITE_ID, DST_SUFFIX, FR_ORDER, OCTET_SCALAR_LENGTH } from "./constants";
 import { i2osp } from "./encoding";
 import { hashToScalar } from "./hash";
-
-export type G2Point = typeof bls12_381.G2.Point.BASE;
+import type { G2Point } from "./types";
 
 export function keyGen(
     keyMaterial: Uint8Array,

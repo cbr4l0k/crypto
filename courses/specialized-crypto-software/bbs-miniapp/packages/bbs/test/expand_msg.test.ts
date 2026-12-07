@@ -2,11 +2,8 @@ import { expect, test } from "bun:test";
 import { sha256, sha512 } from "@noble/hashes/sha2.js"
 import { shake256, shake128 } from "@noble/hashes/sha3.js"
 import { hexToBytes, utf8ToBytes } from "@noble/hashes/utils.js";
-import {
-  type ExpandMessage,
-  ExpandMsgXmd,
-  ExpandMsgXof,
-} from "../src/expand_msg.ts";
+import { ExpandMsgXmd, ExpandMsgXof } from "../src/expand_msg.ts";
+import type { ExpandMessage } from "../src/types";
 
 
 test("expand_message accepts chunked message parts", () => {

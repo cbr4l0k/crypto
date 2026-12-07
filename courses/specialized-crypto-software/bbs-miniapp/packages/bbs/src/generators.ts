@@ -1,11 +1,10 @@
 import { bls12_381 } from "@noble/curves/bls12-381.js";
-import { DST_SUFFIX, EXPAND_LEN, API_ID } from "./constants";
-import { concatBytes, utf8ToBytes } from "@noble/hashes/utils.js";
-import { ExpandMsgXmd } from "./expand_msg";
 import { sha256 } from "@noble/hashes/sha2.js";
+import { concatBytes } from "@noble/hashes/utils.js";
+import { API_ID, DST_SUFFIX, EXPAND_LEN } from "./constants";
 import { i2osp } from "./encoding";
-
-export type G1Point = typeof bls12_381.G1.Point.BASE;
+import { ExpandMsgXmd } from "./expand_msg";
+import type { G1Point } from "./types";
 
 function generatePoints(
   count: number,

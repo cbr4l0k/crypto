@@ -7,7 +7,8 @@ import {
   MAX_DST_LENGTH,
 } from "./constants";
 import { os2ip } from "./encoding";
-import { ExpandMsgXmd, type MessageInput } from "./expand_msg";
+import { ExpandMsgXmd } from "./expand_msg";
+import type { MessageInput } from "./types";
 
 export function hashToScalar(
   msgOctets: MessageInput,

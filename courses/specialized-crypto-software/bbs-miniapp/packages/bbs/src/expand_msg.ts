@@ -5,11 +5,10 @@
     */
 import type { CHash, CHashXOF, HashXOF } from "@noble/hashes/utils.js";
 import { i2osp } from "./encoding";
+import type { ExpandMessage, MessageInput } from "./types";
 
 const MAX_DST_LENGTH = 255;
 const OVERSIZE_DST_SALT = new TextEncoder().encode("H2C-OVERSIZE-DST-")
-
-export type MessageInput = Uint8Array | Iterable<Uint8Array>
 
 function feedMessage(
     message: MessageInput,
@@ -80,12 +79,6 @@ function feedMessage(
             get length(): number {
                 return this.bytes.length;
             }
-    }
-
-    export interface ExpandMessage {
-        readInto(output: Uint8Array): number;
-        remain(): number;
-        readAll(): Uint8Array;
     }
 
     abstract class BaseExpandMessage implements ExpandMessage {
