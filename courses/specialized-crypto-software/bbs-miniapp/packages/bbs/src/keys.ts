@@ -27,7 +27,7 @@ export function keyGen(
 
 export function skToPk(sk: bigint): Uint8Array {
     if (sk <= 0n || sk >= FR_ORDER) {
-        throw new RangeError(`SK=${sk} should be between 0..${FR_ORDER}}`);
+        throw new RangeError(`SK=${sk} should be between 0..${FR_ORDER}`);
     }
     const W = bls12_381.G2.Point.BASE.multiply(sk);
     return W.toBytes();
