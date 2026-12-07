@@ -4,7 +4,7 @@ import { utf8ToBytes } from "@noble/hashes/utils.js";
 /**
  * BLS12-381-SHA-256 ciphersuite parameters
  * (`draft-irtf-cfrg-bbs-signatures`).
- */
+     */
 export const CIPHERSUITE_ID = utf8ToBytes(
   "BBS_BLS12381G1_XMD:SHA-256_SSWU_RO_",
 );
@@ -22,10 +22,11 @@ export const FR_ORDER = bls12_381.fields.Fr.ORDER;
 
 /** Domain separation tag suffixes defined by the BBS specification. */
 export const DST_SUFFIX = {
-  HASH_TO_SCALAR: utf8ToBytes("H2S_"),
-  MAP_MSG_TO_SCALAR: utf8ToBytes("MAP_MSG_TO_SCALAR_AS_HASH_"),
-  SIG_GENERATOR_SEED: utf8ToBytes("SIG_GENERATOR_SEED_"),
-  SIG_GENERATOR_DST: utf8ToBytes("SIG_GENERATOR_DST_"),
-  MESSAGE_GENERATOR_SEED: utf8ToBytes("MESSAGE_GENERATOR_SEED"),
-  BP_MESSAGE_GENERATOR_SEED: utf8ToBytes("BP_MESSAGE_GENERATOR_SEED"),
+    BP_MESSAGE_GENERATOR_SEED: utf8ToBytes("BP_MESSAGE_GENERATOR_SEED"),
+    HASH_TO_SCALAR: utf8ToBytes("H2S_"),
+    KEYGEN_DST: utf8ToBytes("KEYGEN_DST_"),
+    MAP_MSG_TO_SCALAR: utf8ToBytes("MAP_MSG_TO_SCALAR_AS_HASH_"),
+    MESSAGE_GENERATOR_SEED: utf8ToBytes("MESSAGE_GENERATOR_SEED"),
+    SIG_GENERATOR_DST: utf8ToBytes("SIG_GENERATOR_DST_"),
+    SIG_GENERATOR_SEED: utf8ToBytes("SIG_GENERATOR_SEED_"),
 } as const;
