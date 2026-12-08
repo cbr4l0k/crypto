@@ -1,10 +1,11 @@
 import { bls12_381 } from "@noble/curves/bls12-381.js";
 import type { G1Point } from "./types";
-import { DST_SUFFIX, U64_MAX } from "./constants";
-import { i2osp, serialize, signatureToOctets } from "./encoding";
+import { API_ID, DST_SUFFIX, U64_MAX } from "./constants";
+import { i2osp, octetsToSignature, serialize, signatureToOctets } from "./encoding";
 import { concatBytes } from "@noble/hashes/utils.js";
-import { hashToScalar } from "./hash";
-import { P1 } from "./generators";
+import { hashToScalar, messagesToScalars } from "./hash";
+import { createGenerators, P1 } from "./generators";
+import { octetsToPubkey } from "./keys";
 
 
 export function multiExponentiationG1(points: G1Point[], scalars: bigint[]): G1Point {
@@ -75,4 +76,69 @@ export function coreSign(
     }
 
     return signatureToOctets(A, e);
+}
+
+export function coreVerify(
+  pk: Uint8Array,
+  signature: Uint8Array,
+  generators: G1Point[],
+  header: Uint8Array = new Uint8Array(),
+  messages: bigint[] = [],
+  apiId: Uint8Array = new Uint8Array(),
+): boolean {
+    try {
+        // Deserialization
+        const {A, e} = octetsToSignature(signature);
+        const W = octetsToPubkey(pk);
+
+        // Procedure
+        const domain = calculateDomain(pk, generators, header, apiId);
+        const B = multiExponentiationG1([P1,...generators], [1n, domain, ...messages]);
+
+        const diff = A.multiply(e).subtract(B);
+        if (diff.is0()) {
+          throw new Error("Invalid diff: identity point");
+        }
+        const { Fp12 } = bls12_381.fields;
+        const lhs = Fp12.mul(
+        bls12_381.pairing(A, W),
+        bls12_381.pairing(diff, bls12_381.G2.Point.BASE)
+        );
+        if (!Fp12.eql(lhs, Fp12.ONE)) {
+        throw new Error("Invalid signature")
+        }
+    } catch {
+        return false;
+    }
+        return true;
+}
+
+export function sign(
+    sk: bigint,
+    pk: Uint8Array,
+    header: Uint8Array = new Uint8Array(),
+    messages: Uint8Array[] = [],
+): Uint8Array {
+    const messageScalars = messagesToScalars(messages, API_ID);
+    const generators = createGenerators(messages.length + 1, API_ID);
+    const signature = coreSign(sk, pk, generators, header, messageScalars, API_ID);
+
+    // coreSign checks if signature is valid 😄
+    return signature;
+}
+
+export function verify(
+    pk: Uint8Array,
+    signature: Uint8Array,
+    header: Uint8Array = new Uint8Array(),
+    messages: Uint8Array[] = [],
+): boolean {
+    try {
+        const messageScalars = messagesToScalars(messages, API_ID);
+        const generators = createGenerators(messages.length + 1, API_ID);
+        const result = coreVerify(pk, signature, generators, header, messageScalars, API_ID);
+        return result;
+    } catch {
+        return false;
+    }
 }
