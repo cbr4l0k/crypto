@@ -17,6 +17,7 @@ export const OCTET_SCALAR_LENGTH = 32;
 export const OCTET_POINT_LENGTH = 48;
 export const MAX_DST_LENGTH = 255;
 export const U64_MAX = (1n << 64n) - 1n;
+export const PROOF_LEN_FLOOR = 3 * OCTET_POINT_LENGTH + 4 * OCTET_SCALAR_LENGTH;
 
 /** Order `r` of the BLS12-381 G1/G2 scalar field Fr. */
 export const FR_ORDER = bls12_381.fields.Fr.ORDER;

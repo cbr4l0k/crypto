@@ -24,7 +24,7 @@ export type Proof = {
     eHat: bigint;
     r1Hat: bigint;
     r3Hat: bigint;
-    commitment: bigint[];   // m^_j1, ..., m^_jU (one per undisclosed message)
+    commitments: bigint[];   // m^_j1, ..., m^_jU (one per undisclosed message)
     c: bigint;              // Fiat-Shamir challenge
 };
 
