@@ -112,8 +112,6 @@ export function octetsToProof(proofOctets: Uint8Array): Proof {
         throw new RangeError("proofOctets don't have a valid size");
     }
 
-
-
     const points = proofOctets.subarray(
         OCTET_POINT_LENGTH * 0,
         OCTET_POINT_LENGTH * 3,
