@@ -1,14 +1,16 @@
 import { concatBytes, randomBytes } from "@noble/hashes/utils.js";
-import { i2osp, octetsToSignature, os2ip, proofToOctets, serialize } from "./encoding";
-import { DST_SUFFIX, EXPAND_LEN, FR_ORDER, U64_MAX } from "./constants";
+import { i2osp, octetsToProof, octetsToSignature, os2ip, proofToOctets, serialize } from "./encoding";
+import { API_ID, DST_SUFFIX, EXPAND_LEN, FR_ORDER, OCTET_SCALAR_LENGTH, PROOF_LEN_FLOOR, U64_MAX } from "./constants";
 import { ExpandMsgXmd } from "./expand_msg";
 import { sha256 } from "@noble/hashes/sha2.js";
 import type { G1Point, Proof, ProofInitRes, RandomScalarsFn, Serializable } from "./types";
-import { P1 } from "./generators";
+import { createGenerators, P1 } from "./generators";
 import { calculateDomain, multiExponentiationG1 } from "./signatures";
 import { bls12_381 } from "@noble/curves/bls12-381.js";
-import { hashToScalar } from "./hash";
-const { Fr } = bls12_381.fields;
+import { hashToScalar, messagesToScalars } from "./hash";
+import { octetsToPubkey } from "./keys";
+const { Fr, Fp12 } = bls12_381.fields;
+
 
 export function calculateRandomScalars(count: number): bigint[] {
     return Array.from(
@@ -267,4 +269,103 @@ export function proofVerifyInit(
         disclosedIndexes,
         disclosedMessages,
     };
+}
+
+export function coreProofGen(
+    pk: Uint8Array,
+    signature: Uint8Array,
+    generators: G1Point[],
+    header: Uint8Array = new Uint8Array(),
+    ph: Uint8Array = new Uint8Array(),
+    messages: bigint[] = [],
+    disclosedIndexes: number[] = [],
+    apiId: Uint8Array = new Uint8Array(),
+    rng: RandomScalarsFn = calculateRandomScalars,
+): Uint8Array {
+    const signatureResult = octetsToSignature(signature);
+
+    const initRes = proofInit(pk, signatureResult, generators, header, messages, disclosedIndexes, apiId, rng);
+
+    const challenge = proofChallengeCalculate(initRes, ph, apiId);
+
+    return proofFinalize(initRes, challenge);
+}
+
+export function coreProofVerify(
+    pk: Uint8Array,
+    proof: Uint8Array,
+    generators: G1Point[],
+    header: Uint8Array = new Uint8Array(),
+    ph: Uint8Array = new Uint8Array(),
+    disclosedMessages: bigint[] = [],
+    disclosedIndexes: number[] = [],
+    apiId: Uint8Array = new Uint8Array(),
+): boolean {
+    try {
+        // Deserialization
+        const proofResult = octetsToProof(proof);
+        const { Abar, Bbar, c: cp } = proofResult;
+
+        const W = octetsToPubkey(pk);
+
+        // Procedure
+        const initRes = proofVerifyInit(pk, proofResult, generators, header, disclosedMessages, disclosedIndexes, apiId);
+
+        const challenge = proofChallengeCalculate(initRes, ph, apiId);
+
+        if (cp !== challenge) {
+            throw new Error("invalid challenge");
+        }
+
+        const lhs = Fp12.mul(
+            bls12_381.pairing(Abar, W),
+            bls12_381.pairing(Bbar, bls12_381.G2.Point.BASE.negate()),
+        );
+
+        if (!Fp12.eql(lhs, Fp12.ONE)) {
+            throw new Error("sorry, invalid proof");
+        }
+    } catch {
+        return false;
+    }
+    return true;
+}
+
+export function proofGen(
+    pk: Uint8Array,
+    signature: Uint8Array,
+    header: Uint8Array = new Uint8Array(),
+    ph: Uint8Array = new Uint8Array(),
+    messages: Uint8Array[] = [],
+    disclosedIndexes: number[] = [],
+    rng: RandomScalarsFn = calculateRandomScalars,
+): Uint8Array {
+    const messageScalars = messagesToScalars(messages, API_ID);
+    const generators = createGenerators(messages.length + 1, API_ID);
+    return coreProofGen(pk, signature, generators, header, ph, messageScalars, disclosedIndexes, API_ID, rng);
+}
+
+export function proofVerify(
+    pk: Uint8Array,
+    proof: Uint8Array,
+    header: Uint8Array = new Uint8Array(),
+    ph: Uint8Array = new Uint8Array(),
+    disclosedMessages: Uint8Array[] = [],
+    disclosedIndexes: number[] = [],
+): boolean {
+    try {
+        // Deserialization
+        if (proof.length < PROOF_LEN_FLOOR) {
+            throw new RangeError("proof is way too small");
+        }
+        const U = Math.floor((proof.length - PROOF_LEN_FLOOR) / OCTET_SCALAR_LENGTH);
+        const R = disclosedIndexes.length;
+
+        // Procedure
+        const messageScalars = messagesToScalars(disclosedMessages, API_ID);
+        const generators = createGenerators(U + R + 1, API_ID);
+        return coreProofVerify(pk, proof, generators, header, ph, messageScalars, disclosedIndexes, API_ID);
+    } catch {
+        return false;
+    }
 }
