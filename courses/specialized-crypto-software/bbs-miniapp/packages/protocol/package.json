@@ -1,0 +1,11 @@
+{
+  "name": "@me/protocol",
+  "type": "module",
+  "private": true,
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@me/bbs": "workspace:*"
+  }
+}

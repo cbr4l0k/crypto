@@ -1,0 +1,4 @@
+bbs.capitalism.best {
+    encode gzip
+    reverse_proxy bbs_miniapp_app:3000
+}

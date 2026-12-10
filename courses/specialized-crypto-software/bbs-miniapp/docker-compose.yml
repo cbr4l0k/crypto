@@ -1,0 +1,27 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      HOST: 0.0.0.0
+      DB_PATH: /app/data/bbs-pass.sqlite
+      TRUST_PROXY: "1"
+    volumes:
+      - bbs_data:/app/data
+    expose:
+      - "3000"
+    networks:
+      default: {}
+      web:
+        aliases: [bbs_miniapp_app]
+
+networks:
+  web:
+    external: true
+
+volumes:
+  bbs_data:

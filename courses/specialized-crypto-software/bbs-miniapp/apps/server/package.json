@@ -1,0 +1,13 @@
+{
+  "name": "@me/server",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "bun --hot src/index.ts",
+    "start": "bun src/index.ts"
+  },
+  "dependencies": {
+    "@me/bbs": "workspace:*",
+    "@me/protocol": "workspace:*"
+  }
+}

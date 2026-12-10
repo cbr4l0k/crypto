@@ -1,0 +1,16 @@
+{
+	"name": "@me/miniapp",
+	"type": "module",
+	"private": true,
+	"dependencies": {
+		"@me/bbs": "workspace:*",
+		"@me/protocol": "workspace:*",
+		"qrcode-generator": "^2.0.4",
+		"react": "^19.3.1",
+		"react-dom": "^19.3.1"
+	},
+	"devDependencies": {
+		"@types/react": "^19.3.3",
+		"@types/react-dom": "^19.3.0"
+	}
+}
