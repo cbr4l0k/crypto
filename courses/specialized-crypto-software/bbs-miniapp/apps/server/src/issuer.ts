@@ -76,7 +76,12 @@ export class IssuerService {
 		tier: Tier,
 		ageOver18: boolean,
 		now: Date = new Date(),
-	): { issuanceId: string; credential: Credential; validUntil: string } {
+	): {
+		issuanceId: string;
+		credential: Credential;
+		validUntil: string;
+		signMs: number;
+	} {
 		const validUntil = addDaysIsoDate(this.config.credentialTtlDays, now);
 		const values: AttributeValues = {
 			first_name: truncateCodePoints(user.first_name, 64),
@@ -89,11 +94,14 @@ export class IssuerService {
 		};
 
 		const messages = encodeAllMessages(values);
+		const start = performance.now();
 		const signature = sign(this.sk, this.pk, this.header, messages);
+		const signMs = Math.round((performance.now() - start) * 100) / 100;
 
 		return {
 			issuanceId: toBase64Url(randomBytes(12)),
 			validUntil,
+			signMs,
 			credential: {
 				v: 1,
 				schemaId: SCHEMA_ID,

@@ -487,9 +487,15 @@ export function Verify({
 							key={p.id}
 							type="button"
 							className={`policy tone-${look.tone} ${policyId === p.id ? "on" : ""}`}
-							onClick={() => {
+							aria-pressed={policyId === p.id}
+							onClick={(e) => {
 								haptic.select();
 								setPolicyId(p.id);
+								e.currentTarget.scrollIntoView({
+									behavior: "smooth",
+									block: "nearest",
+									inline: "nearest",
+								});
 							}}
 						>
 							<Icon name={look.icon} />

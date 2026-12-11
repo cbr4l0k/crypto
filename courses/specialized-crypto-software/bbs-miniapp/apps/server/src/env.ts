@@ -1,6 +1,7 @@
 import { randomBytes } from "node:crypto";
 
 export type BotMode = "polling" | "webhook" | "disabled";
+export type MonitorMode = "public" | "off";
 
 export interface ServerConfig {
 	port: number;
@@ -19,6 +20,9 @@ export interface ServerConfig {
 	trustProxy: boolean;
 	challengeTtlSeconds: number;
 	credentialTtlDays: number;
+	monitorMode: MonitorMode;
+	monitorRetentionHours: number;
+	monitorMaxEvents: number;
 }
 
 const HEX_64_RE = /^[0-9a-fA-F]{64,}$/;
@@ -37,14 +41,22 @@ export function parseAdminIds(raw: string | undefined): Set<number> {
 	return set;
 }
 
-export function loadConfig(env: Record<string, string | undefined> = process.env): ServerConfig {
+export function loadConfig(
+	env: Record<string, string | undefined> = process.env,
+): ServerConfig {
 	const nodeEnv = env.NODE_ENV ?? "production";
 	const isProd = nodeEnv === "production";
 	const devAuth = env.DEV_AUTH === "1" || env.DEV_AUTH === "true";
 
 	const rawBotMode = env.BOT_MODE ?? (env.BOT_TOKEN ? "polling" : "disabled");
-	if (rawBotMode !== "polling" && rawBotMode !== "webhook" && rawBotMode !== "disabled") {
-		throw new Error(`Invalid BOT_MODE "${rawBotMode}". Expected polling, webhook, or disabled.`);
+	if (
+		rawBotMode !== "polling" &&
+		rawBotMode !== "webhook" &&
+		rawBotMode !== "disabled"
+	) {
+		throw new Error(
+			`Invalid BOT_MODE "${rawBotMode}". Expected polling, webhook, or disabled.`,
+		);
 	}
 
 	const publicUrl = env.PUBLIC_URL?.trim().replace(/\/$/, "") || null;
@@ -61,7 +73,9 @@ export function loadConfig(env: Record<string, string | undefined> = process.env
 		}
 	}
 
-	const botToken = env.BOT_TOKEN?.trim() || (devAuth ? "0000000000:DEV_LOCAL_BOT_TOKEN_ONLY" : "");
+	const botToken =
+		env.BOT_TOKEN?.trim() ||
+		(devAuth ? "0000000000:DEV_LOCAL_BOT_TOKEN_ONLY" : "");
 	if (rawBotMode !== "disabled" && !hasRealBotToken) {
 		throw new Error(`BOT_TOKEN is required when BOT_MODE=${rawBotMode}`);
 	}
@@ -72,7 +86,9 @@ export function loadConfig(env: Record<string, string | undefined> = process.env
 			throw new Error("PUBLIC_URL is required when BOT_MODE=webhook");
 		}
 		if (!webhookSecret || webhookSecret.length < 16) {
-			throw new Error("WEBHOOK_SECRET (>= 16 chars) is required when BOT_MODE=webhook");
+			throw new Error(
+				"WEBHOOK_SECRET (>= 16 chars) is required when BOT_MODE=webhook",
+			);
 		}
 	}
 
@@ -88,7 +104,9 @@ export function loadConfig(env: Record<string, string | undefined> = process.env
 				? randomBytes(32).toString("hex")
 				: "11223344556677889900aabbccddeeff11223344556677889900aabbccddeeff";
 	} else if (!HEX_64_RE.test(issuerSeedHex) || issuerSeedHex.length % 2 !== 0) {
-		throw new Error("ISSUER_SEED must be an even-length hex string of at least 64 characters (32 bytes)");
+		throw new Error(
+			"ISSUER_SEED must be an even-length hex string of at least 64 characters (32 bytes)",
+		);
 	}
 
 	const port = Number(env.PORT ?? "3000");
@@ -97,13 +115,50 @@ export function loadConfig(env: Record<string, string | undefined> = process.env
 	}
 
 	const challengeTtlSeconds = Number(env.CHALLENGE_TTL_SECONDS ?? "300");
-	if (!Number.isInteger(challengeTtlSeconds) || challengeTtlSeconds < 10 || challengeTtlSeconds > 86400) {
-		throw new Error(`Invalid CHALLENGE_TTL_SECONDS "${env.CHALLENGE_TTL_SECONDS}"`);
+	if (
+		!Number.isInteger(challengeTtlSeconds) ||
+		challengeTtlSeconds < 10 ||
+		challengeTtlSeconds > 86400
+	) {
+		throw new Error(
+			`Invalid CHALLENGE_TTL_SECONDS "${env.CHALLENGE_TTL_SECONDS}"`,
+		);
 	}
 
 	const credentialTtlDays = Number(env.CREDENTIAL_TTL_DAYS ?? "30");
-	if (!Number.isInteger(credentialTtlDays) || credentialTtlDays < 1 || credentialTtlDays > 365) {
+	if (
+		!Number.isInteger(credentialTtlDays) ||
+		credentialTtlDays < 1 ||
+		credentialTtlDays > 365
+	) {
 		throw new Error(`Invalid CREDENTIAL_TTL_DAYS "${env.CREDENTIAL_TTL_DAYS}"`);
+	}
+
+	const rawMonitorMode = (env.MONITOR ?? "public").trim().toLowerCase();
+	if (rawMonitorMode !== "public" && rawMonitorMode !== "off") {
+		throw new Error(
+			`Invalid MONITOR "${env.MONITOR}". Expected public or off.`,
+		);
+	}
+
+	const monitorRetentionHours = Number(env.MONITOR_RETENTION_HOURS ?? "168");
+	if (
+		!Number.isInteger(monitorRetentionHours) ||
+		monitorRetentionHours < 1 ||
+		monitorRetentionHours > 8760
+	) {
+		throw new Error(
+			`Invalid MONITOR_RETENTION_HOURS "${env.MONITOR_RETENTION_HOURS}"`,
+		);
+	}
+
+	const monitorMaxEvents = Number(env.MONITOR_MAX_EVENTS ?? "20000");
+	if (
+		!Number.isInteger(monitorMaxEvents) ||
+		monitorMaxEvents < 100 ||
+		monitorMaxEvents > 200000
+	) {
+		throw new Error(`Invalid MONITOR_MAX_EVENTS "${env.MONITOR_MAX_EVENTS}"`);
 	}
 
 	return {
@@ -123,5 +178,8 @@ export function loadConfig(env: Record<string, string | undefined> = process.env
 		trustProxy: env.TRUST_PROXY === "1" || env.TRUST_PROXY === "true",
 		challengeTtlSeconds,
 		credentialTtlDays,
+		monitorMode: rawMonitorMode,
+		monitorRetentionHours,
+		monitorMaxEvents,
 	};
 }

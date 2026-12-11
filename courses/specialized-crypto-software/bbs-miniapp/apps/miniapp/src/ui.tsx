@@ -1,9 +1,9 @@
 import {
-	ATTRIBUTES,
 	type AttributeKey,
 	type AttributeSource,
 	type AttributeSpec,
 	type Credential,
+	fromBase64Url,
 	type PolicyId,
 } from "@me/protocol";
 import qrcode from "qrcode-generator";
@@ -440,83 +440,146 @@ export function QrCode({
 
 /* ───────── the pass ───────── */
 
-const STATE_TEXT: Record<CredentialState, string> = {
-	none: "",
-	checking: "Checking signature",
-	valid: "Signature checked",
-	invalid: "Signature invalid",
-	"stale-key": "Old issuer key",
+const GROUPS: {
+	source: AttributeSource;
+	title: string;
+	keys: AttributeKey[];
+}[] = [
+	{
+		source: "telegram",
+		title: "Telegram vouches",
+		keys: ["is_premium", "language"],
+	},
+	{
+		source: "issuer",
+		title: "The issuer vouches",
+		keys: ["tier", "valid_until"],
+	},
+	{ source: "self", title: "You said", keys: ["age_over_18"] },
+];
+
+const FACT_LABEL: Partial<Record<AttributeKey, string>> = {
+	is_premium: "Premium",
+	language: "Language",
+	tier: "Access",
+	valid_until: "Valid until",
+	age_over_18: "Over 18",
 };
 
-/**
- * The pass is drawn as what it really is: seven signed messages (slots).
- * A slot is filled with its source colour when the viewer sees it, and left
- * as an empty dashed slot when it stays hidden behind the proof.
- */
+function languageName(code: string): string {
+	if (!code) return "None";
+	try {
+		return new Intl.DisplayNames(["en"], { type: "language" }).of(code) ?? code;
+	} catch {
+		return code.toUpperCase();
+	}
+}
+
+function dateText(iso: string): string {
+	const d = new Date(iso);
+	return Number.isNaN(d.getTime())
+		? iso
+		: d.toLocaleDateString("en-GB", {
+				day: "numeric",
+				month: "short",
+				year: "numeric",
+			});
+}
+
+function factText(key: AttributeKey, value: string): string {
+	if (key === "language") return languageName(value);
+	if (key === "valid_until") return dateText(value);
+	return formatValue(key, value);
+}
+
+const SEAL_TEXT: Record<CredentialState, string> = {
+	none: "Signed by the issuer",
+	checking: "Checking the issuer's signature",
+	valid: "Signature checked on this phone",
+	invalid: "Signature doesn't match",
+	"stale-key": "Signed with an old issuer key",
+};
+
+/** The 80-byte BBS signature, drawn byte by byte. It changes every time you renew. */
+function Seal({ signature }: { signature: string }) {
+	const { d, width } = useMemo(() => {
+		let bytes: Uint8Array;
+		try {
+			bytes = fromBase64Url(signature);
+		} catch {
+			bytes = new Uint8Array();
+		}
+		let path = "";
+		bytes.forEach((b, i) => {
+			const h = 4 + (b / 255) * 20;
+			path += `M${i * 3} ${(24 - h) / 2}h2v${h}h-2z`;
+		});
+		return { d: path, width: bytes.length * 3 };
+	}, [signature]);
+	return (
+		<svg
+			className="seal"
+			viewBox={`0 0 ${width || 1} 24`}
+			preserveAspectRatio="none"
+			aria-hidden="true"
+		>
+			<path d={d} />
+		</svg>
+	);
+}
+
 export function PassCard({
 	credential,
 	state,
-	reveal,
-	title = "BBS Pass",
-	icon = "shield",
 }: {
 	credential: Credential;
 	state: CredentialState;
-	/** Keys the viewer would see; everything else stays an empty slot. Omit to show all. */
-	reveal?: ReadonlySet<AttributeKey>;
-	title?: string;
-	icon?: IconName;
 }) {
 	const v = credential.values;
-	const show = (k: AttributeKey) => !reveal || reveal.has(k);
-	const shown = ATTRIBUTES.filter((a) => show(a.key)).length;
+	const expired = new Date(v.valid_until).getTime() < Date.now();
+	const initial = (v.first_name.trim().charAt(0) || "?").toUpperCase();
 	return (
-		<article className="pass">
-			<header className="pass-head">
-				<span className="pass-title">
-					<Icon name={icon} size={16} />
-					{title}
+		<article className={`pass pass-${state}`}>
+			<header className="pass-who">
+				<span className="pass-avatar" aria-hidden="true">
+					{initial}
 				</span>
-				<span className="pass-count">
-					<b>{shown}</b> of 7 shown
-				</span>
+				<div>
+					<h2 className="pass-name">{v.first_name}</h2>
+					<p className="pass-handle">
+						{v.username ? `@${v.username}` : "No username"}
+					</p>
+				</div>
 			</header>
-			<div className={`pass-name ${show("first_name") ? "" : "anon"}`}>
-				{show("first_name") ? v.first_name : "Name hidden"}
-			</div>
-			<ol className="pass-slots">
-				{ATTRIBUTES.filter((a) => a.key !== "first_name").map((a) => {
-					const on = show(a.key);
-					return (
-						<li key={a.key} className={on ? "on" : "off"}>
-							<span className={`slot-idx ${on ? `src-${a.source}` : ""}`}>
-								{a.index}
-							</span>
-							<span className="slot-label">{a.label}</span>
-							{on ? (
-								<span className="slot-val">{formatValue(a.key, v[a.key])}</span>
-							) : (
-								<span className="slot-empty" role="img" aria-label="Hidden" />
-							)}
-						</li>
-					);
-				})}
-			</ol>
-			{state !== "none" ? (
-				<footer className={`pass-state state-${state}`}>
-					<Icon
-						name={
-							state === "valid"
-								? "check"
-								: state === "checking"
-									? "refresh"
-									: "x"
-						}
-						size={14}
-					/>
-					{STATE_TEXT[state]}
-				</footer>
-			) : null}
+
+			{GROUPS.map((g) => (
+				<section key={g.source} className="pass-group">
+					<h3 className={`pass-group-title src-dot-${g.source}`}>{g.title}</h3>
+					<dl>
+						{g.keys.map((k) => (
+							<div key={k} className="pass-fact">
+								<dt>{FACT_LABEL[k]}</dt>
+								<dd className={k === "valid_until" && expired ? "late" : ""}>
+									{k === "valid_until" && expired
+										? "Expired"
+										: factText(k, v[k])}
+								</dd>
+							</div>
+						))}
+					</dl>
+				</section>
+			))}
+
+			<footer className="pass-seal">
+				<Seal signature={credential.signature} />
+				<p>
+					{state === "valid" ? <Icon name="check" size={14} /> : null}
+					{SEAL_TEXT[state]}
+					<span className="pass-issued">
+						Issued {dateText(credential.issuedAt)}
+					</span>
+				</p>
+			</footer>
 		</article>
 	);
 }

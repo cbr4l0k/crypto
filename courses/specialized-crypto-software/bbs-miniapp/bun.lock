@@ -24,6 +24,18 @@
         "@types/react-dom": "^19.3.0",
       },
     },
+    "apps/monitor": {
+      "name": "@me/monitor",
+      "dependencies": {
+        "@me/protocol": "workspace:*",
+        "react": "^19.3.1",
+        "react-dom": "^19.3.1",
+      },
+      "devDependencies": {
+        "@types/react": "^19.3.3",
+        "@types/react-dom": "^19.3.0",
+      },
+    },
     "apps/server": {
       "name": "@me/server",
       "dependencies": {
@@ -74,6 +86,8 @@
     "@me/bbs": ["@me/bbs@workspace:packages/bbs"],
 
     "@me/miniapp": ["@me/miniapp@workspace:apps/miniapp"],
+
+    "@me/monitor": ["@me/monitor@workspace:apps/monitor"],
 
     "@me/protocol": ["@me/protocol@workspace:packages/protocol"],
 

@@ -1,4 +1,8 @@
 bbs.capitalism.best {
-    encode gzip
-    reverse_proxy bbs_miniapp_app:3000
+    @compressible not path /api/monitor/stream
+    encode @compressible gzip
+    reverse_proxy bbs_miniapp_app:3000 {
+        flush_interval -1
+        header_up -CF-Connecting-IP
+    }
 }

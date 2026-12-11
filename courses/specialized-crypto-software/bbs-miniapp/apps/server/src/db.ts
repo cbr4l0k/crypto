@@ -1,7 +1,13 @@
 import { Database } from "bun:sqlite";
 import { mkdirSync } from "node:fs";
 import { dirname } from "node:path";
-import type { Challenge, ChallengeStatus, PolicyId, Tier, VerificationResult } from "@me/protocol";
+import type {
+	Challenge,
+	ChallengeStatus,
+	PolicyId,
+	Tier,
+	VerificationResult,
+} from "@me/protocol";
 import { POLICY_BY_ID } from "@me/protocol";
 
 export interface UserRow {
@@ -92,10 +98,23 @@ export class AppDatabase {
 				update_id INTEGER PRIMARY KEY,
 				processed_at INTEGER NOT NULL
 			);
+
+			CREATE TABLE IF NOT EXISTS monitor_events (
+				id INTEGER PRIMARY KEY AUTOINCREMENT,
+				ts INTEGER NOT NULL,
+				type TEXT NOT NULL,
+				data TEXT NOT NULL
+			);
+
+			CREATE INDEX IF NOT EXISTS monitor_events_ts ON monitor_events(ts);
+			CREATE INDEX IF NOT EXISTS challenges_expires ON challenges(expires_at);
 		`);
 	}
 
-	upsertUser(user: { id: number; first_name: string; username?: string }, nowSec = Math.floor(Date.now() / 1000)): UserRow {
+	upsertUser(
+		user: { id: number; first_name: string; username?: string },
+		nowSec = Math.floor(Date.now() / 1000),
+	): UserRow {
 		this.db
 			.query(
 				`INSERT INTO users (tg_id, first_name, username, tier, created_at)
@@ -117,7 +136,9 @@ export class AppDatabase {
 	getUserById(tgId: number): UserRow | null {
 		return (
 			this.db
-				.query<UserRow, { $id: number }>("SELECT tg_id, first_name, username, tier, created_at FROM users WHERE tg_id = $id")
+				.query<UserRow, { $id: number }>(
+					"SELECT tg_id, first_name, username, tier, created_at FROM users WHERE tg_id = $id",
+				)
 				.get({ $id: tgId }) ?? null
 		);
 	}
@@ -145,7 +166,13 @@ export class AppDatabase {
 		return { ok: true };
 	}
 
-	recordIssuance(entry: { id: string; tgId: number; keyId: string; issuedAt: number; validUntil: string }): void {
+	recordIssuance(entry: {
+		id: string;
+		tgId: number;
+		keyId: string;
+		issuedAt: number;
+		validUntil: string;
+	}): void {
 		this.db
 			.query(
 				`INSERT INTO issuances (id, tg_id, key_id, issued_at, valid_until)
@@ -198,13 +225,19 @@ export class AppDatabase {
 
 	getChallenge(id: string, nowMs = Date.now()): ChallengeRecord | null {
 		const row = this.db
-			.query<RawChallengeRow, { $id: string }>("SELECT * FROM challenges WHERE id = $id")
+			.query<RawChallengeRow, { $id: string }>(
+				"SELECT * FROM challenges WHERE id = $id",
+			)
 			.get({ $id: id });
 		if (!row) return null;
 
 		const policy = POLICY_BY_ID[row.policy_id];
 		const status: ChallengeStatus =
-			row.status === "verified" ? "verified" : nowMs > row.expires_at ? "expired" : "pending";
+			row.status === "verified"
+				? "verified"
+				: nowMs > row.expires_at
+					? "expired"
+					: "pending";
 
 		const challenge: Challenge = {
 			id: row.id,
@@ -224,16 +257,22 @@ export class AppDatabase {
 			verifierTgId: row.verifier_tg_id,
 			status,
 			attempts: row.attempts,
-			...(row.result_json ? { result: JSON.parse(row.result_json) as VerificationResult } : {}),
+			...(row.result_json
+				? { result: JSON.parse(row.result_json) as VerificationResult }
+				: {}),
 		};
 	}
 
 	incrementChallengeAttempts(id: string): number {
 		this.db
-			.query("UPDATE challenges SET attempts = attempts + 1 WHERE id = $id AND status = 'pending'")
+			.query(
+				"UPDATE challenges SET attempts = attempts + 1 WHERE id = $id AND status = 'pending'",
+			)
 			.run({ $id: id });
 		const row = this.db
-			.query<{ attempts: number }, { $id: string }>("SELECT attempts FROM challenges WHERE id = $id")
+			.query<{ attempts: number }, { $id: string }>(
+				"SELECT attempts FROM challenges WHERE id = $id",
+			)
 			.get({ $id: id });
 		return row?.attempts ?? 0;
 	}
@@ -242,7 +281,11 @@ export class AppDatabase {
 	 * Atomically consumes a pending, unexpired challenge.
 	 * Returns true iff this exact call transitioned status from `pending` -> `verified`.
 	 */
-	consumeChallenge(id: string, result: VerificationResult, nowMs = Date.now()): boolean {
+	consumeChallenge(
+		id: string,
+		result: VerificationResult,
+		nowMs = Date.now(),
+	): boolean {
 		const res = this.db
 			.query(
 				`UPDATE challenges
@@ -260,7 +303,9 @@ export class AppDatabase {
 
 	getKv(key: string): string | null {
 		const row = this.db
-			.query<{ value: string }, { $key: string }>("SELECT value FROM kv WHERE key = $key")
+			.query<{ value: string }, { $key: string }>(
+				"SELECT value FROM kv WHERE key = $key",
+			)
 			.get({ $key: key });
 		return row?.value ?? null;
 	}
@@ -286,11 +331,193 @@ export class AppDatabase {
 	/**
 	 * Records a Telegram update ID after handling succeeds.
 	 */
-	markUpdateProcessed(updateId: number, nowSec = Math.floor(Date.now() / 1000)): boolean {
+	markUpdateProcessed(
+		updateId: number,
+		nowSec = Math.floor(Date.now() / 1000),
+	): boolean {
 		const res = this.db
-			.query("INSERT OR IGNORE INTO bot_updates (update_id, processed_at) VALUES ($id, $now)")
+			.query(
+				"INSERT OR IGNORE INTO bot_updates (update_id, processed_at) VALUES ($id, $now)",
+			)
 			.run({ $id: updateId, $now: nowSec });
 		return res.changes === 1;
+	}
+
+	insertMonitorEvent(ts: number, type: string, dataJson: string): number {
+		const res = this.db
+			.query(
+				"INSERT INTO monitor_events (ts, type, data) VALUES ($ts, $type, $data)",
+			)
+			.run({ $ts: ts, $type: type, $data: dataJson });
+		return Number(res.lastInsertRowid);
+	}
+
+	getMonitorMaxEventId(): number {
+		const row = this.db
+			.query<{ max_id: number | null }, []>(
+				"SELECT MAX(id) AS max_id FROM monitor_events",
+			)
+			.get();
+		return row?.max_id ?? 0;
+	}
+
+	getMonitorMinEventId(): number | null {
+		const row = this.db
+			.query<{ min_id: number | null }, []>(
+				"SELECT MIN(id) AS min_id FROM monitor_events",
+			)
+			.get();
+		return row?.min_id ?? null;
+	}
+
+	getRecentMonitorEvents(
+		limit = 100,
+	): Array<{ id: number; ts: number; type: string; data: string }> {
+		return this.db
+			.query<
+				{ id: number; ts: number; type: string; data: string },
+				{ $limit: number }
+			>(
+				"SELECT id, ts, type, data FROM monitor_events ORDER BY id DESC LIMIT $limit",
+			)
+			.all({ $limit: limit });
+	}
+
+	getMonitorEventsSince(
+		sinceMs: number,
+	): Array<{ id: number; ts: number; type: string; data: string }> {
+		return this.db
+			.query<
+				{ id: number; ts: number; type: string; data: string },
+				{ $since: number }
+			>(
+				"SELECT id, ts, type, data FROM monitor_events WHERE ts >= $since ORDER BY id ASC",
+			)
+			.all({ $since: sinceMs });
+	}
+
+	getMonitorEventsAfter(
+		afterId: number,
+		limit = 500,
+	): Array<{ id: number; ts: number; type: string; data: string }> {
+		return this.db
+			.query<
+				{ id: number; ts: number; type: string; data: string },
+				{ $afterId: number; $limit: number }
+			>(
+				"SELECT id, ts, type, data FROM monitor_events WHERE id > $afterId ORDER BY id ASC LIMIT $limit",
+			)
+			.all({ $afterId: afterId, $limit: limit });
+	}
+
+	pruneMonitorEvents(cutoffMs: number, maxEvents: number): number {
+		const maxId = this.getMonitorMaxEventId();
+		const idCutoff = maxId > maxEvents ? maxId - maxEvents : 0;
+		const res = this.db
+			.query(
+				"DELETE FROM monitor_events WHERE ts < $cutoffMs OR id <= $idCutoff",
+			)
+			.run({ $cutoffMs: cutoffMs, $idCutoff: idCutoff });
+		return res.changes;
+	}
+
+	getMonitorTotals(nowMs = Date.now()): {
+		credentialsIssued: number;
+		holders: number;
+		challengesCreated: number;
+		verified: number;
+		expired: number;
+		pending: number;
+	} {
+		const issuanceRow = this.db
+			.query<{ total: number; holders: number }, []>(
+				"SELECT COUNT(*) AS total, COUNT(DISTINCT tg_id) AS holders FROM issuances",
+			)
+			.get();
+
+		const challengeRow = this.db
+			.query<
+				{ total: number; verified: number; expired: number; pending: number },
+				{ $nowMs: number }
+			>(
+				`SELECT
+					COUNT(*) AS total,
+					COALESCE(SUM(CASE WHEN status = 'verified' THEN 1 ELSE 0 END), 0) AS verified,
+					COALESCE(SUM(CASE WHEN status = 'pending' AND expires_at < $nowMs THEN 1 ELSE 0 END), 0) AS expired,
+					COALESCE(SUM(CASE WHEN status = 'pending' AND expires_at >= $nowMs THEN 1 ELSE 0 END), 0) AS pending
+				 FROM challenges`,
+			)
+			.get({ $nowMs: nowMs });
+
+		return {
+			credentialsIssued: issuanceRow?.total ?? 0,
+			holders: issuanceRow?.holders ?? 0,
+			challengesCreated: challengeRow?.total ?? 0,
+			verified: challengeRow?.verified ?? 0,
+			expired: challengeRow?.expired ?? 0,
+			pending: challengeRow?.pending ?? 0,
+		};
+	}
+
+	/**
+	 * Privacy-safe challenge projection for the monitor: intentionally omits
+	 * verifier_tg_id, verifier_label, audience, nonce, and result_json.
+	 */
+	getRecentChallengeRowsForMonitor(limit = 20): Array<{
+		id: string;
+		policy_id: PolicyId;
+		status: "pending" | "verified";
+		attempts: number;
+		created_at: number;
+		expires_at: number;
+		verified_at: number | null;
+	}> {
+		return this.db
+			.query<
+				{
+					id: string;
+					policy_id: PolicyId;
+					status: "pending" | "verified";
+					attempts: number;
+					created_at: number;
+					expires_at: number;
+					verified_at: number | null;
+				},
+				{ $limit: number }
+			>(
+				`SELECT id, policy_id, status, attempts, created_at, expires_at, verified_at
+				 FROM challenges
+				 ORDER BY created_at DESC
+				 LIMIT $limit`,
+			)
+			.all({ $limit: limit });
+	}
+
+	getNewlyExpiredChallenges(
+		afterMs: number,
+		upToMs: number,
+	): Array<{
+		id: string;
+		policy_id: PolicyId;
+		attempts: number;
+		expires_at: number;
+	}> {
+		return this.db
+			.query<
+				{
+					id: string;
+					policy_id: PolicyId;
+					attempts: number;
+					expires_at: number;
+				},
+				{ $afterMs: number; $upToMs: number }
+			>(
+				`SELECT id, policy_id, attempts, expires_at
+				 FROM challenges
+				 WHERE status = 'pending' AND expires_at > $afterMs AND expires_at <= $upToMs
+				 ORDER BY expires_at ASC`,
+			)
+			.all({ $afterMs: afterMs, $upToMs: upToMs });
 	}
 
 	close(): void {

@@ -15,18 +15,33 @@ import {
 import type { AppDatabase } from "../db";
 import type { ServerConfig } from "../env";
 import type { IssuerService } from "../issuer";
-import type { BotCommand, InlineKeyboardButton, TelegramClient, TgUpdate } from "./telegram";
+import type { MonitorService } from "../monitor/service";
+import type {
+	BotCommand,
+	InlineKeyboardButton,
+	TelegramClient,
+	TgUpdate,
+} from "./telegram";
 
 export const BOT_COMMANDS: BotCommand[] = [
 	{ command: "start", description: "Open BBS Pass Mini App" },
 	{ command: "pass", description: "View or issue your BBS+ credential" },
-	{ command: "verify", description: "Create a selective-disclosure proof request" },
-	{ command: "issuer", description: "Show issuer BLS12-381 public key & schema" },
+	{
+		command: "verify",
+		description: "Create a selective-disclosure proof request",
+	},
+	{
+		command: "issuer",
+		description: "Show issuer BLS12-381 public key & schema",
+	},
 	{ command: "help", description: "How BBS+ selective disclosure works" },
 ];
 
 function escapeHtml(text: string): string {
-	return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+	return text
+		.replace(/&/g, "&amp;")
+		.replace(/</g, "&lt;")
+		.replace(/>/g, "&gt;");
 }
 
 export interface BotHandlerDeps {
@@ -35,17 +50,21 @@ export interface BotHandlerDeps {
 	issuer: IssuerService;
 	telegram: TelegramClient;
 	getBotUsername: () => string | null;
+	monitor?: MonitorService;
 }
 
 export function createBotHandlers(deps: BotHandlerDeps) {
-	const { config, db, issuer, telegram, getBotUsername } = deps;
+	const { config, db, issuer, telegram, getBotUsername, monitor } = deps;
 
 	function webAppUrl(query = ""): string | null {
 		if (!config.publicUrl) return null;
 		return query ? `${config.publicUrl}/?${query}` : `${config.publicUrl}/`;
 	}
 
-	function openAppButton(text: string, query = ""): InlineKeyboardButton[] | null {
+	function openAppButton(
+		text: string,
+		query = "",
+	): InlineKeyboardButton[] | null {
 		const url = webAppUrl(query);
 		if (!url) return null;
 		return [{ text, web_app: { url } }];
@@ -60,7 +79,9 @@ export function createBotHandlers(deps: BotHandlerDeps) {
 		const id = toBase64Url(randomBytes(12));
 		const nonce = toBase64Url(randomBytes(32));
 		const botUser = getBotUsername();
-		const audience = botUser ? `tg:${botUser}:v:${user.id}` : `bbs-pass:v:${user.id}`;
+		const audience = botUser
+			? `tg:${botUser}:v:${user.id}`
+			: `bbs-pass:v:${user.id}`;
 		const verifierLabel = user.username ? `@${user.username}` : user.first_name;
 
 		const record = db.createChallenge({
@@ -75,7 +96,22 @@ export function createBotHandlers(deps: BotHandlerDeps) {
 			expiresAtMs: nowMs + config.challengeTtlSeconds * 1000,
 		});
 
-		const deepLink = encodeOnlineChallengeLink(id, botUser, config.miniAppShortName);
+		const policy = POLICY_BY_ID[policyId];
+		monitor?.emit("challenge.created", {
+			ref: monitor.refFor(id),
+			policyId,
+			origin: "bot",
+			requiredKeys: [...policy.required],
+			optionalKeys: [...policy.optional],
+			ttlSeconds: config.challengeTtlSeconds,
+			nonceBytes: 32,
+		});
+
+		const deepLink = encodeOnlineChallengeLink(
+			id,
+			botUser,
+			config.miniAppShortName,
+		);
 		return { record, deepLink };
 	}
 
@@ -88,23 +124,37 @@ export function createBotHandlers(deps: BotHandlerDeps) {
 	}
 
 	async function processUpdate(update: TgUpdate): Promise<void> {
-
 		if (update.callback_query) {
 			const cb = update.callback_query;
 			const data = cb.data ?? "";
 			if (data.startsWith("verify:")) {
 				const policyId = data.slice("verify:".length);
 				if (!isPolicyId(policyId)) {
+					monitor?.emit("bot.command", {
+						command: "verify",
+						outcome: "usage",
+						viaCallback: true,
+						hasPayload: true,
+					});
 					await telegram.answerCallbackQuery(cb.id, "Unknown policy");
 					return;
 				}
 				const policy = POLICY_BY_ID[policyId];
 				const { record, deepLink } = createChallengeForUser(cb.from, policyId);
+				monitor?.emit("bot.command", {
+					command: "verify",
+					outcome: "ok",
+					viaCallback: true,
+					hasPayload: true,
+				});
 				await telegram.answerCallbackQuery(cb.id, `Created ${policy.title}`);
 
 				const chatId = cb.message?.chat.id ?? cb.from.id;
 				const keyboard: InlineKeyboardButton[][] = [];
-				const showQrRow = openAppButton("Show QR & Live Status", `mode=verify&c=${record.challenge.id}`);
+				const showQrRow = openAppButton(
+					"Show QR & Live Status",
+					`mode=verify&c=${record.challenge.id}`,
+				);
 				if (showQrRow) keyboard.push(showQrRow);
 				if (deepLink.startsWith("https://t.me/")) {
 					keyboard.push([{ text: "Open Proof Request Link", url: deepLink }]);
@@ -149,9 +199,18 @@ export function createBotHandlers(deps: BotHandlerDeps) {
 			db.upsertUser(msg.from);
 			const payload = args[0] ?? "";
 			const challengeId = extractChallengeIdFromStartParam(payload);
+			monitor?.emit("bot.command", {
+				command: "start",
+				outcome: "ok",
+				viaCallback: false,
+				hasPayload: payload.length > 0,
+			});
 
 			if (challengeId) {
-				const row = openAppButton("Respond with BBS+ Proof", `startapp=v_${challengeId}`);
+				const row = openAppButton(
+					"Respond with BBS+ Proof",
+					`startapp=v_${challengeId}`,
+				);
 				await telegram.sendMessage({
 					chatId,
 					parseMode: "HTML",
@@ -183,6 +242,12 @@ export function createBotHandlers(deps: BotHandlerDeps) {
 		}
 
 		if (cmd === "/pass") {
+			monitor?.emit("bot.command", {
+				command: "pass",
+				outcome: "ok",
+				viaCallback: false,
+				hasPayload: false,
+			});
 			const row = openAppButton("Open Wallet");
 			await telegram.sendMessage({
 				chatId,
@@ -194,8 +259,17 @@ export function createBotHandlers(deps: BotHandlerDeps) {
 		}
 
 		if (cmd === "/verify") {
+			monitor?.emit("bot.command", {
+				command: "verify",
+				outcome: "ok",
+				viaCallback: false,
+				hasPayload: false,
+			});
 			const keyboard: InlineKeyboardButton[][] = POLICIES.map((policy) => [
-				{ text: `${policy.title} (${policy.required.length} attrs)`, callback_data: `verify:${policy.id}` },
+				{
+					text: `${policy.title} (${policy.required.length} attrs)`,
+					callback_data: `verify:${policy.id}`,
+				},
 			]);
 			await telegram.sendMessage({
 				chatId,
@@ -207,6 +281,12 @@ export function createBotHandlers(deps: BotHandlerDeps) {
 		}
 
 		if (cmd === "/issuer") {
+			monitor?.emit("bot.command", {
+				command: "issuer",
+				outcome: "ok",
+				viaCallback: false,
+				hasPayload: false,
+			});
 			const info = issuer.getIssuerInfo();
 			await telegram.sendMessage({
 				chatId,
@@ -225,6 +305,12 @@ export function createBotHandlers(deps: BotHandlerDeps) {
 
 		if (cmd === "/grant") {
 			if (!config.adminIds.has(msg.from.id)) {
+				monitor?.emit("bot.command", {
+					command: "grant",
+					outcome: "denied",
+					viaCallback: false,
+					hasPayload: args.length > 0,
+				});
 				await telegram.sendMessage({
 					chatId,
 					text: "Only configured admins (ADMIN_IDS) can run /grant.",
@@ -234,6 +320,12 @@ export function createBotHandlers(deps: BotHandlerDeps) {
 			const target = args[0];
 			const tier = args[1]?.toLowerCase();
 			if (!target || !tier || !isTier(tier)) {
+				monitor?.emit("bot.command", {
+					command: "grant",
+					outcome: "usage",
+					viaCallback: false,
+					hasPayload: args.length > 0,
+				});
 				await telegram.sendMessage({
 					chatId,
 					text: "Usage: /grant <@username | tg_id> <member | speaker | organizer>",
@@ -242,6 +334,15 @@ export function createBotHandlers(deps: BotHandlerDeps) {
 			}
 			if (/^\d+$/.test(target)) {
 				const updated = db.setUserTierById(Number(target), tier);
+				monitor?.emit("bot.command", {
+					command: "grant",
+					outcome: updated ? "ok" : "not_found",
+					viaCallback: false,
+					hasPayload: true,
+				});
+				if (updated) {
+					monitor?.emit("tier.granted", { changed: true });
+				}
 				await telegram.sendMessage({
 					chatId,
 					text: updated
@@ -252,6 +353,15 @@ export function createBotHandlers(deps: BotHandlerDeps) {
 			}
 
 			const res = db.setUserTierByUsername(target, tier);
+			monitor?.emit("bot.command", {
+				command: "grant",
+				outcome: res.ok ? "ok" : res.reason,
+				viaCallback: false,
+				hasPayload: true,
+			});
+			if (res.ok) {
+				monitor?.emit("tier.granted", { changed: true });
+			}
 			await telegram.sendMessage({
 				chatId,
 				text: res.ok
@@ -264,6 +374,12 @@ export function createBotHandlers(deps: BotHandlerDeps) {
 		}
 
 		if (cmd === "/help") {
+			monitor?.emit("bot.command", {
+				command: "help",
+				outcome: "ok",
+				viaCallback: false,
+				hasPayload: false,
+			});
 			await telegram.sendMessage({
 				chatId,
 				parseMode: "HTML",
@@ -279,6 +395,12 @@ export function createBotHandlers(deps: BotHandlerDeps) {
 		}
 
 		if (msg.chat.type === "private") {
+			monitor?.emit("bot.command", {
+				command: "unknown",
+				outcome: "usage",
+				viaCallback: false,
+				hasPayload: args.length > 0,
+			});
 			await telegram.sendMessage({
 				chatId,
 				text: "Unknown command. Try /start, /pass, /verify, /issuer, or /help.",
@@ -293,8 +415,13 @@ export function createBotHandlers(deps: BotHandlerDeps) {
 	): Promise<void> {
 		if (config.botMode === "disabled" || !config.botToken) return;
 		const policy = POLICY_BY_ID[policyId];
-		const disclosedLines = (Object.entries(result.disclosed) as [AttributeKey, string][])
-			.map(([k, v]) => `• ${ATTRIBUTE_BY_KEY[k].label}: <code>${escapeHtml(v)}</code>`)
+		const disclosedLines = (
+			Object.entries(result.disclosed) as [AttributeKey, string][]
+		)
+			.map(
+				([k, v]) =>
+					`• ${ATTRIBUTE_BY_KEY[k].label}: <code>${escapeHtml(v)}</code>`,
+			)
 			.join("\n");
 
 		try {
@@ -308,9 +435,14 @@ export function createBotHandlers(deps: BotHandlerDeps) {
 					`Proof size: ${result.proofBytes} bytes`,
 				].join("\n"),
 			});
+			monitor?.emit("bot.notified", { ok: true });
 		} catch (err) {
+			monitor?.emit("bot.notified", { ok: false });
 			// Swallow errors such as 403 when user blocked the bot
-			console.warn("[bot] Failed to notify verifier:", err instanceof Error ? err.message : err);
+			console.warn(
+				"[bot] Failed to notify verifier:",
+				err instanceof Error ? err.message : err,
+			);
 		}
 	}
 

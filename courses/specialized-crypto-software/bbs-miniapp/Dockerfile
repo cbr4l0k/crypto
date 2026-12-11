@@ -9,6 +9,7 @@ ENV NODE_ENV=production
 COPY package.json bun.lock tsconfig.json ./
 COPY apps/server/package.json ./apps/server/package.json
 COPY apps/miniapp/package.json ./apps/miniapp/package.json
+COPY apps/monitor/package.json ./apps/monitor/package.json
 COPY packages/bbs/package.json ./packages/bbs/package.json
 COPY packages/protocol/package.json ./packages/protocol/package.json
 RUN bun install --frozen-lockfile --production
@@ -17,6 +18,7 @@ COPY packages/bbs/src ./packages/bbs/src
 COPY packages/protocol/src ./packages/protocol/src
 COPY apps/server/src ./apps/server/src
 COPY apps/miniapp ./apps/miniapp
+COPY apps/monitor ./apps/monitor
 
 # /app/data must exist in the image and be owned by bun (uid 1000) before USER is
 # set. Compose mounts the bbs_data named volume here, and Docker initialises a new
